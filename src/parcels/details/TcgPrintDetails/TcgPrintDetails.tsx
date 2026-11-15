@@ -3,6 +3,7 @@ import { useMediaQuery } from '@mantine/hooks';
 import { getRouteApi, useNavigate } from '@tanstack/react-router';
 import { useCallback, useEffect, useMemo } from 'react';
 import { useAuth } from '@/parcels/auth/AuthContext.ts';
+import { PrintShowcase } from '@/parcels/card-details/PrintShowcase/PrintShowcase';
 import type { CardDetailsSearch } from '@/parcels/details/CardDetailsSearch.ts';
 import { DetailsAdminButton } from '@/parcels/details/DetailsAdminButton/DetailsAdminButton.tsx';
 import { ForwardedToDetailsBanner } from '@/parcels/details/TcgPrintDetails/ForwardedToDetailsBanner/ForwardedToDetailsBanner.tsx';
@@ -23,7 +24,7 @@ import { useOverviewWorkMenuStore, useOverviewWorkStore } from '@/parcels/select
 import { slugify } from '@/parcels/slugify.ts';
 import type { DlcDataPrint } from '@/parcels/tcg/dlc/api.ts';
 import { getNameByTcg } from '@/parcels/tcg/getNameByTcg.ts';
-import { getTranslatedName } from '@/parcels/tcg/helpers.ts';
+import { getTranslatedName, shouldBeRotated, shouldBeTransformed } from '@/parcels/tcg/helpers.ts';
 import type { MtgDataCard, MtgDataPrint } from '@/parcels/tcg/mtg/api.ts';
 import type { PcgDataPrint } from '@/parcels/tcg/pcg/api.ts';
 import type { TcgDataPrint } from '@/parcels/tcg/types.ts';
@@ -250,6 +251,16 @@ export function TcgPrintDetails() {
 
           {rulings.length > 0 && <RulingsDisplay rulings={rulings} />}
         </Flex>
+
+        <div>
+          <PrintShowcase
+            lang={printLanguage}
+            print={card.print}
+            rotatable={shouldBeRotated(tcg, card)}
+            tcg={tcg}
+            transformable={shouldBeTransformed(tcg, card)}
+          />
+        </div>
       </div>
     </TcgPrintDetailsContext>
   );
