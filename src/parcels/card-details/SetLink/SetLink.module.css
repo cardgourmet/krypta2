@@ -1,0 +1,26 @@
+@layer structures {
+  .base {
+    align-items: center;
+    background-color: var(--cgm-background-primary);
+    border-radius: 1rem;
+    display: flex;
+    padding: 0.75rem;
+    text-decoration: none;
+  }
+
+  .linkText {
+    align-items: center;
+    color: var(--cgm-color-brand);
+    display: flex;
+    font-size: 0.875rem;
+    font-weight: 500;
+    gap: 0.25rem;
+    margin-left: auto;
+
+    & > svg {
+      font-size: 1rem;
+      height: 1em;
+      width: 1em;
+    }
+  }
+}

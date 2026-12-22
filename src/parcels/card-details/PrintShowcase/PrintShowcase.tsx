@@ -5,17 +5,9 @@ import { FlippableCard } from '@/parcels/details/FlippableCard/FlippableCard';
 import { Button } from '@/parcels/generic/Button/Button';
 import { backupImageUrl } from '@/parcels/overview/cards/CardGrid/CardGridEntry/createProps.ts';
 import { useUserLanguage } from '@/parcels/state/useUserLanguage';
-import type { DlcDataPrint } from '@/parcels/tcg/dlc/api';
-import type { MtgDataPrint } from '@/parcels/tcg/mtg/api';
-import type { PcgDataPrint } from '@/parcels/tcg/pcg/api';
 import type { TcgDataPrint } from '@/parcels/tcg/types';
 import type { Tcg } from '@/parcels/tcg/useTcgByLocation';
-
-const printTypeMapping = {
-  dlc: undefined! as DlcDataPrint,
-  mtg: undefined! as MtgDataPrint,
-  pcg: undefined! as PcgDataPrint,
-} as const satisfies Record<Tcg, TcgDataPrint>;
+import { createTypesafePrintHelper } from '../helpers';
 
 export const PrintShowcase = ({
   lang,
@@ -30,20 +22,7 @@ export const PrintShowcase = ({
   tcg: Tcg;
   transformable: boolean;
 }) => {
-  function usingTypesafePrint<R>(handlers: { [K in Tcg]?: (it: (typeof printTypeMapping)[K]) => R }): R | undefined {
-    switch (tcg) {
-      case 'dlc':
-        return handlers.dlc?.(print as DlcDataPrint);
-      case 'mtg':
-        return handlers.mtg?.(print as MtgDataPrint);
-      case 'pcg':
-        return handlers.pcg?.(print as PcgDataPrint);
-      default: {
-        const exhaustive: never = tcg;
-        return exhaustive;
-      }
-    }
-  }
+  const usingTypesafePrint = createTypesafePrintHelper(print, tcg);
 
   const [locale] = useUserLanguage();
   const { t } = useTranslation('details');

@@ -3,6 +3,8 @@ import { useMediaQuery } from '@mantine/hooks';
 import { getRouteApi, useNavigate } from '@tanstack/react-router';
 import { useCallback, useEffect, useMemo } from 'react';
 import { useAuth } from '@/parcels/auth/AuthContext.ts';
+import { DlcCardContent } from '@/parcels/card-details/CardContent/CardContent.dlc';
+import { MtgCardContent } from '@/parcels/card-details/CardContent/CardContent.mtg';
 import { PrintShowcase } from '@/parcels/card-details/PrintShowcase/PrintShowcase';
 import type { CardDetailsSearch } from '@/parcels/details/CardDetailsSearch.ts';
 import { DetailsAdminButton } from '@/parcels/details/DetailsAdminButton/DetailsAdminButton.tsx';
@@ -22,7 +24,7 @@ import { WorkMenuButton } from '@/parcels/homepage/Sidebar/WorkMenu/WorkMenuButt
 import { useActiveLists } from '@/parcels/lists/ActiveListsState.tsx';
 import { useOverviewWorkMenuStore, useOverviewWorkStore } from '@/parcels/selection/useOverviewWorkStore.ts';
 import { slugify } from '@/parcels/slugify.ts';
-import type { DlcDataPrint } from '@/parcels/tcg/dlc/api.ts';
+import type { DlcDataCard, DlcDataPrint } from '@/parcels/tcg/dlc/api.ts';
 import { getNameByTcg } from '@/parcels/tcg/getNameByTcg.ts';
 import { getTranslatedName, shouldBeRotated, shouldBeTransformed } from '@/parcels/tcg/helpers.ts';
 import type { MtgDataCard, MtgDataPrint } from '@/parcels/tcg/mtg/api.ts';
@@ -252,7 +254,7 @@ export function TcgPrintDetails() {
           {rulings.length > 0 && <RulingsDisplay rulings={rulings} />}
         </Flex>
 
-        <div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr' }}>
           <PrintShowcase
             lang={printLanguage}
             print={card.print}
@@ -260,6 +262,11 @@ export function TcgPrintDetails() {
             tcg={tcg}
             transformable={shouldBeTransformed(tcg, card)}
           />
+
+          <div>
+            {tcg === 'dlc' && <DlcCardContent card={card as unknown as DlcDataCard} cardSet={set} />}
+            {tcg === 'mtg' && <MtgCardContent card={card as MtgDataCard} cardSet={set} />}
+          </div>
         </div>
       </div>
     </TcgPrintDetailsContext>

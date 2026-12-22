@@ -1,0 +1,19 @@
+@layer structures {
+  .faces {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(2, 1fr);
+
+    &.isSingleFace {
+      grid-template-columns: 1.5fr 0.5fr;
+    }
+  }
+
+  .headlineSymbols {
+    align-items: center;
+    display: flex;
+    font-size: 1.125rem;
+    font-weight: 500;
+    gap: 0.1875rem;
+  }
+}
