@@ -24,3 +24,9 @@
     grid-template-columns: auto 1fr;
   }
 }
+
+.headerActions {
+  align-items: center;
+  display: flex;
+  gap: 0.5rem;
+}

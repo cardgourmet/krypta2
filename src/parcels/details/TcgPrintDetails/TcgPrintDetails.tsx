@@ -1,4 +1,4 @@
-import { Divider, Flex, Group, Space, Stack } from '@mantine/core';
+import { Flex, Group, Space, Stack } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { getRouteApi, useNavigate } from '@tanstack/react-router';
 import { useCallback, useEffect } from 'react';
@@ -18,9 +18,9 @@ import { TcgPrintContent } from '@/parcels/details/TcgPrintDetails/TcgPrintConte
 import { TcgPrintDetailsContext } from '@/parcels/details/TcgPrintDetails/TcgPrintDetailsContext.tsx';
 import { TcgPrintMeta } from '@/parcels/details/TcgPrintDetails/TcgPrintMeta/TcgPrintMeta.tsx';
 import { TcgPrintImageRenderer } from '@/parcels/details/TcgPrintImageRenderer.tsx';
-import { GourmetText } from '@/parcels/generic/mantine/GourmetText.tsx';
-import { useBreadcrumbs } from '@/parcels/homepage/Breadcrumbs/useBreadcrumbs.tsx';
 import { WorkMenuButton } from '@/parcels/homepage/Sidebar/WorkMenu/WorkMenuButton.tsx';
+import { PageContent } from '@/parcels/layout/PageContent/PageContent';
+import { PageHeader } from '@/parcels/layout/PageHeader/PageHeader';
 import { useActiveLists } from '@/parcels/lists/ActiveListsState.tsx';
 import { useOverviewWorkMenuStore, useOverviewWorkStore } from '@/parcels/selection/useOverviewWorkStore.ts';
 import { slugify } from '@/parcels/slugify.ts';
@@ -102,22 +102,12 @@ export function TcgPrintDetails() {
     [navigate, card, tcg],
   );
 
-  const { component, title } = useBreadcrumbs({
-    subpage: '',
-    moreSubpages: [
-      {
-        label: 'Sets',
-        href: `/${tcg}/sets`,
-      },
-      {
-        label: set.translations.en.name,
-        href: `/${tcg}/sets/${set.code.toLowerCase()}`,
-      },
-      {
-        label: getTranslatedName(tcg, card, printLanguage),
-      },
-    ],
-  });
+  const pageTitle = getTranslatedName(tcg, card, printLanguage);
+  const breadcrumbs = [
+    { label: 'Sets', href: `/${tcg}/sets` },
+    { label: set.translations.en.name, href: `/${tcg}/sets/${set.code.toLowerCase()}` },
+    { label: pageTitle },
+  ];
 
   // TODO: remove once all TCGs are migrated to the new card content
   const usesLegacyLayout = tcg !== 'mtg';
@@ -130,9 +120,22 @@ export function TcgPrintDetails() {
 
   return (
     <TcgPrintDetailsContext value={{ lang: printLanguage }}>
-      <div style={{ minHeight: '120vh' }}>
+      <PageContent
+        headerSlot={
+          <PageHeader
+            breadcrumbs={breadcrumbs}
+            endSlot={
+              <div className={styles.headerActions}>
+                <ShareMenu />
+                {user?.state === 'verified' && <ReportMenu />}
+                {user?.state === 'verified' && <ListButtons />}
+              </div>
+            }
+            pageTitle={pageTitle}
+          />
+        }
+      >
         <title>{`${card.name} (${set.translations?.en?.name} #${card.print.collectorNumber}) – ${getNameByTcg(tcg)} – Cardgourmet`}</title>
-        {component}
 
         {!mobileScreen && isAdmin && (
           <Stack
@@ -160,46 +163,6 @@ export function TcgPrintDetails() {
             <WorkMenuButton />
           </Stack>
         )}
-
-        <Stack
-          gap={'0'}
-          style={{
-            position: 'sticky',
-            top: 'var(--navbar-height)',
-            zIndex: 'var(--sticky-layer)',
-            backgroundColor: 'var(--gourmet-neutral-0)',
-          }}
-          mb={'1rem'}
-        >
-          <Group justify={'space-between'} align={'end'} p={'0.5rem 0'} mih={'3.5rem'}>
-            <GourmetText
-              cgmc={'neutral-9'}
-              cgmff={'title'}
-              fz={'1.75rem'}
-              fw={'500'}
-              lh={'1.25'}
-              style={{
-                overflow: 'hidden',
-                textOverflow: 'clip',
-                textWrap: 'wrap',
-                whiteSpace: 'normal',
-                overflowWrap: 'anywhere',
-                wordBreak: 'normal',
-              }}
-            >
-              {title?.label}
-            </GourmetText>
-
-            <Group p={'0 1rem'} gap={'0.5rem'} wrap={'nowrap'}>
-              <Group gap={'0.15rem'} wrap={'nowrap'}>
-                <ShareMenu />
-                {user?.state === 'verified' && <ReportMenu />}
-              </Group>
-              {user?.state === 'verified' && <ListButtons />}
-            </Group>
-          </Group>
-          <Divider w={'100%'} color={'var(--gourmet-neutral-3)'} />
-        </Stack>
 
         <ForwardedToDetailsBanner />
 
@@ -252,7 +215,7 @@ export function TcgPrintDetails() {
         </div>
 
         <RelatedSection card={card} tcg={tcg} />
-      </div>
+      </PageContent>
     </TcgPrintDetailsContext>
   );
 }
