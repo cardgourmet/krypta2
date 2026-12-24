@@ -55,6 +55,46 @@
     }
   }
 
+  .item {
+    display: block;
+    position: relative;
+  }
+
+  .label {
+    border-bottom-left-radius: 0.25rem;
+    border-bottom-right-radius: 0.25rem;
+    bottom: 0;
+    color: white;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    left: 0;
+    line-height: 1.4;
+    overflow: hidden;
+    padding: 0.75rem 0.125rem 0.25rem;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    text-align: center;
+    text-overflow: ellipsis;
+    text-shadow: 0 0 2px rgb(0 0 0 / 0.5);
+    white-space: nowrap;
+    /* stacking context for the backdrop below the text */
+    z-index: 0;
+
+    /* separate layer, so the mask fades background and blur but not the text */
+    &::before {
+      backdrop-filter: blur(4px);
+      background: linear-gradient(to top, rgb(0 0 0 / 0.75), rgb(0 0 0 / 0.4) 60%, transparent);
+      border-radius: inherit;
+      content: "";
+      inset: 0;
+      mask-image: linear-gradient(to top, black 40%, transparent);
+      position: absolute;
+      z-index: -1;
+    }
+  }
+
   .image {
     border-radius: 4px;
     display: block;

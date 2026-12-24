@@ -2,6 +2,7 @@ import { IconDiamond, IconHash, IconLanguage, IconPencil, IconSparkles } from '@
 import { Link } from '@tanstack/react-router';
 import { clsx } from 'clsx';
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { Extend, Structure } from '@/parcels/composition/extend';
 import type { CardDetailsSearch } from '@/parcels/details/CardDetailsSearch';
 import { usePrintDetailsContext } from '@/parcels/details/TcgPrintDetails/TcgPrintDetailsContext';
@@ -81,28 +82,47 @@ const FaceContent = ({
 
 const LanguageLink = ({
   cardName,
+  isCurrent = false,
   language,
   print,
 }: {
   cardName: string;
+  isCurrent?: boolean;
   language: string;
   print: Pick<MtgDataCard['allPrints'][number], 'collectorNumber' | 'setCode'>;
-}) => (
-  <Badge asChild interactive>
-    <Link
-      params={{
-        any: slugify(cardName),
-        collectorNumber: print.collectorNumber.toLowerCase(),
-        setCode: print.setCode.toLowerCase(),
-        tcg: 'mtg',
-      }}
-      search={(prev) => ({ ...prev, lang: language === 'en' ? undefined : language }) as CardDetailsSearch}
-      to="/$tcg/sets/$setCode/$collectorNumber/{-$any}"
-    >
-      {language}
-    </Link>
-  </Badge>
-);
+}) => {
+  const { t } = useTranslation('details');
+  const name = t(`languages.${language}`, { defaultValue: language });
+  const label = language.toUpperCase();
+
+  // the current language is only highlighted, linking to the page itself makes no sense
+  if (isCurrent) {
+    return (
+      <Badge color="blue" title={name}>
+        {label}
+      </Badge>
+    );
+  }
+
+  return (
+    <Badge asChild interactive>
+      <Link
+        aria-label={name}
+        title={name}
+        params={{
+          any: slugify(cardName),
+          collectorNumber: print.collectorNumber.toLowerCase(),
+          setCode: print.setCode.toLowerCase(),
+          tcg: 'mtg',
+        }}
+        search={(prev) => ({ ...prev, lang: language === 'en' ? undefined : language }) as CardDetailsSearch}
+        to="/$tcg/sets/$setCode/$collectorNumber/{-$any}"
+      >
+        {label}
+      </Link>
+    </Badge>
+  );
+};
 
 export const MtgCardContent = ({
   card,
@@ -167,23 +187,27 @@ export const MtgCardContent = ({
               iconSlot={<IconLanguage />}
               keySlot="Languages"
               valueSlot={
-                <div>
-                  <div>
-                    {printLanguages.map((language) => (
-                      <LanguageLink cardName={card.name} key={language} language={language} print={card.print} />
-                    ))}
-                  </div>
+                <div className={styles.languageList}>
+                  {printLanguages.map((language) => (
+                    <LanguageLink
+                      cardName={card.name}
+                      isCurrent={language === (lang || 'en')}
+                      key={language}
+                      language={language}
+                      print={card.print}
+                    />
+                  ))}
 
                   {reprintOnlyLanguages.length > 0 && (
-                    <div>
-                      <Typeset block size="sm" variant="secondary">
-                        Only in reprints
+                    <>
+                      <Typeset className={styles.languageListSeparator} size="sm" variant="secondary" weight={500}>
+                        and reprinted in
                       </Typeset>
 
                       {reprintOnlyLanguages.map(({ language, print }) => (
                         <LanguageLink cardName={card.name} key={language} language={language} print={print} />
                       ))}
-                    </div>
+                    </>
                   )}
                 </div>
               }

@@ -37,3 +37,16 @@
     gap: 0.1875rem;
   }
 }
+
+.languageList {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.languageListSeparator {
+  border-inline-start: var(--cgm-border-width) solid var(--cgm-border-secondary);
+  margin-inline: 0.25rem;
+  padding-inline-start: 0.5rem;
+}

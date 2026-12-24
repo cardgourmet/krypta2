@@ -60,6 +60,7 @@ export const ReprintGallery = ({ card, className, tcg, ...props }: ReprintGaller
       <div className={styles.grid}>
         {reprints.slice(0, maxVisibleReprints).map((print) => (
           <Link
+            className={styles.item}
             key={print.id}
             params={{
               any: slugify(card.name),
@@ -78,6 +79,10 @@ export const ReprintGallery = ({ card, className, tcg, ...props }: ReprintGaller
               }}
               src={print.imageUrls?.thumbnail ?? print.imageUrls?.full ?? backupImageUrl}
             />
+
+            <span aria-hidden className={styles.label}>
+              {`${print.setCode?.toUpperCase() ?? '?'}#${print.collectorNumber}`}
+            </span>
           </Link>
         ))}
       </div>
