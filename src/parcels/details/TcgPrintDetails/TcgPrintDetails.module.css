@@ -16,12 +16,41 @@
 }
 
 .layout {
+  column-gap: 2rem;
   display: grid;
-  gap: 2rem;
-  grid-template-columns: 1fr;
+  grid-template-areas:
+    "showcase"
+    "content"
+    "reprints";
 
   @media (width >= 48em) {
+    grid-template-areas:
+      "showcase content"
+      "reprints content";
     grid-template-columns: auto 1fr;
+    /* the content spans both rows, so the first row only depends on the showcase */
+    grid-template-rows: auto 1fr;
+  }
+}
+
+.showcase {
+  grid-area: showcase;
+
+  @media (width < 48em) {
+    margin-bottom: 2rem;
+  }
+}
+
+.content {
+  grid-area: content;
+}
+
+.reprints {
+  align-self: start;
+  grid-area: reprints;
+
+  @media (width >= 48em) {
+    margin-top: 1.5rem;
   }
 }
 

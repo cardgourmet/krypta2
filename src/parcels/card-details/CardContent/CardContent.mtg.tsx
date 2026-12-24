@@ -134,10 +134,12 @@ export const MtgCardContent = ({
 
   return (
     <div {...props}>
-      <div className={clsx(styles.faces, card.print.faces.length === 1 && styles.isSingleFace)}>
-        {card.print.faces.map((face) => (
-          <FaceContent face={face} key={face.id} />
-        ))}
+      <div className={styles.faces}>
+        <div className={clsx(styles.facesGrid, card.print.faces.length === 1 && styles.isSingleFace)}>
+          {card.print.faces.map((face) => (
+            <FaceContent face={face} key={face.id} />
+          ))}
+        </div>
       </div>
 
       <div className={styles.accordions}>
@@ -220,16 +222,15 @@ export const MtgCardContent = ({
             ))}
           </div>
         </Accordion>
-      </div>
 
-      {/* TODO: placeholder for mechanic tags */}
-      {mechanicTags.length > 0 && (
-        <div>
-          {mechanicTags.map((tag) => (
-            <Badge key={tag}>{tag}</Badge>
-          ))}
-        </div>
-      )}
+        {mechanicTags.length > 0 && (
+          <Accordion title="Mechanics">
+            {mechanicTags.map((tag) => (
+              <Badge key={tag}>{tag}</Badge>
+            ))}
+          </Accordion>
+        )}
+      </div>
     </div>
   );
 };

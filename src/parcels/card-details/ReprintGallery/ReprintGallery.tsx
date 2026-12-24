@@ -1,14 +1,30 @@
+import { IconArrowRight } from '@tabler/icons-react';
 import { Link } from '@tanstack/react-router';
 import { clsx } from 'clsx';
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Hyperlink } from '@/parcels/generic/Hyperlink/Hyperlink';
 import { Typeset } from '@/parcels/generic/Typeset/Typeset';
 import { backupImageUrl } from '@/parcels/overview/cards/CardGrid/CardGridEntry/createProps';
 import { slugify } from '@/parcels/slugify';
+import { dlcSearchParamsDefaults } from '@/parcels/tcg/dlc/types';
+import { mtgSearchParamsDefaults } from '@/parcels/tcg/mtg/types';
+import { pcgSearchParamsDefaults } from '@/parcels/tcg/pcg/types';
 import type { TcgDataPrintReference } from '@/parcels/tcg/types';
 import styles from './ReprintGallery.module.css';
 import type { ReprintGalleryProps } from './types';
 
+const maxVisibleReprints = 8;
+
+const searchParamsDefaults = {
+  dlc: dlcSearchParamsDefaults,
+  mtg: mtgSearchParamsDefaults,
+  pcg: pcgSearchParamsDefaults,
+};
+
 export const ReprintGallery = ({ card, className, tcg, ...props }: ReprintGalleryProps) => {
+  const { t } = useTranslation('details');
+
   const reprints = useMemo(
     () =>
       (card.allPrints as TcgDataPrintReference[])
@@ -21,12 +37,28 @@ export const ReprintGallery = ({ card, className, tcg, ...props }: ReprintGaller
 
   return (
     <section className={clsx(styles.base, className)} {...props}>
-      <Typeset size="lg" weight={500}>
-        Reprints
-      </Typeset>
+      <div className={styles.header}>
+        <Typeset className={styles.title} size="md" weight={500}>
+          Reprints
+        </Typeset>
+
+        <Hyperlink asChild size="sm" trailingIcon={<IconArrowRight />}>
+          <Link
+            params={{ tcg: tcg }}
+            search={{
+              ...searchParamsDefaults[tcg],
+              query: `cardid:"${card.id}" include:extras`,
+              uniqueBy: 'prints',
+            }}
+            to="/$tcg/cards"
+          >
+            {t('image.showAll', { count: card.allPrints.length })}
+          </Link>
+        </Hyperlink>
+      </div>
 
       <div className={styles.grid}>
-        {reprints.map((print) => (
+        {reprints.slice(0, maxVisibleReprints).map((print) => (
           <Link
             key={print.id}
             params={{

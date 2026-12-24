@@ -23,7 +23,8 @@
   border-radius: 15px;
   object-fit: contain;
   aspect-ratio: 672 / 936;
-  width: 18rem;
+  width: var(--flippable-card-width, 18rem);
+  max-width: var(--flippable-card-max-width, none);
 
   transition: transform 0.25s ease;
 

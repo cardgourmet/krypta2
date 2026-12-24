@@ -1,10 +1,9 @@
 import { IconRefresh, IconRotate2, IconRotateClockwise2 } from '@tabler/icons-react';
-import { useRef, useState } from 'react';
+import { type CSSProperties, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlippableCard } from '@/parcels/details/FlippableCard/FlippableCard';
 import { Button } from '@/parcels/generic/Button/Button';
 import { backupImageUrl } from '@/parcels/overview/cards/CardGrid/CardGridEntry/createProps.ts';
-import { useUserLanguage } from '@/parcels/state/useUserLanguage';
 import type { TcgDataPrint } from '@/parcels/tcg/types';
 import type { Tcg } from '@/parcels/tcg/useTcgByLocation';
 import { createTypesafePrintHelper } from '../helpers';
@@ -25,11 +24,11 @@ export const PrintShowcase = ({
 }) => {
   const usingTypesafePrint = createTypesafePrintHelper(print, tcg);
 
-  const [locale] = useUserLanguage();
   const { t } = useTranslation('details');
 
   const [, setFlipped] = useState(false);
   const [isRotated, setRotated] = useState(false);
+  const [imageWidth, setImageWidth] = useState<number>();
 
   const cardRef = useRef<HTMLDivElement>(null);
   const flipRef = useRef<HTMLDivElement>(null);
@@ -60,33 +59,25 @@ export const PrintShowcase = ({
   const rotateIcon =
     (rotatable < 0 && !isRotated) || (rotatable >= 0 && isRotated) ? <IconRotate2 /> : <IconRotateClockwise2 />;
 
-  const artists =
-    usingTypesafePrint({
-      dlc: (it) => [it.artist],
-      mtg: (it) => [it.artist],
-      pcg: (it) => it.illustrators,
-    }) ?? [];
-
   return (
-    <figure className={styles.base}>
+    <figure
+      className={styles.base}
+      style={imageWidth ? ({ '--print-showcase-image-width': `${imageWidth}px` } as CSSProperties) : undefined}
+    >
       <FlippableCard
         backUrl={backfaceUrl}
         backupUrl={backupImageUrl}
         cardRef={cardRef}
         flipRef={flipRef}
         frontUrl={frontfaceUrl}
+        onFrontLoad={(event) => setImageWidth(event.currentTarget.naturalWidth || undefined)}
       />
 
-      {artists.length > 0 && (
-        <legend>
-          {new Intl.ListFormat(locale, { type: 'conjunction' }).format(artists.filter(Boolean) as string[])}
-        </legend>
-      )}
-
       {(rotatable !== 0 || transformable) && (
-        <div>
+        <div className={styles.actions}>
           {transformable && (
             <Button
+              className={styles.fullWidth}
               leadingIcon={<IconRefresh />}
               onClick={() =>
                 setFlipped((flipped) => {
@@ -94,6 +85,8 @@ export const PrintShowcase = ({
                   return !flipped;
                 })
               }
+              size="sm"
+              variant="secondary"
             >
               {t('transform')}
             </Button>
@@ -101,6 +94,7 @@ export const PrintShowcase = ({
 
           {rotatable !== 0 && (
             <Button
+              className={styles.fullWidth}
               leadingIcon={rotateIcon}
               onClick={() =>
                 setRotated((rotated) => {
@@ -110,6 +104,8 @@ export const PrintShowcase = ({
                   return !rotated;
                 })
               }
+              size="sm"
+              variant="secondary"
             >
               {t('rotate')}
             </Button>

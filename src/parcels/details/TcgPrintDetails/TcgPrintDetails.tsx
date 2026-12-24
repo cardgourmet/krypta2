@@ -196,7 +196,7 @@ export function TcgPrintDetails() {
         )}
 
         <div className={styles.layout}>
-          <div>
+          <div className={styles.showcase}>
             <PrintShowcase
               lang={printLanguage}
               print={card.print}
@@ -204,14 +204,14 @@ export function TcgPrintDetails() {
               tcg={tcg}
               transformable={shouldBeTransformed(tcg, card)}
             />
-
-            <ReprintGallery card={card} tcg={tcg} />
           </div>
 
-          <div>
+          <div className={styles.content}>
             {tcg === 'dlc' && <DlcCardContent card={card as unknown as DlcDataCard} cardSet={set} />}
             {tcg === 'mtg' && <MtgCardContent card={card as MtgDataCard} cardSet={set} />}
           </div>
+
+          <ReprintGallery card={card} className={styles.reprints} tcg={tcg} />
         </div>
 
         <RelatedSection card={card} tcg={tcg} />
