@@ -4,6 +4,7 @@ import { IconCaretDownFilled, IconCheck, IconDiamond, IconHash, IconLanguage, Ic
 import { Link } from '@tanstack/react-router';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { languageSorting } from '@/parcels/card-details/helpers';
 import { CursorImageHover } from '@/parcels/generic/CursorImageHover/CursorImageHover.tsx';
 import { getImagesByTcgCardRelated } from '@/parcels/generic/CursorImageHover/getImagesByTcgCard.ts';
 import { GourmetText } from '@/parcels/generic/mantine/GourmetText.tsx';
@@ -342,29 +343,3 @@ function sortByPresorted<V, T>(toSort: V[], toSortValue: (v: V) => T, presorted:
   }
   return sorted;
 }
-
-const languageSorting = [
-  'en',
-  'de',
-  'fr',
-  'it',
-  'es',
-  'pt',
-  'el',
-  'ar',
-  'zhs',
-  'zht',
-  'he',
-  'jp',
-  'ja',
-  'ko',
-  'la',
-  'ph',
-  'ru',
-  'sa',
-  'qy',
-  'cmn',
-  'yue',
-  'th',
-  'id',
-];

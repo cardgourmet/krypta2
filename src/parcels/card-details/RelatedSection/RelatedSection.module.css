@@ -1,0 +1,11 @@
+@layer components {
+  .base {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .list {
+    display: grid;
+    gap: 0.25rem;
+  }
+}

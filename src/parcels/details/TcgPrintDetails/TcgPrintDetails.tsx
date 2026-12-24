@@ -1,18 +1,18 @@
 import { Divider, Flex, Group, Space, Stack } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { getRouteApi, useNavigate } from '@tanstack/react-router';
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useEffect } from 'react';
 import { useAuth } from '@/parcels/auth/AuthContext.ts';
 import { DlcCardContent } from '@/parcels/card-details/CardContent/CardContent.dlc';
 import { MtgCardContent } from '@/parcels/card-details/CardContent/CardContent.mtg';
 import { PrintShowcase } from '@/parcels/card-details/PrintShowcase/PrintShowcase';
+import { RelatedSection } from '@/parcels/card-details/RelatedSection/RelatedSection';
+import { ReprintGallery } from '@/parcels/card-details/ReprintGallery/ReprintGallery';
 import type { CardDetailsSearch } from '@/parcels/details/CardDetailsSearch.ts';
 import { DetailsAdminButton } from '@/parcels/details/DetailsAdminButton/DetailsAdminButton.tsx';
 import { ForwardedToDetailsBanner } from '@/parcels/details/TcgPrintDetails/ForwardedToDetailsBanner/ForwardedToDetailsBanner.tsx';
-import { type Legality, LegalityDisplay } from '@/parcels/details/TcgPrintDetails/LegalityDisplay/LegalityDisplay.tsx';
 import { ListButtons } from '@/parcels/details/TcgPrintDetails/ListButtons.tsx';
 import { ReportMenu } from '@/parcels/details/TcgPrintDetails/ReportMenu/ReportMenu.tsx';
-import { RulingsDisplay } from '@/parcels/details/TcgPrintDetails/RulingsDisplay/RulingsDisplay.tsx';
 import { ShareMenu } from '@/parcels/details/TcgPrintDetails/ShareMenu/ShareMenu.tsx';
 import { TcgPrintContent } from '@/parcels/details/TcgPrintDetails/TcgPrintContent/TcgPrintContent.tsx';
 import { TcgPrintDetailsContext } from '@/parcels/details/TcgPrintDetails/TcgPrintDetailsContext.tsx';
@@ -31,6 +31,7 @@ import type { MtgDataCard, MtgDataPrint } from '@/parcels/tcg/mtg/api.ts';
 import type { PcgDataPrint } from '@/parcels/tcg/pcg/api.ts';
 import type { TcgDataPrint } from '@/parcels/tcg/types.ts';
 import { type Tcg, useTcgByLocation } from '@/parcels/tcg/useTcgByLocation.ts';
+import styles from './TcgPrintDetails.module.css';
 
 export function TcgPrintDetails() {
   const tcg = useTcgByLocation() as Tcg;
@@ -118,24 +119,8 @@ export function TcgPrintDetails() {
     ],
   });
 
-  const legalities: Legality[] = useMemo(() => {
-    if (tcg === 'mtg') {
-      const c = card as MtgDataCard;
-
-      return Object.entries(c.print.legalities).map(([format, status]) => {
-        return { format: format, status: status } as Legality;
-      });
-    }
-    return [];
-  }, [card, tcg]);
-  const rulings: { date: string; text: string }[] = useMemo(() => {
-    if (tcg === 'mtg') {
-      const c = card as MtgDataCard;
-
-      return c.rulings;
-    }
-    return [];
-  }, [card, tcg]);
+  // TODO: remove once all TCGs are migrated to the new card content
+  const usesLegacyLayout = tcg !== 'mtg';
 
   const smallScreen = useMediaQuery('(max-width: 950px)');
   const mobileScreen = useMediaQuery('(max-width: 800px)');
@@ -218,56 +203,55 @@ export function TcgPrintDetails() {
 
         <ForwardedToDetailsBanner />
 
-        <Group justify={smallScreen ? 'center' : 'start'}>
-          <Flex
-            align={'start'}
-            wrap={'nowrap'}
-            direction={smallScreen ? 'column' : 'row'}
-            gap={smallScreen ? '1rem' : '0.1rem'}
-            w={'100%'}
-            maw={smallScreen ? '26rem' : ''}
-          >
-            <TcgPrintImageRenderer
-              tcg={tcg}
-              card={card}
-              w={smallScreen ? '100%' : ''}
-              align={smallScreen ? 'center' : 'start'}
+        {usesLegacyLayout && (
+          <>
+            <Group justify={smallScreen ? 'center' : 'start'}>
+              <Flex
+                align={'start'}
+                wrap={'nowrap'}
+                direction={smallScreen ? 'column' : 'row'}
+                gap={smallScreen ? '1rem' : '0.1rem'}
+                w={'100%'}
+                maw={smallScreen ? '26rem' : ''}
+              >
+                <TcgPrintImageRenderer
+                  tcg={tcg}
+                  card={card}
+                  w={smallScreen ? '100%' : ''}
+                  align={smallScreen ? 'center' : 'start'}
+                  lang={printLanguage}
+                />
+
+                <TcgPrintContent tcg={tcg} card={card} />
+
+                <TcgPrintMeta tcg={tcg} card={card} set={set} lang={printLanguage} setLang={setLanguage} />
+              </Flex>
+            </Group>
+
+            <Space h={'1.5rem'} />
+          </>
+        )}
+
+        <div className={styles.layout}>
+          <div>
+            <PrintShowcase
               lang={printLanguage}
+              print={card.print}
+              rotatable={shouldBeRotated(tcg, card)}
+              tcg={tcg}
+              transformable={shouldBeTransformed(tcg, card)}
             />
 
-            <TcgPrintContent tcg={tcg} card={card} />
-
-            <TcgPrintMeta tcg={tcg} card={card} set={set} lang={printLanguage} setLang={setLanguage} />
-          </Flex>
-        </Group>
-
-        <Space h={'1.5rem'} />
-
-        <Flex
-          wrap={'nowrap'}
-          align={smallScreen ? 'center' : 'start'}
-          direction={smallScreen ? 'column' : 'row'}
-          gap={smallScreen ? '2rem' : '1rem'}
-        >
-          {legalities.length > 0 && <LegalityDisplay legalities={legalities} />}
-
-          {rulings.length > 0 && <RulingsDisplay rulings={rulings} />}
-        </Flex>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'auto 1fr' }}>
-          <PrintShowcase
-            lang={printLanguage}
-            print={card.print}
-            rotatable={shouldBeRotated(tcg, card)}
-            tcg={tcg}
-            transformable={shouldBeTransformed(tcg, card)}
-          />
+            <ReprintGallery card={card} tcg={tcg} />
+          </div>
 
           <div>
             {tcg === 'dlc' && <DlcCardContent card={card as unknown as DlcDataCard} cardSet={set} />}
             {tcg === 'mtg' && <MtgCardContent card={card as MtgDataCard} cardSet={set} />}
           </div>
         </div>
+
+        <RelatedSection card={card} tcg={tcg} />
       </div>
     </TcgPrintDetailsContext>
   );

@@ -134,6 +134,25 @@
 }
 
 @font-face {
+  font-family: "Allo";
+  src: url("@/assets/fonts/AlloVariable-400to700-Friendly.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0000-007F, U+00A0-00FF, U+0400-045F, U+0490-0491, U+02BC, U+02C4-02C5, U+02DD, U+02EE, U+2000-206F, U+058F,
+    U+060B, U+09F3, U+0E3F, U+17DB, U+20A0-20CF;
+}
+
+@font-face {
+  font-family: "Allo";
+  src: url("@/assets/fonts/Allo-RegularOblique.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "ptcg-font";
   src: url("@/assets/fonts/ptcg-webfont.woff2") format("woff2");
   font-weight: 100 800;

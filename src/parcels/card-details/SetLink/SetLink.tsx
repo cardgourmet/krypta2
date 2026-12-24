@@ -38,7 +38,7 @@ export const SetLink = ({
       to="/$tcg/sets/$setCode"
       {...props}
     >
-      <FeaturedIcon size="lg" style={{ marginRight: '0.75rem' }} variant="secondary">
+      <FeaturedIcon size="lg" style={{ flexShrink: 0, marginRight: '0.75rem' }} variant="secondary">
         <TcgSetIcon setCode={setCode} tcg={tcg} />
       </FeaturedIcon>
 

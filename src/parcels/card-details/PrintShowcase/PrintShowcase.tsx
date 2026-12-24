@@ -8,6 +8,7 @@ import { useUserLanguage } from '@/parcels/state/useUserLanguage';
 import type { TcgDataPrint } from '@/parcels/tcg/types';
 import type { Tcg } from '@/parcels/tcg/useTcgByLocation';
 import { createTypesafePrintHelper } from '../helpers';
+import styles from './PrintShowcase.module.css';
 
 export const PrintShowcase = ({
   lang,
@@ -67,7 +68,7 @@ export const PrintShowcase = ({
     }) ?? [];
 
   return (
-    <figure>
+    <figure className={styles.base}>
       <FlippableCard
         backUrl={backfaceUrl}
         backupUrl={backupImageUrl}

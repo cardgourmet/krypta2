@@ -28,3 +28,39 @@ export function createTypesafePrintHelper(print: TcgDataPrint, tcg: Tcg) {
     }
   };
 }
+
+export const languageSorting = [
+  'en',
+  'de',
+  'fr',
+  'it',
+  'es',
+  'pt',
+  'el',
+  'ar',
+  'zhs',
+  'zht',
+  'he',
+  'jp',
+  'ja',
+  'ko',
+  'la',
+  'ph',
+  'ru',
+  'sa',
+  'qy',
+  'cmn',
+  'yue',
+  'th',
+  'id',
+];
+
+/** Sorts language codes by `languageSorting`, unknown languages are appended in their original order. */
+export function sortLanguages(languages: string[]): string[] {
+  const rank = (language: string) => {
+    const index = languageSorting.indexOf(language);
+    return index < 0 ? languageSorting.length : index;
+  };
+
+  return [...languages].sort((a, b) => rank(a) - rank(b));
+}

@@ -16,6 +16,7 @@
     font-weight: 500;
     gap: 0.25rem;
     margin-left: auto;
+    white-space: nowrap;
 
     & > svg {
       font-size: 1rem;

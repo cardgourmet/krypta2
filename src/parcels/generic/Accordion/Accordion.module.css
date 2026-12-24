@@ -1,0 +1,17 @@
+@layer components {
+  .base {
+    display: grid;
+  }
+
+  .trigger {
+    align-items: center;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    padding-block: 0.75rem;
+  }
+
+  .content {
+    padding-block: 0.75rem;
+  }
+}

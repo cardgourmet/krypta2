@@ -19,7 +19,7 @@
     color: var(--cgm-foreground-tertiary);
     border-top: var(--cgm-border-width) solid var(--cgm-border-tertiary);
     font-family: var(--cgm-serif-font-family);
-    font-size: 0.875rem;
+    font-size: 0.9375rem;
     font-style: italic;
     font-weight: 500;
     padding-top: 0.5rem;

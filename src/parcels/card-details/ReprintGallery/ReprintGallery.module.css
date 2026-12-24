@@ -1,0 +1,21 @@
+@layer components {
+  .base {
+    /* don't let the gallery widen the showcase column */
+    contain: inline-size;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .grid {
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(4rem, 1fr));
+  }
+
+  .image {
+    border-radius: 4px;
+    display: block;
+    height: auto;
+    width: 100%;
+  }
+}

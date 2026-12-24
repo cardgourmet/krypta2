@@ -2,10 +2,22 @@
   .faces {
     display: grid;
     gap: 1.5rem;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
 
-    &.isSingleFace {
-      grid-template-columns: 1.5fr 0.5fr;
+    @media (width >= 48em) {
+      grid-template-columns: repeat(2, 1fr);
+
+      &.isSingleFace {
+        grid-template-columns: 1.5fr 0.5fr;
+      }
+    }
+  }
+
+  .accordions {
+    margin-block: 1rem;
+
+    & > * + * {
+      border-top: var(--cgm-border-width) solid var(--cgm-border-tertiary);
     }
   }
 
