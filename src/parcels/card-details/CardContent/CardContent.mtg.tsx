@@ -20,6 +20,7 @@ import type { TcgDataSet } from '@/parcels/tcg/types';
 import { transform } from '@/utils/transform';
 import { CardText } from '../CardText/CardText';
 import { sortLanguages } from '../helpers';
+import { LegalityGrid } from '../LegalityGrid/LegalityGrid';
 import { SetLink } from '../SetLink/SetLink';
 import styles from './CardContent.module.css';
 
@@ -216,11 +217,7 @@ export const MtgCardContent = ({
         </Accordion>
 
         <Accordion title="Legalities">
-          {Object.entries(card.print.legalities).map(([format, status]) => (
-            <Typeset key={format}>
-              {format}: {status}
-            </Typeset>
-          ))}
+          <LegalityGrid legalities={card.print.legalities} />
         </Accordion>
 
         <Accordion title="Rulings">
