@@ -8,6 +8,8 @@ export type MenuDropdownItemProps = Composable<
   {
     icon?: ReactNode;
     disabled?: boolean;
+    /** Removes the space reserved for an icon, for menus without any icons. */
+    hideDecorator?: boolean;
   }
 >;
 

@@ -1,6 +1,6 @@
 import { Accordion, Group, SimpleGrid, Tooltip } from '@mantine/core';
 import { IconCursorText, IconPlusEqual, IconSearch } from '@tabler/icons-react';
-import { createFileRoute, notFound, stripSearchParams } from '@tanstack/react-router';
+import { createFileRoute, stripSearchParams } from '@tanstack/react-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import z from 'zod';
@@ -27,9 +27,9 @@ const paramsSchema = z.object({
 
 export const Route = createFileRoute('/$tcg/glossary/')({
   component: RouteComponent,
-  beforeLoad: ({ params }) => {
-    const allowed = ['mtg', 'dlc', 'pcg'];
-    if (!allowed.includes(params.tcg)) throw notFound({ data: { tcg: params.tcg } });
+  staticData: {
+    breadcrumb: { label: 'nav:glossary' },
+    tcgSwitchable: true,
   },
   validateSearch: paramsSchema,
   search: {
@@ -84,7 +84,7 @@ function RouteComponent() {
   }, [activeFilter, filters]);
 
   return (
-    <PageContent headerSlot={<PageHeader pageTitle="Filter Glossary" />}>
+    <PageContent headerSlot={<PageHeader />}>
       <div className={styles.searchContainer}>
         <Input
           leadingSlot={

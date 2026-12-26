@@ -18,13 +18,22 @@ const Root = ({ children, className, fullTriggerWidth = false, ...props }: MenuP
   );
 };
 
-export const MenuDropdownItem = ({ asChild, children, icon, disabled, ...props }: MenuDropdownItemProps) => {
+export const MenuDropdownItem = ({
+  asChild,
+  children,
+  icon,
+  disabled,
+  hideDecorator = false,
+  ...props
+}: MenuDropdownItemProps) => {
   const Component = asChild ? Slot : 'div';
 
   return (
     <DropdownMenuItem asChild className={styles.item} disabled={disabled}>
       <Component {...props}>
-        <div className={styles.decorator}>{icon && <div className={styles.iconContainer}>{icon}</div>}</div>
+        {!hideDecorator && (
+          <div className={styles.decorator}>{icon && <div className={styles.iconContainer}>{icon}</div>}</div>
+        )}
 
         <Slottable>{children}</Slottable>
       </Component>

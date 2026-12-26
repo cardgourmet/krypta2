@@ -1,4 +1,4 @@
-import { createFileRoute, notFound, stripSearchParams } from '@tanstack/react-router';
+import { createFileRoute, stripSearchParams } from '@tanstack/react-router';
 import type { GourmetApiResponse } from '@/parcels/api/handleApiCall.tsx';
 import { SetsOverview } from '@/parcels/overview/sets/SetsOverview.tsx';
 import { fetchDlcSets } from '@/parcels/tcg/dlc/api.ts';
@@ -8,9 +8,8 @@ import { type TcgDataSets, tcgSetsParamsDefaults, tcgSetsParamsSchema } from '@/
 
 export const Route = createFileRoute('/$tcg/sets/')({
   component: RouteComponent,
-  beforeLoad: ({ params }) => {
-    const allowed = ['mtg', 'dlc', 'pcg'];
-    if (!allowed.includes(params.tcg)) throw notFound({ data: { tcg: params.tcg } });
+  staticData: {
+    tcgSwitchable: true,
   },
   loader: async ({ params }) => {
     let res: GourmetApiResponse<TcgDataSets> | undefined;

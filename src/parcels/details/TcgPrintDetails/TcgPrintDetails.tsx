@@ -103,11 +103,6 @@ export function TcgPrintDetails() {
   );
 
   const pageTitle = getTranslatedName(tcg, card, printLanguage);
-  const breadcrumbs = [
-    { label: 'Sets', href: `/${tcg}/sets` },
-    { label: set.translations.en.name, href: `/${tcg}/sets/${set.code.toLowerCase()}` },
-    { label: pageTitle },
-  ];
 
   // TODO: remove once all TCGs are migrated to the new card content
   const usesLegacyLayout = tcg !== 'mtg';
@@ -123,7 +118,6 @@ export function TcgPrintDetails() {
       <PageContent
         headerSlot={
           <PageHeader
-            breadcrumbs={breadcrumbs}
             endSlot={
               <div className={styles.headerActions}>
                 <ShareMenu />

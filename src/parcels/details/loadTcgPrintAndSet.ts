@@ -3,6 +3,7 @@ import { slugify } from '@/parcels/slugify.ts';
 import { fetchTcgPrint } from '@/parcels/tcg/fetchTcgPrint.tsx';
 import { fetchTcgSet } from '@/parcels/tcg/fetchTcgSet.tsx';
 import type { MtgDataCard, MtgDataSet } from '@/parcels/tcg/mtg/api.ts';
+import type { TcgDataSet } from '@/parcels/tcg/types.ts';
 import type { Tcg } from '@/parcels/tcg/useTcgByLocation.ts';
 
 export type TcgDetailParams = {
@@ -11,7 +12,15 @@ export type TcgDetailParams = {
   any?: string | undefined;
 };
 
-export const loadTcgPrintAndSet = async (tcg: Tcg, params: TcgDetailParams, userId?: string) => {
+/**
+ * @param knownSet - The set from the parent route (resolved by the set code in the URL), avoids fetching it again.
+ */
+export const loadTcgPrintAndSet = async (
+  tcg: Tcg,
+  params: TcgDetailParams,
+  userId?: string,
+  knownSet?: Promise<TcgDataSet | null | undefined>,
+) => {
   const res = await fetchTcgPrint(tcg, params.setCode, params.collectorNumber, userId);
   if (!res?.data) {
     throw notFound();
@@ -34,11 +43,9 @@ export const loadTcgPrintAndSet = async (tcg: Tcg, params: TcgDetailParams, user
     });
   }
 
-  const res2 = await fetchTcgSet(tcg, cardWithPrints.print.setId);
-  if (!res2.data) {
-    throw notFound();
-  }
-  const printSet = res2.data;
+  const setId = cardWithPrints.print.setId;
+  const parentSet = await knownSet;
+  const printSet = parentSet?.id === setId ? parentSet : (await fetchTcgSet(tcg, setId)).data;
   if (!printSet) {
     throw notFound();
   }

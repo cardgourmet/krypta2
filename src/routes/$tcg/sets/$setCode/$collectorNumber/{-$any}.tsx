@@ -1,7 +1,8 @@
-import { createFileRoute, notFound, stripSearchParams } from '@tanstack/react-router';
+import { createFileRoute, stripSearchParams } from '@tanstack/react-router';
 import { cardDetailDefaults, cardDetailSearchSchema } from '@/parcels/details/CardDetailsSearch.ts';
 import { loadTcgPrintAndSet } from '@/parcels/details/loadTcgPrintAndSet.ts';
 import { TcgPrintDetails } from '@/parcels/details/TcgPrintDetails/TcgPrintDetails.tsx';
+import { fromLoaderData } from '@/parcels/layout/Breadcrumbs/useBreadcrumbTrail';
 import type { Tcg } from '@/parcels/tcg/useTcgByLocation.ts';
 
 export const Route = createFileRoute('/$tcg/sets/$setCode/$collectorNumber/{-$any}')({
@@ -10,12 +11,16 @@ export const Route = createFileRoute('/$tcg/sets/$setCode/$collectorNumber/{-$an
   search: {
     middlewares: [stripSearchParams(cardDetailDefaults)],
   },
-  loader: async ({ params, context }) => {
-    const allowed = ['mtg', 'dlc', 'pcg'];
-    if (!allowed.includes(params.tcg)) throw notFound({ data: { tcg: params.tcg } });
-
+  loader: async ({ params, context, parentMatchPromise }) => {
     const userId = context.auth.user?.state === 'verified' ? context.auth.user?.id : undefined;
-    return loadTcgPrintAndSet(params.tcg as Tcg, params, userId);
+    const parentSet = parentMatchPromise.then((match) => match.loaderData);
+
+    return loadTcgPrintAndSet(params.tcg as Tcg, params, userId, parentSet);
+  },
+  staticData: {
+    breadcrumb: {
+      label: fromLoaderData<Awaited<ReturnType<typeof loadTcgPrintAndSet>>>(({ print }) => print.name),
+    },
   },
 });
 

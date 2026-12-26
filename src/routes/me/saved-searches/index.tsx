@@ -19,6 +19,9 @@ export const savedSearchesParamsSchema = z.object({
 
 export const Route = createFileRoute('/me/saved-searches/')({
   component: RouteComponent,
+  staticData: {
+    breadcrumb: { label: 'nav:user.savedSearches' },
+  },
   loader: async ({ context }) => {
     if (context.auth?.user?.state !== 'verified') {
       throw redirect({
