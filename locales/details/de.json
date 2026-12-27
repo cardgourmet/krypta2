@@ -56,6 +56,11 @@
       },
       "cancel": "Abbrechen",
       "sendReport": "Meldung senden"
+    },
+    "knownIssuesBanner": {
+      "title_one": "{{count}} bekanntes Problem",
+      "title_other": "{{count}} bekannte Probleme",
+      "description": "Angezeigte Daten dieses Prints könnten inkorrekt sein."
     }
   },
   "legality": {
@@ -100,5 +105,8 @@
     "yue": "Kantonesisch",
     "th": "Thai",
     "id": "Indonesisch"
+  },
+  "actions": {
+    "more": "Weitere Aktionen"
   }
 }

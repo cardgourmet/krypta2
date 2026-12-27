@@ -6,6 +6,7 @@ export type FeaturedIconProps = Extend<
   {
     accent?: Accent;
     size?: 'sm' | 'md' | 'lg' | 'xl';
-    variant?: 'primary' | 'secondary' | 'outline';
+    /** `tertiary` uses translucent colors and also works on colored surfaces. */
+    variant?: 'primary' | 'secondary' | 'tertiary';
   }
 >;

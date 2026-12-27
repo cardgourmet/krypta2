@@ -28,7 +28,7 @@
       --button-radius: 0.5rem;
 
       &:has(.iconContainer:only-child) {
-        --button-padding-inline: 0.5625rem;
+        --button-padding-inline: 0.5rem;
       }
     }
 

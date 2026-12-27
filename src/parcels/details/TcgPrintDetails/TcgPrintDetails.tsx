@@ -1,19 +1,19 @@
 import { Flex, Group, Space, Stack } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { getRouteApi, useNavigate } from '@tanstack/react-router';
-import { useCallback, useEffect } from 'react';
+import { Suspense, useCallback, useEffect, useMemo } from 'react';
 import { useAuth } from '@/parcels/auth/AuthContext.ts';
+import { CardActionsMenu } from '@/parcels/card-details/CardActionsMenu/CardActionsMenu';
 import { DlcCardContent } from '@/parcels/card-details/CardContent/CardContent.dlc';
 import { MtgCardContent } from '@/parcels/card-details/CardContent/CardContent.mtg';
+import { FavoriteButton } from '@/parcels/card-details/FavoriteButton/FavoriteButton';
+import { KnownIssuesBanner } from '@/parcels/card-details/KnownIssuesBanner/KnownIssuesBanner';
 import { PrintShowcase } from '@/parcels/card-details/PrintShowcase/PrintShowcase';
 import { RelatedSection } from '@/parcels/card-details/RelatedSection/RelatedSection';
 import { ReprintGallery } from '@/parcels/card-details/ReprintGallery/ReprintGallery';
 import type { CardDetailsSearch } from '@/parcels/details/CardDetailsSearch.ts';
 import { DetailsAdminButton } from '@/parcels/details/DetailsAdminButton/DetailsAdminButton.tsx';
 import { ForwardedToDetailsBanner } from '@/parcels/details/TcgPrintDetails/ForwardedToDetailsBanner/ForwardedToDetailsBanner.tsx';
-import { ListButtons } from '@/parcels/details/TcgPrintDetails/ListButtons.tsx';
-import { ReportMenu } from '@/parcels/details/TcgPrintDetails/ReportMenu/ReportMenu.tsx';
-import { ShareMenu } from '@/parcels/details/TcgPrintDetails/ShareMenu/ShareMenu.tsx';
 import { TcgPrintContent } from '@/parcels/details/TcgPrintDetails/TcgPrintContent/TcgPrintContent.tsx';
 import { TcgPrintDetailsContext } from '@/parcels/details/TcgPrintDetails/TcgPrintDetailsContext.tsx';
 import { TcgPrintMeta } from '@/parcels/details/TcgPrintDetails/TcgPrintMeta/TcgPrintMeta.tsx';
@@ -22,6 +22,7 @@ import { WorkMenuButton } from '@/parcels/homepage/Sidebar/WorkMenu/WorkMenuButt
 import { PageContent } from '@/parcels/layout/PageContent/PageContent';
 import { PageHeader } from '@/parcels/layout/PageHeader/PageHeader';
 import { useActiveLists } from '@/parcels/lists/ActiveListsState.tsx';
+import type { ListApiResource } from '@/parcels/lists/api.ts';
 import { useOverviewWorkMenuStore, useOverviewWorkStore } from '@/parcels/selection/useOverviewWorkStore.ts';
 import { slugify } from '@/parcels/slugify.ts';
 import type { DlcDataCard, DlcDataPrint } from '@/parcels/tcg/dlc/api.ts';
@@ -38,7 +39,7 @@ export function TcgPrintDetails() {
   const { user } = useAuth();
 
   const routeApi = getRouteApi(`/$tcg/sets/$setCode/$collectorNumber/{-$any}`);
-  const { print: card, set, listResources } = routeApi.useLoaderData();
+  const { print: card, set, listResources, openReportCount } = routeApi.useLoaderData();
   const { lang: printLanguage } = routeApi.useSearch() as CardDetailsSearch;
 
   const setPrintDetailsId = useOverviewWorkMenuStore((state) => state.setPrintDetailsId);
@@ -51,6 +52,10 @@ export function TcgPrintDetails() {
   }, [card.print.id, setPrintDetailsId]);
 
   useActiveLists(undefined, listResources ?? []);
+  const listResource = useMemo<ListApiResource>(
+    () => ({ game: tcg, id: card.print.id, isRaw: false, resolved: card, resourceType: 'card' }),
+    [card, tcg],
+  );
 
   const navigate = useNavigate();
   const setLanguage = useCallback(
@@ -118,12 +123,16 @@ export function TcgPrintDetails() {
       <PageContent
         headerSlot={
           <PageHeader
-            endSlot={
-              <div className={styles.headerActions}>
-                <ShareMenu />
-                {user?.state === 'verified' && <ReportMenu />}
-                {user?.state === 'verified' && <ListButtons />}
-              </div>
+            actionsSlot={
+              // <div className={styles.headerActions}>
+              //   <ShareMenu />
+              //   {user?.state === 'verified' && <ReportMenu />}
+              //   {user?.state === 'verified' && <ListButtons />}
+              // </div>
+              <>
+                <FavoriteButton resource={listResource} />
+                <CardActionsMenu card={card} listResource={listResource} openReportCount={openReportCount} tcg={tcg} />
+              </>
             }
             pageTitle={pageTitle}
           />
@@ -201,6 +210,10 @@ export function TcgPrintDetails() {
           </div>
 
           <div className={styles.content}>
+            <Suspense fallback={null}>
+              <KnownIssuesBanner className={styles.knownIssues} openReportCount={openReportCount} />
+            </Suspense>
+
             {tcg === 'dlc' && <DlcCardContent card={card as unknown as DlcDataCard} cardSet={set} />}
             {tcg === 'mtg' && <MtgCardContent card={card as MtgDataCard} cardSet={set} />}
           </div>

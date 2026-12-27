@@ -31,7 +31,7 @@
     }
   },
   "report": {
-    "knownIssues_one": "There is {{count}} known issues for this print. Displayed data might not be accurate.",
+    "knownIssues_one": "There is {{count}} known issue for this print. Displayed data might not be accurate.",
     "knownIssues_other": "There are {{count}} known issues for this print. Displayed data might not be accurate.",
     "title": "Report Page",
     "options": {
@@ -56,6 +56,11 @@
       },
       "cancel": "Cancel",
       "sendReport": "Send report"
+    },
+    "knownIssuesBanner": {
+      "title_one": "{{count}} known issue",
+      "title_other": "{{count}} known issues",
+      "description": "Displayed data of this print might not be accurate."
     }
   },
   "legality": {
@@ -100,5 +105,8 @@
     "yue": "Cantonese",
     "th": "Thai",
     "id": "Indonesian"
+  },
+  "actions": {
+    "more": "More actions"
   }
 }

@@ -3,6 +3,7 @@ import { cardDetailDefaults, cardDetailSearchSchema } from '@/parcels/details/Ca
 import { loadTcgPrintAndSet } from '@/parcels/details/loadTcgPrintAndSet.ts';
 import { TcgPrintDetails } from '@/parcels/details/TcgPrintDetails/TcgPrintDetails.tsx';
 import { fromLoaderData } from '@/parcels/layout/Breadcrumbs/useBreadcrumbTrail';
+import { getOpenReports } from '@/parcels/reports/api.ts';
 import type { Tcg } from '@/parcels/tcg/useTcgByLocation.ts';
 
 export const Route = createFileRoute('/$tcg/sets/$setCode/$collectorNumber/{-$any}')({
@@ -15,7 +16,15 @@ export const Route = createFileRoute('/$tcg/sets/$setCode/$collectorNumber/{-$an
     const userId = context.auth.user?.state === 'verified' ? context.auth.user?.id : undefined;
     const parentSet = parentMatchPromise.then((match) => match.loaderData);
 
-    return loadTcgPrintAndSet(params.tcg as Tcg, params, userId, parentSet);
+    const data = await loadTcgPrintAndSet(params.tcg as Tcg, params, userId, parentSet);
+
+    // not awaited, so the page doesn't wait for it (consumed with `use()`)
+    const openReportCount = getOpenReports(params.tcg as Tcg, 'print', data.print.print.id).then(
+      (response) => response.data?.items?.length ?? 0,
+      () => 0,
+    );
+
+    return { ...data, openReportCount };
   },
   staticData: {
     breadcrumb: {

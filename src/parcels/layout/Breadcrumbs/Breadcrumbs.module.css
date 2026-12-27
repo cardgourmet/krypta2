@@ -52,7 +52,7 @@
       color 0.1s;
 
     &:has(.icon) {
-      padding-inline: 0.25rem;
+      padding-inline: 0.125rem;
     }
   }
 

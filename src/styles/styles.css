@@ -32,6 +32,10 @@
     --cgm-shadow-lg: 0px 12px 16px -4px #00000014, 0px 4px 6px -2px #00000008, 0px 2px 2px -1px #0000000a;
   }
 
+  html {
+    scroll-padding-top: var(--cgm-sticky-top);
+  }
+
   body {
     font-family:
       -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans",
@@ -180,7 +184,6 @@ html[data-mantine-color-scheme="auto"] {
   --sidebar-layer: 30;
   --modal-layer: 40;
 
-  --navbar-height: 3.5rem;
   --sidebar-width: 3.5rem;
   --workmenu-width: 16rem;
 
@@ -212,4 +215,17 @@ html[data-mantine-color-scheme="auto"] {
   --gourmet-dropdown-hover-bg: light-dark(var(--gourmet-neutral-1), var(--gourmet-neutral-2));
   --gourmet-dropdown-bg: light-dark(var(--gourmet-neutral-0), var(--gourmet-neutral-3));
   --gourmet-dropdown-bd: light-dark(var(--gourmet-neutral-3), var(--gourmet-neutral-5));
+
+  /** new variables, definitely needed */
+  --navbar-height: 3.5rem;
+  --cgm-page-header-compact-height: 3.25rem;
+  --cgm-sticky-top: var(--navbar-height);
+
+  &:has([data-cgm-page-header]) {
+    --cgm-sticky-top: calc(var(--navbar-height) + var(--cgm-page-header-compact-height));
+  }
+
+  @media (width >= 48em) {
+    --cgm-page-header-compact-height: 3.5rem;
+  }
 }

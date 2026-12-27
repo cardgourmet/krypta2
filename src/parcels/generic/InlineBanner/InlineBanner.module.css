@@ -1,0 +1,114 @@
+@layer components {
+  .base {
+    align-items: center;
+    background-color: var(--cgm-background-surface);
+    border: var(--cgm-border-width) solid var(--cgm-border-secondary);
+    border-radius: 0.75rem;
+    box-shadow: var(--cgm-shadow-lg);
+    display: flex;
+    font-family: "Allo", sans-serif;
+    font-optical-sizing: auto;
+    font-size: 0.875rem;
+    font-weight: 500;
+    gap: 0.5rem;
+    line-height: 1.25rem;
+    padding: 0.625rem 0.75rem;
+
+    /* the featured icon is taller than a line, so it gets less padding to keep the banner slim */
+    &:has(.featuredIcon) {
+      gap: 0.75rem;
+      padding-block: 0.5rem;
+      padding-inline-start: 0.5rem;
+    }
+
+    /* same distance to the top and the start edge */
+    &:has(.plainIcon) {
+      padding-inline-start: 0.625rem;
+    }
+
+    &[data-cgm-variant="solid"] {
+      /*
+       * `(l - threshold) * infinity` is either positive or negative infinity, which clamp() turns
+       * into its min or max value. This pushes light accents (e.g. orange) further up and dark
+       * accents further down, so the foreground below always has enough contrast.
+       * TODO: replace the foreground with contrast-color() once it is widely supported
+       */
+      --inline-banner-background: oklch(from var(--cgm-accent) calc(l + clamp(-0.08, (l - 0.55) * infinity, 0.08)) c h);
+      --inline-banner-foreground: oklch(
+        from var(--inline-banner-background) clamp(0.2, (0.55 - l) * infinity, 1) calc(c * 0.25) h
+      );
+
+      background-color: var(--inline-banner-background);
+      border-color: var(--cgm-border-primary);
+      color: var(--inline-banner-foreground);
+
+      & .plainIcon,
+      & .title {
+        color: inherit;
+      }
+
+      & .supportingText {
+        color: color-mix(in oklch, var(--inline-banner-foreground), var(--inline-banner-background) 25%);
+      }
+    }
+  }
+
+  .actions {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.5rem;
+    margin-inline-start: auto;
+  }
+
+  .content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    /* overrides the global paragraph font from the mantine-reset layer */
+    font-family: inherit;
+    gap: 0.125rem;
+    margin: 0;
+    min-width: 0;
+
+    @media (width >= 48em) {
+      flex-direction: row;
+      gap: 0.375rem;
+    }
+  }
+
+  .featuredIcon {
+    align-self: start;
+    flex-shrink: 0;
+  }
+
+  .plainIcon {
+    align-self: start;
+    color: var(--cgm-accent);
+    display: flex;
+    flex-shrink: 0;
+    font-size: 1.25rem;
+
+    & svg {
+      height: 1em;
+      width: 1em;
+    }
+  }
+
+  .supportingText {
+    color: var(--cgm-foreground-secondary);
+
+    @media (width >= 48em) {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  .title {
+    color: var(--cgm-foreground-primary);
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+}

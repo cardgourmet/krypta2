@@ -45,6 +45,10 @@
   grid-area: content;
 }
 
+.knownIssues {
+  margin-bottom: 1.5rem;
+}
+
 .reprints {
   align-self: start;
   grid-area: reprints;

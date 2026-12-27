@@ -17,6 +17,7 @@
   .header {
     position: sticky;
     z-index: var(--sticky-layer);
+    /* TODO: use shared sticky offset (navbar + compact page header) once migrated to PageHeader */
     top: var(--navbar-height);
 
     padding: 1rem 0 1rem 0;
