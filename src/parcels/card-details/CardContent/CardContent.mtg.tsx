@@ -148,7 +148,7 @@ export const MtgCardContent = ({
           <LegalityGrid legalities={card.print.legalities} />
         </Accordion>
 
-        <Accordion title="Rulings">
+        <Accordion count={card.rulings.length} disabled={card.rulings.length === 0} title="Rulings">
           <div
             style={{
               display: 'grid',
