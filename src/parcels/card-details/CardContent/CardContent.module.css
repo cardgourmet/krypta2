@@ -36,6 +36,10 @@
     font-weight: 500;
     gap: 0.1875rem;
   }
+
+  .priceStats {
+    margin-top: 1.5rem;
+  }
 }
 
 .languageList {

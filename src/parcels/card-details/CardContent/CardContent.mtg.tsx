@@ -22,6 +22,7 @@ import { transform } from '@/utils/transform';
 import { CardText } from '../CardText/CardText';
 import { sortLanguages } from '../helpers';
 import { LegalityGrid } from '../LegalityGrid/LegalityGrid';
+import { PriceStats } from '../PriceStats/PriceStats';
 import { SetLink } from '../SetLink/SetLink';
 import styles from './CardContent.module.css';
 
@@ -231,6 +232,8 @@ export const MtgCardContent = ({
               }
             />
           </KeyValueList>
+
+          <PriceStats className={styles.priceStats} locale={locale} prices={card.print.prices} />
         </Accordion>
 
         <Accordion title="Legalities">
