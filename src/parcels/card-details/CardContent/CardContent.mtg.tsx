@@ -8,6 +8,7 @@ import type { CardDetailsSearch } from '@/parcels/details/CardDetailsSearch';
 import { usePrintDetailsContext } from '@/parcels/details/TcgPrintDetails/TcgPrintDetailsContext';
 import { Accordion } from '@/parcels/generic/Accordion/Accordion';
 import { Badge } from '@/parcels/generic/Badge/Badge';
+import { Hyperlink } from '@/parcels/generic/Hyperlink/Hyperlink';
 import { KeyValueList } from '@/parcels/generic/KeyValueList/KeyValueList';
 import { Typeset } from '@/parcels/generic/Typeset/Typeset';
 import { slugify } from '@/parcels/slugify';
@@ -16,7 +17,7 @@ import type { MtgDataCard, MtgDataPrintFace } from '@/parcels/tcg/mtg/api';
 import { MtgColorIndicator } from '@/parcels/tcg/mtg/details/MtgColorIndicator/MtgColorIndicator';
 import { MtgSymbolSVG } from '@/parcels/tcg/mtg/details/MtgSymbolSVG/MtgSymbolSVG';
 import { renderRichMtgText } from '@/parcels/tcg/mtg/renderRichMtgText';
-import type { TcgDataSet } from '@/parcels/tcg/types';
+import { type TcgDataSet, tcgSearchParamsDefaults } from '@/parcels/tcg/types';
 import { transform } from '@/utils/transform';
 import { CardText } from '../CardText/CardText';
 import { sortLanguages } from '../helpers';
@@ -182,7 +183,23 @@ export const MtgCardContent = ({
               valueSlot={card.print.finishes.join(', ')}
             />
 
-            <KeyValueList.Item iconSlot={<IconPencil />} keySlot="Artist" valueSlot={card.print.artist} />
+            <KeyValueList.Item
+              iconSlot={<IconPencil />}
+              keySlot="Artist"
+              valueSlot={
+                card.print.artist && (
+                  <Hyperlink asChild size="md">
+                    <Link
+                      params={{ tcg: 'mtg' }}
+                      search={{ ...tcgSearchParamsDefaults, query: `artist="${card.print.artist}"` }}
+                      to="/$tcg/cards"
+                    >
+                      {card.print.artist}
+                    </Link>
+                  </Hyperlink>
+                )
+              }
+            />
 
             <KeyValueList.Item
               iconSlot={<IconLanguage />}
