@@ -3,9 +3,26 @@
     align-items: center;
     background-color: var(--cgm-background-primary);
     border-radius: 1rem;
+    column-gap: 0.75rem;
     display: flex;
     padding: 0.75rem;
     text-decoration: none;
+  }
+
+  .details {
+    @media (width < 48em) {
+      display: flex;
+      flex-direction: column;
+      row-gap: 0.125rem;
+    }
+  }
+
+  .featuredIcon {
+    flex-shrink: 0;
+
+    @media (width < 48em) {
+      align-self: start;
+    }
   }
 
   .linkText {
@@ -18,10 +35,27 @@
     margin-left: auto;
     white-space: nowrap;
 
+    @media (width < 48em) {
+      align-self: start;
+      margin-top: 0.125rem;
+    }
+
     & > svg {
       font-size: 1rem;
       height: 1em;
       width: 1em;
     }
+  }
+
+  .setCode {
+    vertical-align: middle;
+    /* sits in the text flow behind the name, so it follows the last line when the name wraps */
+    /* biome-ignore lint/suspicious/noDuplicateProperties: progressive enhancement */
+    vertical-align: center;
+  }
+
+  .setName {
+    /* an end margin stays on the previous line if the badge wraps, a start margin on the badge would indent it */
+    margin-inline-end: 0.375rem;
   }
 }

@@ -38,20 +38,18 @@ export const SetLink = ({
       to="/$tcg/sets/$setCode"
       {...props}
     >
-      <FeaturedIcon size="lg" style={{ flexShrink: 0, marginRight: '0.75rem' }} variant="secondary">
+      <FeaturedIcon className={styles.featuredIcon} size="lg" variant="secondary">
         <TcgSetIcon setCode={setCode} tcg={tcg} />
       </FeaturedIcon>
 
-      <div>
-        <div style={{ alignItems: 'center', display: 'flex' }}>
-          <Typeset size="md" style={{ marginRight: '0.5rem' }} weight={600}>
-            {cardSet.translations.en.name}
-          </Typeset>
+      <div className={styles.details}>
+        <Typeset block size="md" weight={600}>
+          <span className={styles.setName}>{cardSet.translations.en.name}</span>
 
-          <Badge shape="pill" size="sm">
+          <Badge className={styles.setCode} shape="pill" size="sm">
             {setCode}
           </Badge>
-        </div>
+        </Typeset>
 
         <Typeset block size="sm" variant="secondary">
           {[
