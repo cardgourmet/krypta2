@@ -107,6 +107,7 @@
     "id": "Indonesisch"
   },
   "actions": {
-    "more": "Weitere Aktionen"
+    "more": "Weitere Aktionen",
+    "label": "Kartenaktionen"
   }
 }

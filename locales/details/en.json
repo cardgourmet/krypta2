@@ -107,6 +107,7 @@
     "id": "Indonesian"
   },
   "actions": {
-    "more": "More actions"
+    "more": "More actions",
+    "label": "Card actions"
   }
 }

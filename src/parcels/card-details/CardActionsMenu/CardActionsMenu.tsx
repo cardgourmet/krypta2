@@ -64,7 +64,7 @@ export const CardActionsMenu = ({ card, listResource, openReportCount, tcg }: Ca
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button aria-label={t('actions.more')} leadingIcon={<IconDots />} size="sm" variant="tertiary" />
+          <Button aria-label={t('actions.more')} leadingIcon={<IconDots />} size="sm" variant="secondary" />
         </DropdownMenuTrigger>
 
         <DropdownMenuPortal>

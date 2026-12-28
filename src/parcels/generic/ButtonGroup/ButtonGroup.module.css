@@ -1,0 +1,7 @@
+@layer components {
+  .base {
+    display: inline-flex;
+    /* keeps the z-index of focused buttons inside the group */
+    isolation: isolate;
+  }
+}

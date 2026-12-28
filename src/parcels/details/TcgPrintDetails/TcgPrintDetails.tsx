@@ -2,6 +2,7 @@ import { Flex, Group, Space, Stack } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { getRouteApi, useNavigate } from '@tanstack/react-router';
 import { Suspense, useCallback, useEffect, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/parcels/auth/AuthContext.ts';
 import { CardActionsMenu } from '@/parcels/card-details/CardActionsMenu/CardActionsMenu';
 import { DlcCardContent } from '@/parcels/card-details/CardContent/CardContent.dlc';
@@ -18,6 +19,7 @@ import { TcgPrintContent } from '@/parcels/details/TcgPrintDetails/TcgPrintConte
 import { TcgPrintDetailsContext } from '@/parcels/details/TcgPrintDetails/TcgPrintDetailsContext.tsx';
 import { TcgPrintMeta } from '@/parcels/details/TcgPrintDetails/TcgPrintMeta/TcgPrintMeta.tsx';
 import { TcgPrintImageRenderer } from '@/parcels/details/TcgPrintImageRenderer.tsx';
+import { ButtonGroup } from '@/parcels/generic/ButtonGroup/ButtonGroup';
 import { WorkMenuButton } from '@/parcels/homepage/Sidebar/WorkMenu/WorkMenuButton.tsx';
 import { PageContent } from '@/parcels/layout/PageContent/PageContent';
 import { PageHeader } from '@/parcels/layout/PageHeader/PageHeader';
@@ -35,6 +37,7 @@ import { type Tcg, useTcgByLocation } from '@/parcels/tcg/useTcgByLocation.ts';
 import styles from './TcgPrintDetails.module.css';
 
 export function TcgPrintDetails() {
+  const { t } = useTranslation('details');
   const tcg = useTcgByLocation() as Tcg;
   const { user } = useAuth();
 
@@ -129,10 +132,10 @@ export function TcgPrintDetails() {
               //   {user?.state === 'verified' && <ReportMenu />}
               //   {user?.state === 'verified' && <ListButtons />}
               // </div>
-              <>
+              <ButtonGroup aria-label={t('actions.label')}>
                 <FavoriteButton resource={listResource} />
                 <CardActionsMenu card={card} listResource={listResource} openReportCount={openReportCount} tcg={tcg} />
-              </>
+              </ButtonGroup>
             }
             pageTitle={pageTitle}
           />
