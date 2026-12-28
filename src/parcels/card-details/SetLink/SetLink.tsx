@@ -29,6 +29,8 @@ export const SetLink = ({
 >) => {
   const [locale] = useUserLanguage();
   const setCode = cardSet.code ?? '?';
+  // lorcana has no set symbols, the set logo is shown instead
+  const logo = tcg === 'dlc' ? cardSet.translations.en?.imageUrls?.logo : undefined;
 
   return (
     <Link
@@ -38,30 +40,36 @@ export const SetLink = ({
       to="/$tcg/sets/$setCode"
       {...props}
     >
-      <FeaturedIcon className={styles.featuredIcon} size="lg" variant="secondary">
-        <TcgSetIcon setCode={setCode} tcg={tcg} />
-      </FeaturedIcon>
+      <div className={styles.content}>
+        {tcg !== 'dlc' && (
+          <FeaturedIcon className={styles.featuredIcon} size="lg" variant="secondary">
+            <TcgSetIcon setCode={setCode} tcg={tcg} />
+          </FeaturedIcon>
+        )}
 
-      <div className={styles.details}>
-        <Typeset block size="md" weight={600}>
-          <span className={styles.setName}>{cardSet.translations.en.name}</span>
+        {logo && <img alt="" className={styles.logo} src={logo} />}
 
-          <Badge className={styles.setCode} shape="pill" size="sm">
-            {setCode}
-          </Badge>
-        </Typeset>
+        <div className={styles.details}>
+          <Typeset block className={styles.heading} size="md" weight={600}>
+            <span className={styles.setName}>{cardSet.translations.en.name}</span>
 
-        <Typeset block size="sm" variant="secondary">
-          {[
-            ...maybe(releaseDate?.toLocaleDateString(locale, { dateStyle: 'long' }), !!releaseDate),
-            `${cardSet.printsAvailable} Prints`,
-          ].join(' · ')}
-        </Typeset>
-      </div>
+            <Badge className={styles.setCode} shape="pill" size="sm">
+              {setCode}
+            </Badge>
+          </Typeset>
 
-      <div className={styles.linkText}>
-        <span>View set</span>
-        <IconArrowRight aria-hidden />
+          <Typeset block className={styles.meta} size="sm" variant="secondary">
+            {[
+              ...maybe(releaseDate?.toLocaleDateString(locale, { dateStyle: 'long' }), !!releaseDate),
+              `${cardSet.printsAvailable} Prints`,
+            ].join(' · ')}
+          </Typeset>
+        </div>
+
+        <div className={styles.linkText}>
+          <span>View set</span>
+          <IconArrowRight aria-hidden />
+        </div>
       </div>
     </Link>
   );

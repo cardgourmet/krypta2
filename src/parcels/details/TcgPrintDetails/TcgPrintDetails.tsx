@@ -113,7 +113,7 @@ export function TcgPrintDetails() {
   const pageTitle = getTranslatedName(tcg, card, printLanguage);
 
   // TODO: remove once all TCGs are migrated to the new card content
-  const usesLegacyLayout = tcg !== 'mtg';
+  const usesLegacyLayout = tcg === 'pcg';
 
   const smallScreen = useMediaQuery('(max-width: 950px)');
   const mobileScreen = useMediaQuery('(max-width: 800px)');

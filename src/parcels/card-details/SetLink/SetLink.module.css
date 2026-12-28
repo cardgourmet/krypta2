@@ -1,12 +1,12 @@
 @layer structures {
   .base {
-    align-items: center;
     background-color: var(--cgm-background-primary);
     border: var(--cgm-border-width) solid var(--cgm-border-primary);
     border-radius: 1rem;
     box-shadow: var(--cgm-shadow-skeuomorphic), var(--cgm-shadow-xs);
-    column-gap: 0.75rem;
-    display: flex;
+    /* the layout depends on the available space instead of the viewport, e.g. in narrow columns on desktop */
+    container: set-link / inline-size;
+    display: block;
     padding: 0.75rem;
     position: relative;
     text-decoration: none;
@@ -34,19 +34,49 @@
     }
   }
 
-  .details {
-    @media (width < 48em) {
-      display: flex;
-      flex-direction: column;
+  .content {
+    align-items: center;
+    column-gap: 0.75rem;
+    display: flex;
+
+    /* when narrow, the meta line runs below the link text, so the details are placed on a shared grid */
+    @container set-link (width < 30rem) {
+      /* biome-ignore lint/suspicious/noDuplicateProperties: biome doesn't treat container queries as a separate scope */
+      display: grid;
+      grid-template-areas:
+        "icon heading link"
+        "icon meta meta";
+      grid-template-columns: auto minmax(0, 1fr) auto;
       row-gap: 0.125rem;
+
+      &:not(:has(.featuredIcon, .logo)) {
+        grid-template-areas:
+          "heading link"
+          "meta meta";
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
     }
   }
 
-  .featuredIcon {
+  .details {
+    @container set-link (width < 30rem) {
+      display: contents;
+    }
+  }
+
+  .featuredIcon,
+  .logo {
     flex-shrink: 0;
 
-    @media (width < 48em) {
+    @container set-link (width < 30rem) {
       align-self: start;
+      grid-area: icon;
+    }
+  }
+
+  .heading {
+    @container set-link (width < 30rem) {
+      grid-area: heading;
     }
   }
 
@@ -60,8 +90,9 @@
     margin-left: auto;
     white-space: nowrap;
 
-    @media (width < 48em) {
+    @container set-link (width < 30rem) {
       align-self: start;
+      grid-area: link;
       margin-top: 0.125rem;
     }
 
@@ -69,6 +100,19 @@
       font-size: 1rem;
       height: 1em;
       width: 1em;
+    }
+  }
+
+  .logo {
+    block-size: 3rem;
+    inline-size: auto;
+    max-inline-size: 6rem;
+    object-fit: contain;
+  }
+
+  .meta {
+    @container set-link (width < 30rem) {
+      grid-area: meta;
     }
   }
 
