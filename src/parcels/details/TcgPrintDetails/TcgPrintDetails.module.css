@@ -45,6 +45,10 @@
   grid-area: content;
 }
 
+.forwardedBanner {
+  margin-bottom: 1.5rem;
+}
+
 .knownIssues {
   margin-bottom: 1.5rem;
 }

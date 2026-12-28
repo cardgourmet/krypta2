@@ -6,6 +6,8 @@
     border-radius: 0.75rem;
     box-shadow: var(--cgm-shadow-lg);
     display: flex;
+    /* lets the actions move to their own line when they don't fit next to the content */
+    flex-wrap: wrap;
     font-family: "Allo", sans-serif;
     font-optical-sizing: auto;
     font-size: 0.875rem;
@@ -24,6 +26,15 @@
     /* same distance to the top and the start edge */
     &:has(.plainIcon) {
       padding-inline-start: 0.625rem;
+    }
+
+    /*
+     * the sm buttons of the actions are taller than a line of text, so the first line and the icon
+     * are pushed down by the difference to stay centered with them, no matter how often the text wraps
+     */
+    &:has(.actions) {
+      --inline-banner-line-offset: calc((2.125rem - 1.25rem) / 2);
+      align-items: start;
     }
 
     &[data-cgm-variant="solid"] {
@@ -56,24 +67,27 @@
   .actions {
     align-items: center;
     display: flex;
-    flex-shrink: 0;
+    flex-wrap: wrap;
     gap: 0.5rem;
+    justify-content: flex-end;
     margin-inline-start: auto;
   }
 
   .content {
     display: flex;
-    flex: 1;
+    /* the basis is the width the content keeps before the actions wrap below it */
+    flex: 1 1 12rem;
     flex-direction: column;
     /* overrides the global paragraph font from the mantine-reset layer */
     font-family: inherit;
     gap: 0.125rem;
     margin: 0;
     min-width: 0;
+    padding-block: var(--inline-banner-line-offset, 0);
 
+    /* title and supporting text share the lines, so long texts wrap instead of being cut off */
     @media (width >= 48em) {
-      flex-direction: row;
-      gap: 0.375rem;
+      display: block;
     }
   }
 
@@ -88,6 +102,7 @@
     display: flex;
     flex-shrink: 0;
     font-size: 1.25rem;
+    margin-top: var(--inline-banner-line-offset, 0);
 
     & svg {
       height: 1em;
@@ -97,18 +112,14 @@
 
   .supportingText {
     color: var(--cgm-foreground-secondary);
-
-    @media (width >= 48em) {
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
   }
 
   .title {
     color: var(--cgm-foreground-primary);
-    flex-shrink: 0;
     font-weight: 600;
+
+    @media (width >= 48em) {
+      margin-inline-end: 0.375rem;
+    }
   }
 }

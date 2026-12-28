@@ -1,7 +1,7 @@
-import { Flex, Group, Space, Stack } from '@mantine/core';
+import { Stack } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
-import { getRouteApi, useNavigate } from '@tanstack/react-router';
-import { Suspense, useCallback, useEffect, useMemo } from 'react';
+import { getRouteApi } from '@tanstack/react-router';
+import { Suspense, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/parcels/auth/AuthContext.ts';
 import { CardActionsMenu } from '@/parcels/card-details/CardActionsMenu/CardActionsMenu';
@@ -16,10 +16,7 @@ import { ReprintGallery } from '@/parcels/card-details/ReprintGallery/ReprintGal
 import type { CardDetailsSearch } from '@/parcels/details/CardDetailsSearch.ts';
 import { DetailsAdminButton } from '@/parcels/details/DetailsAdminButton/DetailsAdminButton.tsx';
 import { ForwardedToDetailsBanner } from '@/parcels/details/TcgPrintDetails/ForwardedToDetailsBanner/ForwardedToDetailsBanner.tsx';
-import { TcgPrintContent } from '@/parcels/details/TcgPrintDetails/TcgPrintContent/TcgPrintContent.tsx';
 import { TcgPrintDetailsContext } from '@/parcels/details/TcgPrintDetails/TcgPrintDetailsContext.tsx';
-import { TcgPrintMeta } from '@/parcels/details/TcgPrintDetails/TcgPrintMeta/TcgPrintMeta.tsx';
-import { TcgPrintImageRenderer } from '@/parcels/details/TcgPrintImageRenderer.tsx';
 import { ButtonGroup } from '@/parcels/generic/ButtonGroup/ButtonGroup';
 import { WorkMenuButton } from '@/parcels/homepage/Sidebar/WorkMenu/WorkMenuButton.tsx';
 import { PageContent } from '@/parcels/layout/PageContent/PageContent';
@@ -27,13 +24,11 @@ import { PageHeader } from '@/parcels/layout/PageHeader/PageHeader';
 import { useActiveLists } from '@/parcels/lists/ActiveListsState.tsx';
 import type { ListApiResource } from '@/parcels/lists/api.ts';
 import { useOverviewWorkMenuStore, useOverviewWorkStore } from '@/parcels/selection/useOverviewWorkStore.ts';
-import { slugify } from '@/parcels/slugify.ts';
-import type { DlcDataCard, DlcDataPrint } from '@/parcels/tcg/dlc/api.ts';
+import type { DlcDataCard } from '@/parcels/tcg/dlc/api.ts';
 import { getNameByTcg } from '@/parcels/tcg/getNameByTcg.ts';
 import { getTranslatedName, shouldBeRotated, shouldBeTransformed } from '@/parcels/tcg/helpers.ts';
-import type { MtgDataCard, MtgDataPrint } from '@/parcels/tcg/mtg/api.ts';
-import type { PcgDataCard, PcgDataPrint, PcgDataSet } from '@/parcels/tcg/pcg/api.ts';
-import type { TcgDataPrint } from '@/parcels/tcg/types.ts';
+import type { MtgDataCard } from '@/parcels/tcg/mtg/api.ts';
+import type { PcgDataCard, PcgDataSet } from '@/parcels/tcg/pcg/api.ts';
 import { type Tcg, useTcgByLocation } from '@/parcels/tcg/useTcgByLocation.ts';
 import styles from './TcgPrintDetails.module.css';
 
@@ -61,62 +56,8 @@ export function TcgPrintDetails() {
     [card, tcg],
   );
 
-  const navigate = useNavigate();
-  const setLanguage = useCallback(
-    (lang: string, _: string) => {
-      const thisPrint = card.print as TcgDataPrint;
-      let specificPrint = thisPrint as TcgDataPrint;
-
-      if (tcg === 'mtg') {
-        const p = thisPrint as MtgDataPrint;
-
-        if (!p.supportedLanguages.includes(lang)) {
-          specificPrint = (card.allPrints.find((print) => print.supportedLanguages.includes(lang))
-            ?? thisPrint) as TcgDataPrint;
-        }
-      } else if (tcg === 'pcg') {
-        const p = thisPrint as PcgDataPrint;
-
-        if (Object.keys(p.translations).includes(lang)) {
-          specificPrint = (card.allPrints.find((print) => print.supportedLanguages.includes(lang))
-            ?? thisPrint) as TcgDataPrint;
-        }
-      } else if (tcg === 'dlc') {
-        const p = thisPrint as DlcDataPrint;
-
-        if (Object.keys(p.translations).includes(lang)) {
-          specificPrint = (card.allPrints.find((print) => print.supportedLanguages.includes(lang))
-            ?? thisPrint) as TcgDataPrint;
-        }
-      }
-
-      const specificParams = {
-        setCode: specificPrint.setCode?.toLowerCase(),
-        collectorNumber: specificPrint.collectorNumber.toLowerCase(),
-        any: slugify(card.name),
-      };
-
-      let newLanguage: string | undefined = lang;
-      if (lang === 'en') newLanguage = undefined;
-
-      // noinspection JSIgnoredPromiseFromCall
-      navigate({
-        to: `/${tcg}/sets/$setCode/$collectorNumber/{-$any}`,
-        params: specificParams,
-        search: (prev) => {
-          return { ...prev, lang: newLanguage } as CardDetailsSearch;
-        },
-      });
-    },
-    [navigate, card, tcg],
-  );
-
   const pageTitle = getTranslatedName(tcg, card, printLanguage);
 
-  // TODO: remove once all TCGs are migrated to the new card content
-  const usesLegacyLayout = tcg === 'pcg';
-
-  const smallScreen = useMediaQuery('(max-width: 950px)');
   const mobileScreen = useMediaQuery('(max-width: 800px)');
 
   const workMeta = useOverviewWorkStore((state) => state.data?.meta);
@@ -171,36 +112,7 @@ export function TcgPrintDetails() {
           </Stack>
         )}
 
-        <ForwardedToDetailsBanner />
-
-        {usesLegacyLayout && (
-          <>
-            <Group justify={smallScreen ? 'center' : 'start'}>
-              <Flex
-                align={'start'}
-                wrap={'nowrap'}
-                direction={smallScreen ? 'column' : 'row'}
-                gap={smallScreen ? '1rem' : '0.1rem'}
-                w={'100%'}
-                maw={smallScreen ? '26rem' : ''}
-              >
-                <TcgPrintImageRenderer
-                  tcg={tcg}
-                  card={card}
-                  w={smallScreen ? '100%' : ''}
-                  align={smallScreen ? 'center' : 'start'}
-                  lang={printLanguage}
-                />
-
-                <TcgPrintContent tcg={tcg} card={card} />
-
-                <TcgPrintMeta tcg={tcg} card={card} set={set} lang={printLanguage} setLang={setLanguage} />
-              </Flex>
-            </Group>
-
-            <Space h={'1.5rem'} />
-          </>
-        )}
+        <ForwardedToDetailsBanner className={styles.forwardedBanner} />
 
         <div className={styles.layout}>
           <div className={styles.showcase}>

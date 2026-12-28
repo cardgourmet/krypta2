@@ -1,13 +1,13 @@
-import { Button, Center, Group, Stack, UnstyledButton } from '@mantine/core';
-import { IconX } from '@tabler/icons-react';
+import { IconArrowForwardUp } from '@tabler/icons-react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/parcels/auth/AuthContext.ts';
 import { updateUserSettings } from '@/parcels/auth/api.ts';
-import { GourmetText } from '@/parcels/generic/mantine/GourmetText.tsx';
+import { Button } from '@/parcels/generic/Button/Button';
+import { InlineBanner } from '@/parcels/generic/InlineBanner/InlineBanner';
 import { sendErrorNotification } from '@/parcels/notification/sendErrorNotification.tsx';
 import { useLocalUserStateStore } from '@/parcels/state/LocalUserStateStore.tsx';
 
-export function ForwardedToDetailsBanner() {
+export function ForwardedToDetailsBanner({ className }: { className?: string }) {
   const { t } = useTranslation('details', { keyPrefix: 'forwarded' });
 
   const showBanner = useLocalUserStateStore((state) => state.showForwardBanner);
@@ -15,76 +15,49 @@ export function ForwardedToDetailsBanner() {
   const wasForwarded = useLocalUserStateStore((state) => state.wasDetailsForwarded);
   const { user, updateUser } = useAuth();
 
+  // forwarding is enabled unless the user explicitly disabled it, see useCardOverviewData
+  const forwardingEnabled = user?.settings?.search?.forwardToDetailPage ?? true;
+  if (!showBanner || !wasForwarded || user?.state !== 'verified' || !forwardingEnabled) return null;
+
+  const disableForwarding = () => {
+    setShowBanner(false);
+
+    requestAnimationFrame(async () => {
+      const res = await updateUserSettings({
+        ...user.settings,
+        search: {
+          ...user.settings?.search,
+          forwardToDetailPage: false,
+        },
+      });
+
+      if (res.error) {
+        sendErrorNotification(res.error);
+        return;
+      }
+
+      if (res.data) updateUser(res.data);
+    });
+  };
+
   return (
-    <>
-      {showBanner && wasForwarded && user?.state === 'verified' && user?.settings?.search?.forwardToDetailPage && (
-        <Stack
-          w={'100%'}
-          p={'1rem 1rem'}
-          style={{
-            backgroundColor: 'var(--gourmet-blue-1)',
-            borderRadius: '0.25rem',
-            position: 'relative',
-          }}
-          mb={'1rem'}
-        >
-          <UnstyledButton
-            style={{
-              position: 'absolute',
-              right: '0.5rem',
-              top: '0.5rem',
-            }}
-            onClick={() => {
-              setShowBanner(false);
-            }}
-          >
-            <Center>
-              <IconX size={18} color={'var(--gourmet-neutral-1)'} />
-            </Center>
-          </UnstyledButton>
-
-          <Stack gap={'0.25rem'}>
-            <GourmetText cgmc={'neutral-1'}>{t('1')}</GourmetText>
-            <GourmetText cgmc={'neutral-1'}>{t('2')}</GourmetText>
-          </Stack>
-
-          <Group justify={'start'} gap={'0.5rem'}>
-            <Button
-              color={'var(--gourmet-neutral-4)'}
-              onClick={() => {
-                setShowBanner(false);
-
-                requestAnimationFrame(async () => {
-                  const res = await updateUserSettings({
-                    ...user?.settings,
-                    search: {
-                      ...user?.settings?.search,
-                      forwardToDetailPage: false,
-                    },
-                  });
-
-                  if (res.error) {
-                    sendErrorNotification(res.error);
-                    return;
-                  }
-
-                  if (res.data) updateUser(res.data);
-                });
-              }}
-            >
-              {t('disable')}
-            </Button>
-            <Button
-              color={'var(--gourmet-neutral-2)'}
-              onClick={() => {
-                setShowBanner(false);
-              }}
-            >
-              {t('keep')}
-            </Button>
-          </Group>
-        </Stack>
-      )}
-    </>
+    <InlineBanner
+      actionsSlot={
+        <>
+          <Button onClick={disableForwarding} size="sm" variant="tertiary">
+            {t('disable')}
+          </Button>
+          <Button onClick={() => setShowBanner(false)} size="sm" variant="primary">
+            {t('keep')}
+          </Button>
+        </>
+      }
+      className={className}
+      icon={<IconArrowForwardUp />}
+      iconStyle="plain"
+      title={t('title')}
+    >
+      {t('description')}
+    </InlineBanner>
   );
 }
