@@ -7,6 +7,7 @@ import { useAuth } from '@/parcels/auth/AuthContext.ts';
 import { CardActionsMenu } from '@/parcels/card-details/CardActionsMenu/CardActionsMenu';
 import { DlcCardContent } from '@/parcels/card-details/CardContent/CardContent.dlc';
 import { MtgCardContent } from '@/parcels/card-details/CardContent/CardContent.mtg';
+import { PcgCardContent } from '@/parcels/card-details/CardContent/CardContent.pcg';
 import { FavoriteButton } from '@/parcels/card-details/FavoriteButton/FavoriteButton';
 import { KnownIssuesBanner } from '@/parcels/card-details/KnownIssuesBanner/KnownIssuesBanner';
 import { PrintShowcase } from '@/parcels/card-details/PrintShowcase/PrintShowcase';
@@ -31,7 +32,7 @@ import type { DlcDataCard, DlcDataPrint } from '@/parcels/tcg/dlc/api.ts';
 import { getNameByTcg } from '@/parcels/tcg/getNameByTcg.ts';
 import { getTranslatedName, shouldBeRotated, shouldBeTransformed } from '@/parcels/tcg/helpers.ts';
 import type { MtgDataCard, MtgDataPrint } from '@/parcels/tcg/mtg/api.ts';
-import type { PcgDataPrint } from '@/parcels/tcg/pcg/api.ts';
+import type { PcgDataCard, PcgDataPrint, PcgDataSet } from '@/parcels/tcg/pcg/api.ts';
 import type { TcgDataPrint } from '@/parcels/tcg/types.ts';
 import { type Tcg, useTcgByLocation } from '@/parcels/tcg/useTcgByLocation.ts';
 import styles from './TcgPrintDetails.module.css';
@@ -219,6 +220,9 @@ export function TcgPrintDetails() {
 
             {tcg === 'dlc' && <DlcCardContent card={card as unknown as DlcDataCard} cardSet={set} />}
             {tcg === 'mtg' && <MtgCardContent card={card as MtgDataCard} cardSet={set} />}
+            {tcg === 'pcg' && (
+              <PcgCardContent card={card as unknown as PcgDataCard} cardSet={set as unknown as PcgDataSet} />
+            )}
           </div>
 
           <ReprintGallery card={card} className={styles.reprints} tcg={tcg} />

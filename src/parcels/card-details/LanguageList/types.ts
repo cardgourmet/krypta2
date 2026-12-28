@@ -4,7 +4,8 @@ import type { Tcg } from '@/parcels/tcg/useTcgByLocation';
 export type LanguageListPrint = {
   collectorNumber: string;
   id: string;
-  setCode: string;
+  /** pokémon prints may have no set code */
+  setCode?: string | null;
   supportedLanguages: string[];
 };
 

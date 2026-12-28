@@ -20,7 +20,7 @@
   word-break: break-all;
   overflow: hidden;
 
-  border-radius: 4.75% / 3.5%;
+  border-radius: max(4.75%, 0.375rem) / max(3.5%, 0.375rem);
   object-fit: contain;
   aspect-ratio: 672 / 936;
   width: var(--flippable-card-width, 18rem);

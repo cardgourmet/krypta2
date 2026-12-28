@@ -1,4 +1,38 @@
 @layer structures {
+  .abilityHeader,
+  .attackHeader {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .abilityName {
+    color: light-dark(oklch(55.7% 0.1847 28.8), oklch(61.84% 0.1924 28.13));
+    font-weight: 600;
+  }
+
+  .attackDamage {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-inline-start: auto;
+  }
+
+  .attackName {
+    font-weight: 600;
+  }
+
+  .energySymbols {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.125rem;
+  }
+
+  .hpLabel {
+    font-size: 0.75rem;
+    margin-inline-end: 0.125rem;
+  }
+
   .faces {
     container: card-faces / inline-size;
   }
@@ -51,5 +85,22 @@
 
   .priceStats {
     margin-top: 1.5rem;
+  }
+
+  .ruleList {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .ruleText {
+    margin-top: 0.25rem;
+  }
+
+  .statSymbols {
+    align-items: center;
+    display: inline-flex;
+    font-size: 1.5rem;
+    gap: 0.25rem;
   }
 }

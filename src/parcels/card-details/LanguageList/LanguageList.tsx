@@ -45,7 +45,7 @@ const LanguageLink = ({
         params={{
           any: slugify(cardName),
           collectorNumber: print.collectorNumber.toLowerCase(),
-          setCode: print.setCode.toLowerCase(),
+          setCode: print.setCode?.toLowerCase() ?? '???',
           tcg: tcg,
         }}
         search={(prev) => ({ ...prev, lang: language === 'en' ? undefined : language }) as CardDetailsSearch}

@@ -6,7 +6,7 @@ import { Badge } from '@/parcels/generic/Badge/Badge';
 import { FeaturedIcon } from '@/parcels/generic/FeaturedIcon/FeaturedIcon';
 import { Typeset } from '@/parcels/generic/Typeset/Typeset';
 import { useUserLanguage } from '@/parcels/state/useUserLanguage';
-import { TcgSetIcon } from '@/parcels/tcg/TcgSetIcon';
+import { hasTcgSetIcon, TcgSetIcon } from '@/parcels/tcg/TcgSetIcon';
 import type { TcgDataSet } from '@/parcels/tcg/types';
 import type { Tcg } from '@/parcels/tcg/useTcgByLocation';
 import { tcgSetParamsDefaults } from '@/routes/$tcg/sets/$setCode';
@@ -41,7 +41,7 @@ export const SetLink = ({
       {...props}
     >
       <div className={styles.content}>
-        {tcg !== 'dlc' && (
+        {hasTcgSetIcon(tcg, setCode) && (
           <FeaturedIcon className={styles.featuredIcon} size="lg" variant="secondary">
             <TcgSetIcon setCode={setCode} tcg={tcg} />
           </FeaturedIcon>

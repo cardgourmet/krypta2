@@ -56,13 +56,16 @@
   }
 
   .item {
+    /* clips image and label overlay together, so they share a single anti-aliased edge */
+    border-radius: 4px;
     display: block;
+    /* keeps Safari from drawing the backdrop blur past the rounded corners */
+    isolation: isolate;
+    overflow: hidden;
     position: relative;
   }
 
   .label {
-    border-bottom-left-radius: 0.25rem;
-    border-bottom-right-radius: 0.25rem;
     bottom: 0;
     color: white;
     font-size: 0.75rem;
@@ -86,7 +89,6 @@
     &::before {
       backdrop-filter: blur(4px);
       background: linear-gradient(to top, rgb(0 0 0 / 0.75), rgb(0 0 0 / 0.4) 60%, transparent);
-      border-radius: inherit;
       content: "";
       inset: 0;
       mask-image: linear-gradient(to top, black 40%, transparent);
@@ -96,7 +98,6 @@
   }
 
   .image {
-    border-radius: 4px;
     display: block;
     height: auto;
     width: 100%;
