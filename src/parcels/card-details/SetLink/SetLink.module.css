@@ -2,11 +2,36 @@
   .base {
     align-items: center;
     background-color: var(--cgm-background-primary);
+    border: var(--cgm-border-width) solid var(--cgm-border-primary);
     border-radius: 1rem;
+    box-shadow: var(--cgm-shadow-skeuomorphic), var(--cgm-shadow-xs);
     column-gap: 0.75rem;
     display: flex;
     padding: 0.75rem;
+    position: relative;
     text-decoration: none;
+    transition: background-color 0.1s;
+
+    &::before {
+      border: var(--cgm-border-width) solid var(--cgm-border-highlight);
+      border-radius: calc(1rem - var(--cgm-border-width));
+      content: "";
+      inset: 0;
+      mask-image: linear-gradient(to bottom, black, transparent);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    @media (hover: hover) {
+      &:hover {
+        background-color: color-mix(in oklch, var(--cgm-background-primary), var(--cgm-background-hover) 6%);
+      }
+    }
+
+    &:focus-visible {
+      outline: var(--cgm-outline-width) solid var(--cgm-color-brand);
+      outline-offset: var(--cgm-outline-width);
+    }
   }
 
   .details {
