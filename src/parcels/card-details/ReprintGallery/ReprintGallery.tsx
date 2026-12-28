@@ -3,6 +3,8 @@ import { Link } from '@tanstack/react-router';
 import { clsx } from 'clsx';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { CursorImageHover } from '@/parcels/generic/CursorImageHover/CursorImageHover';
+import { getImagesByTcgPrintRef } from '@/parcels/generic/CursorImageHover/getImagesByTcgCard';
 import { Hyperlink } from '@/parcels/generic/Hyperlink/Hyperlink';
 import { Typeset } from '@/parcels/generic/Typeset/Typeset';
 import { backupImageUrl } from '@/parcels/overview/cards/CardGrid/CardGridEntry/createProps';
@@ -59,31 +61,32 @@ export const ReprintGallery = ({ card, className, tcg, ...props }: ReprintGaller
 
       <div className={styles.grid}>
         {reprints.slice(0, maxVisibleReprints).map((print) => (
-          <Link
-            className={styles.item}
-            key={print.id}
-            params={{
-              any: slugify(card.name),
-              collectorNumber: print.collectorNumber.toLowerCase(),
-              setCode: print.setCode?.toLowerCase() ?? '???',
-              tcg: tcg,
-            }}
-            to="/$tcg/sets/$setCode/$collectorNumber/{-$any}"
-          >
-            <img
-              alt={`${card.name} (${print.setCode?.toUpperCase() ?? '?'} #${print.collectorNumber})`}
-              className={styles.image}
-              loading="lazy"
-              onError={(event) => {
-                if (event.currentTarget.src !== backupImageUrl) event.currentTarget.src = backupImageUrl;
+          <CursorImageHover images={getImagesByTcgPrintRef(print, card.name)} key={print.id}>
+            <Link
+              className={styles.item}
+              params={{
+                any: slugify(card.name),
+                collectorNumber: print.collectorNumber.toLowerCase(),
+                setCode: print.setCode?.toLowerCase() ?? '???',
+                tcg: tcg,
               }}
-              src={print.imageUrls?.thumbnail ?? print.imageUrls?.full ?? backupImageUrl}
-            />
+              to="/$tcg/sets/$setCode/$collectorNumber/{-$any}"
+            >
+              <img
+                alt={`${card.name} (${print.setCode?.toUpperCase() ?? '?'} #${print.collectorNumber})`}
+                className={styles.image}
+                loading="lazy"
+                onError={(event) => {
+                  if (event.currentTarget.src !== backupImageUrl) event.currentTarget.src = backupImageUrl;
+                }}
+                src={print.imageUrls?.thumbnail ?? print.imageUrls?.full ?? backupImageUrl}
+              />
 
-            <span aria-hidden className={styles.label}>
-              {`${print.setCode?.toUpperCase() ?? '?'}#${print.collectorNumber}`}
-            </span>
-          </Link>
+              <span aria-hidden className={styles.label}>
+                {`${print.setCode?.toUpperCase() ?? '?'}#${print.collectorNumber}`}
+              </span>
+            </Link>
+          </CursorImageHover>
         ))}
       </div>
     </section>
