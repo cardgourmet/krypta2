@@ -1,0 +1,58 @@
+/* mirrors the styles of Input, so both fields look the same next to each other */
+@layer components {
+  .base {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .box {
+    --textarea-border-color: var(--cgm-border-secondary);
+    --textarea-border-color-focus: var(--cgm-color-brand);
+    background-color: var(--cgm-background-surface);
+    border-radius: 0.5rem;
+    box-shadow:
+      inset 0 0 0 var(--cgm-border-width) var(--textarea-border-color),
+      var(--cgm-shadow-xs);
+    display: flex;
+    transition: box-shadow 0.2s;
+
+    &:has(.textarea[aria-invalid="true"]) {
+      --textarea-border-color: var(--cgm-color-negative);
+      --textarea-border-color-focus: var(--cgm-color-negative);
+    }
+
+    &:has(.textarea:focus-visible) {
+      box-shadow:
+        inset 0 0 0 calc(2 * var(--cgm-border-width)) var(--textarea-border-color-focus),
+        var(--cgm-shadow-xs);
+    }
+  }
+
+  .textarea {
+    background: transparent;
+    border: none;
+    color: var(--mantine-color-text);
+    /* grows with the content, `rows` still defines the initial height */
+    field-sizing: content;
+    flex-grow: 1;
+    font: inherit;
+    font-size: 1rem;
+    line-height: 1.5;
+    max-height: calc(10lh + 1rem);
+    min-height: calc(var(--textarea-rows, 4) * 1lh + 1rem);
+    outline: none;
+    padding: 0.5rem 0.75rem;
+    resize: vertical;
+
+    &::placeholder {
+      color: var(--mantine-color-placeholder);
+    }
+  }
+}
+
+@layer structures {
+  .errorMessage {
+    color: var(--cgm-color-negative);
+  }
+}
