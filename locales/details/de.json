@@ -7,12 +7,6 @@
     "keep": "Weiterhin weiterleiten",
     "disable": "Deaktivieren"
   },
-  "meta": {
-    "language": {
-      "printIn": "Diesen Print ansehen in",
-      "reprintIn": "Einen Reprint ansehen in"
-    }
-  },
   "image": {
     "showAll": "Zeige alle {{count}} Prints"
   },
@@ -31,8 +25,6 @@
     }
   },
   "report": {
-    "knownIssues_one": "Es gibt ein bekanntes Problem mit diesem Print. Angezeigte Daten könnten inkorrekt sein.",
-    "knownIssues_other": "Es gibt {{count}} bekannte Probleme mit diesem Print. Angezeigte Daten könnten inkorrekt sein.",
     "title": "Seite melden",
     "options": {
       "createReport": "Diese Seite melden"
@@ -72,27 +64,6 @@
       "title_other": "{{count}} bekannte Probleme",
       "description": "Angezeigte Daten dieses Prints könnten inkorrekt sein."
     }
-  },
-  "legality": {
-    "title": "Legalitäten",
-    "notLegalByDefault": "Alles hier nicht gelistete ist automatisch nicht legal."
-  },
-  "notifications": {
-    "theQuery": "die Suche",
-    "addToList": {
-      "title": "Hinzugefügt zu {{name}}",
-      "weveAdded": "Wir haben {{name}} zur Liste hinzugefügt.",
-      "goThere": "Gehe dorthin"
-    },
-    "removeFromList": {
-      "title": "Entfernt von {{name}}",
-      "weveRemoved": "Wir haben {{name}} von der Liste entfernt.",
-      "goThere": "Gehe dorthin"
-    }
-  },
-  "rulings": {
-    "title": "Notizen und Rulings",
-    "showAll": "Alle anzeigen"
   },
   "actions": {
     "more": "Weitere Aktionen",

@@ -3,7 +3,7 @@ import { Link } from '@tanstack/react-router';
 import { clsx } from 'clsx';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { CardDetailsSearch } from '@/parcels/details/CardDetailsSearch';
+import type { CardDetailsSearch } from '@/parcels/card-details/CardDetailsSearch';
 import { Badge } from '@/parcels/generic/Badge/Badge';
 import { Typeset } from '@/parcels/generic/Typeset/Typeset';
 import { slugify } from '@/parcels/slugify';

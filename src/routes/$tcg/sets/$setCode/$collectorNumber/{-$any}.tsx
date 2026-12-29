@@ -1,7 +1,7 @@
 import { createFileRoute, stripSearchParams } from '@tanstack/react-router';
-import { cardDetailDefaults, cardDetailSearchSchema } from '@/parcels/details/CardDetailsSearch.ts';
-import { loadTcgPrintAndSet } from '@/parcels/details/loadTcgPrintAndSet.ts';
-import { TcgPrintDetails } from '@/parcels/details/TcgPrintDetails/TcgPrintDetails.tsx';
+import { cardDetailDefaults, cardDetailSearchSchema } from '@/parcels/card-details/CardDetailsSearch.ts';
+import { loadTcgPrintAndSet } from '@/parcels/card-details/loadTcgPrintAndSet.ts';
+import { TcgPrintDetails } from '@/parcels/card-details/TcgPrintDetails/TcgPrintDetails.tsx';
 import { fromLoaderData } from '@/parcels/layout/Breadcrumbs/useBreadcrumbTrail';
 import { getOpenReports } from '@/parcels/reports/api.ts';
 import type { Tcg } from '@/parcels/tcg/useTcgByLocation.ts';

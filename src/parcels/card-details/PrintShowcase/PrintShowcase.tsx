@@ -1,7 +1,7 @@
 import { IconRefresh, IconRotate2, IconRotateClockwise2 } from '@tabler/icons-react';
 import { type CSSProperties, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlippableCard } from '@/parcels/details/FlippableCard/FlippableCard';
+import { FlippableCard } from '@/parcels/card-details/FlippableCard/FlippableCard';
 import { Button } from '@/parcels/generic/Button/Button';
 import { backupImageUrl } from '@/parcels/overview/cards/CardGrid/CardGridEntry/createProps.ts';
 import type { TcgDataPrint } from '@/parcels/tcg/types';

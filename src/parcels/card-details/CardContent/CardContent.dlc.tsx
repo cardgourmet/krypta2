@@ -2,8 +2,8 @@ import { IconDiamond, IconHash, IconLanguage, IconPencil } from '@tabler/icons-r
 import { clsx } from 'clsx';
 import { useTranslation } from 'react-i18next';
 import { capitalizeFirstLetter } from '@/parcels/capitalizeFirstLetter';
+import { usePrintDetailsContext } from '@/parcels/card-details/TcgPrintDetails/TcgPrintDetailsContext';
 import type { Extend, Structure } from '@/parcels/composition/extend';
-import { usePrintDetailsContext } from '@/parcels/details/TcgPrintDetails/TcgPrintDetailsContext';
 import { Accordion } from '@/parcels/generic/Accordion/Accordion';
 import { Badge } from '@/parcels/generic/Badge/Badge';
 import { KeyValueList } from '@/parcels/generic/KeyValueList/KeyValueList';

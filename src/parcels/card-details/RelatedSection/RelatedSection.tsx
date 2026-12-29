@@ -1,7 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import { clsx } from 'clsx';
 import { useTranslation } from 'react-i18next';
-import { usePrintDetailsContext } from '@/parcels/details/TcgPrintDetails/TcgPrintDetailsContext';
+import { usePrintDetailsContext } from '@/parcels/card-details/TcgPrintDetails/TcgPrintDetailsContext';
 import { Typeset } from '@/parcels/generic/Typeset/Typeset';
 import { backupImageUrl } from '@/parcels/overview/cards/CardGrid/CardGridEntry/createProps';
 import { slugify } from '@/parcels/slugify';
