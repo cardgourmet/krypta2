@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router';
 import { clsx } from 'clsx';
 import { usePrintDetailsContext } from '@/parcels/details/TcgPrintDetails/TcgPrintDetailsContext';
 import { Typeset } from '@/parcels/generic/Typeset/Typeset';
+import { backupImageUrl } from '@/parcels/overview/cards/CardGrid/CardGridEntry/createProps';
 import { slugify } from '@/parcels/slugify';
 import type { MtgDataCard } from '@/parcels/tcg/mtg/api';
 import { tcgSearchParamsDefaults } from '@/parcels/tcg/types';
@@ -23,13 +24,15 @@ export const RelatedSection = ({ card, className, tcg, ...props }: RelatedSectio
       </Typeset>
 
       {relatedCards.length > 0 && (
-        <div className={styles.list}>
+        <div className={styles.grid}>
           {relatedCards.map((relatedCard) => {
             const translations = relatedCard.translations[lang ?? 'en'] ?? relatedCard.translations.en ?? [];
             const name = translations.map((translation) => translation.name).join(' // ');
+            const imageUrls = translations[0]?.imageUrls;
 
             return (
               <Link
+                className={styles.card}
                 key={relatedCard.printId}
                 params={{
                   any: slugify(name),
@@ -40,9 +43,24 @@ export const RelatedSection = ({ card, className, tcg, ...props }: RelatedSectio
                 preload={false}
                 to="/$tcg/sets/$setCode/$collectorNumber/{-$any}"
               >
-                <Typeset>
-                  {name} ({relatedCard.setCode.toUpperCase()} #{relatedCard.collectorNumber})
-                </Typeset>
+                <img
+                  alt=""
+                  className={styles.image}
+                  loading="lazy"
+                  onError={(event) => {
+                    if (event.currentTarget.src !== backupImageUrl) event.currentTarget.src = backupImageUrl;
+                  }}
+                  src={imageUrls?.thumbnail ?? imageUrls?.full ?? backupImageUrl}
+                />
+
+                <span className={styles.caption}>
+                  <Typeset block size="sm" weight={500}>
+                    {name}
+                  </Typeset>
+                  <Typeset block size="sm" variant="tertiary" weight={500}>
+                    {`${relatedCard.setCode.toUpperCase()} #${relatedCard.collectorNumber}`}
+                  </Typeset>
+                </span>
               </Link>
             );
           })}

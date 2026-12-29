@@ -140,7 +140,7 @@ export function TcgPrintDetails() {
           <ReprintGallery card={card} className={styles.reprints} tcg={tcg} />
         </div>
 
-        <RelatedSection card={card} tcg={tcg} />
+        <RelatedSection card={card} className={styles.related} tcg={tcg} />
       </PageContent>
     </TcgPrintDetailsContext>
   );

@@ -53,6 +53,10 @@
   margin-bottom: 1.5rem;
 }
 
+.related {
+  margin-top: 2rem;
+}
+
 .reprints {
   align-self: start;
   grid-area: reprints;
