@@ -21,6 +21,7 @@ import { KeyValueList } from '@/parcels/generic/KeyValueList/KeyValueList';
 import { Typeset } from '@/parcels/generic/Typeset/Typeset';
 import { useUserLanguage } from '@/parcels/state/useUserLanguage';
 import type { PcgDataCard, PcgDataSet } from '@/parcels/tcg/pcg/api';
+import { PcgRaritySVG } from '@/parcels/tcg/pcg/details/PcgRaritySVG';
 import { PcgSymbolSVG } from '@/parcels/tcg/pcg/details/PcgSymbolSVG';
 import { renderRichPcgText } from '@/parcels/tcg/pcg/renderRichText';
 import { pcgSubtypesMapping } from '@/parcels/tcg/pcg/translations/subtypes';
@@ -234,9 +235,14 @@ export const PcgCardContent = ({
             <KeyValueList.Item
               iconSlot={<IconDiamond />}
               keySlot={t('common:properties.rarity')}
-              valueSlot={t(`pcg:rarities.${card.print.rarity}`, {
-                defaultValue: capitalizeFirstLetter(card.print.rarity),
-              })}
+              valueSlot={
+                <span className={styles.rarity}>
+                  <PcgRaritySVG className={styles.rarityIcon} rarity={card.print.rarity} />
+                  {t(`pcg:rarities.${card.print.rarity}`, {
+                    defaultValue: capitalizeFirstLetter(card.print.rarity),
+                  })}
+                </span>
+              }
             />
 
             {card.print.tags.length > 0 && (
