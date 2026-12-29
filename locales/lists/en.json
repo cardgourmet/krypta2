@@ -10,7 +10,8 @@
     "createNew": "Create new",
     "copyPrint": "Copy print link",
     "nothingAdd": "Nothing to add",
-    "nothingRemove": "Nothing to remove"
+    "nothingRemove": "Nothing to remove",
+    "favoriteTitle": "Favorites"
   },
   "overview": {
     "header": {
@@ -79,7 +80,7 @@
       "resources": "Resources",
       "system": {
         "favorites": "Favorites",
-        "favoritesDesc": "All of your favorite things, possibly showing them off in your profile."
+        "favoritesDesc": "All of your favorite things."
       }
     },
     "form": {
