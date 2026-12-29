@@ -1,0 +1,43 @@
+{
+  "actions": {
+    "close": "Close"
+  },
+  "properties": {
+    "set": "Set",
+    "collectorNumber": "Collector Number",
+    "rarity": "Rarity",
+    "finishes": "Finishes",
+    "artist": "Artist",
+    "illustrator_one": "Illustrator",
+    "illustrator_other": "Illustrators",
+    "languages": "Languages",
+    "releaseDate": "Release Date"
+  },
+  "languages": {
+    "en": "English",
+    "de": "German",
+    "fr": "French",
+    "es": "Spanish",
+    "it": "Italian",
+    "pt": "Portuguese",
+    "ja": "Japanese",
+    "jp": "Japanese",
+    "ru": "Russian",
+    "zhs": "Simplified Chinese",
+    "zht": "Traditional Chinese",
+    "ko": "Korean",
+    "la": "Latin",
+    "ph": "Phyrexian",
+    "sa": "Sanskrit",
+    "qy": "Quenya",
+    "cmn": "Mandarin",
+    "yue": "Cantonese",
+    "th": "Thai",
+    "id": "Indonesian",
+    "el": "Greek",
+    "ar": "Arabic",
+    "he": "Hebrew",
+    "nl": "Dutch",
+    "pl": "Polish"
+  }
+}

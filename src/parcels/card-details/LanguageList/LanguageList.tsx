@@ -25,7 +25,7 @@ const LanguageLink = ({
   print: Pick<LanguageListPrint, 'collectorNumber' | 'setCode'>;
   tcg: Tcg;
 }) => {
-  const { t } = useTranslation('details');
+  const { t } = useTranslation(['common', 'details']);
   const name = t(`languages.${language}`, { defaultValue: language });
   const label = language.toUpperCase();
 
@@ -67,7 +67,7 @@ export const LanguageList = ({
   tcg,
   ...props
 }: LanguageListProps) => {
-  const { t } = useTranslation('details');
+  const { t } = useTranslation(['common', 'details']);
   const printLanguages = useMemo(() => sortLanguages(print.supportedLanguages), [print.supportedLanguages]);
 
   const reprintOnlyLanguages = useMemo(() => {
@@ -111,7 +111,7 @@ export const LanguageList = ({
       {reprintOnlyLanguages.length > 0 && (
         <>
           <Typeset className={styles.separator} size="sm" variant="secondary" weight={500}>
-            and reprinted in
+            {t('details:languageList.reprintedIn')}
           </Typeset>
 
           {reprintOnlyLanguages.map(({ language, print: reprint }) => (

@@ -3,7 +3,6 @@ import { useLocation } from '@tanstack/react-router';
 import { type FormEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/parcels/auth/AuthContext.ts';
-import { capitalizeFirstLetter } from '@/parcels/capitalizeFirstLetter.ts';
 import { FeaturedIcon } from '@/parcels/generic/FeaturedIcon/FeaturedIcon';
 import { Select } from '@/parcels/generic/Select/Select';
 import { Textarea } from '@/parcels/generic/Textarea/Textarea';
@@ -78,7 +77,7 @@ export const ReportPrintModal = ({
 
           <div className={styles.fields}>
             <Select
-              data={subjects.map((subject) => ({ label: capitalizeFirstLetter(subject), value: subject }))}
+              data={subjects.map((subject) => ({ label: t(`form.subjects.${subject}`), value: subject }))}
               label={t('form.subject')}
               onChange={(subject) => setReport({ ...report, subject: subject ?? undefined })}
               value={report.subject}

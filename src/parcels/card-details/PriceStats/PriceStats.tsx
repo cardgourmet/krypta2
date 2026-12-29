@@ -2,6 +2,8 @@ import { VisuallyHidden } from '@mantine/core';
 import { IconSparkles } from '@tabler/icons-react';
 import { clsx } from 'clsx';
 import { useId, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { Tcg } from '@/parcels/tcg/useTcgByLocation';
 import styles from './PriceStats.module.css';
 import type { PriceStatsProps } from './types';
 
@@ -9,13 +11,6 @@ type Price = PriceStatsProps['prices'][number];
 
 // the first available finish is shown as the main price of a currency, the others smaller below it
 const finishOrder = ['nonfoil', 'foil', 'etched'];
-
-// TODO: move to translations
-const finishLabels: Record<string, string> = {
-  etched: 'Etched',
-  foil: 'Foil',
-  nonfoil: 'Non-Foil',
-};
 
 const currencies = [
   { code: 'EUR', key: 'eur' },
@@ -47,7 +42,8 @@ const FoilIcon = () => {
   );
 };
 
-const FinishedPrice = ({ finish, value }: { finish: string; value: string }) => {
+const FinishedPrice = ({ finish, tcg, value }: { finish: string; tcg: Tcg; value: string }) => {
+  const { t } = useTranslation(tcg);
   const isFoil = finish !== 'nonfoil';
 
   return (
@@ -55,7 +51,7 @@ const FinishedPrice = ({ finish, value }: { finish: string; value: string }) => 
       {isFoil && (
         <>
           <FoilIcon />
-          <VisuallyHidden>{finishLabels[finish] ?? finish}</VisuallyHidden>
+          <VisuallyHidden>{t(`finishes.${finish}`, { defaultValue: finish })}</VisuallyHidden>
         </>
       )}
       <span>{value}</span>
@@ -63,7 +59,7 @@ const FinishedPrice = ({ finish, value }: { finish: string; value: string }) => 
   );
 };
 
-export const PriceStats = ({ className, locale, prices, ...props }: PriceStatsProps) => {
+export const PriceStats = ({ className, locale, prices, tcg, ...props }: PriceStatsProps) => {
   const blocks = useMemo(() => {
     // only the most recent price per finish is relevant
     const latest = new Map<string, Price>();
@@ -102,12 +98,12 @@ export const PriceStats = ({ className, locale, prices, ...props }: PriceStatsPr
           <div className={styles.label}>{label}</div>
 
           <div className={styles.main}>
-            <FinishedPrice finish={main.finish} value={main.value} />
+            <FinishedPrice finish={main.finish} tcg={tcg} value={main.value} />
           </div>
 
           {others.map((other) => (
             <div className={styles.other} key={other.finish}>
-              <FinishedPrice finish={other.finish} value={other.value} />
+              <FinishedPrice finish={other.finish} tcg={tcg} value={other.value} />
             </div>
           ))}
         </div>

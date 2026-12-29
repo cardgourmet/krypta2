@@ -21,7 +21,7 @@
       "copyName": "Namen kopieren",
       "copyNameMTGA": "Namen kopieren (MTGA)",
       "copyLink": "Link kopieren",
-      "shareWith": "Teilen mit ..."
+      "shareWith": "Teilen mit…"
     },
     "success": {
       "copied": "In die Zwischenablage kopiert"
@@ -55,7 +55,17 @@
         "placeholder": "Gib uns ein paar Details zu dem Problem..."
       },
       "cancel": "Abbrechen",
-      "sendReport": "Meldung senden"
+      "sendReport": "Meldung senden",
+      "subjects": {
+        "name": "Name",
+        "text": "Text",
+        "image": "Bild",
+        "mechanic": "Mechanik",
+        "legality": "Legalität",
+        "ruling": "Ruling",
+        "related": "Verwandte Karten",
+        "other": "Sonstiges"
+      }
     },
     "knownIssuesBanner": {
       "title_one": "{{count}} bekanntes Problem",
@@ -84,35 +94,24 @@
     "title": "Notizen und Rulings",
     "showAll": "Alle anzeigen"
   },
-  "languages": {
-    "en": "Englisch",
-    "de": "Deutsch",
-    "fr": "Französisch",
-    "es": "Spanisch",
-    "it": "Italienisch",
-    "pt": "Portugiesisch",
-    "ja": "Japanisch",
-    "jp": "Japanisch",
-    "ru": "Russisch",
-    "zhs": "Vereinfachtes Chinesisch",
-    "zht": "Traditionelles Chinesisch",
-    "ko": "Koreanisch",
-    "la": "Latein",
-    "ph": "Phyrexian",
-    "sa": "Sanskrit",
-    "qy": "Quenya",
-    "cmn": "Mandarin",
-    "yue": "Kantonesisch",
-    "th": "Thai",
-    "id": "Indonesisch",
-    "el": "Griechisch",
-    "ar": "Arabisch",
-    "he": "Hebräisch",
-    "nl": "Niederländisch",
-    "pl": "Polnisch"
-  },
   "actions": {
     "more": "Weitere Aktionen",
     "label": "Kartenaktionen"
+  },
+  "sections": {
+    "details": "Details",
+    "legalities": "Legalitäten",
+    "rulings": "Rulings",
+    "mechanics": "Mechaniken",
+    "reprints": "Reprints",
+    "related": "Verwandt"
+  },
+  "setLink": {
+    "viewSet": "Set ansehen",
+    "prints_one": "{{count}} Print",
+    "prints_other": "{{count}} Prints"
+  },
+  "languageList": {
+    "reprintedIn": "und nachgedruckt in"
   }
 }

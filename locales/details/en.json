@@ -21,7 +21,7 @@
       "copyName": "Copy name",
       "copyNameMTGA": "Copy name (MTGA)",
       "copyLink": "Copy link",
-      "shareWith": "Share with ..."
+      "shareWith": "Share with…"
     },
     "success": {
       "copied": "Copied to clipboard"
@@ -55,7 +55,17 @@
         "placeholder": "Describe the issue in more detail..."
       },
       "cancel": "Cancel",
-      "sendReport": "Send report"
+      "sendReport": "Send report",
+      "subjects": {
+        "name": "Name",
+        "text": "Text",
+        "image": "Image",
+        "mechanic": "Mechanic",
+        "legality": "Legality",
+        "ruling": "Ruling",
+        "related": "Related",
+        "other": "Other"
+      }
     },
     "knownIssuesBanner": {
       "title_one": "{{count}} known issue",
@@ -84,35 +94,24 @@
     "title": "Notes and Rulings",
     "showAll": "Show all"
   },
-  "languages": {
-    "en": "English",
-    "de": "German",
-    "fr": "French",
-    "es": "Spanish",
-    "it": "Italian",
-    "pt": "Portuguese",
-    "ja": "Japanese",
-    "jp": "Japanese",
-    "ru": "Russian",
-    "zhs": "Simplified Chinese",
-    "zht": "Traditional Chinese",
-    "ko": "Korean",
-    "la": "Latin",
-    "ph": "Phyrexian",
-    "sa": "Sanskrit",
-    "qy": "Quenya",
-    "cmn": "Mandarin",
-    "yue": "Cantonese",
-    "th": "Thai",
-    "id": "Indonesian",
-    "el": "Greek",
-    "ar": "Arabic",
-    "he": "Hebrew",
-    "nl": "Dutch",
-    "pl": "Polish"
-  },
   "actions": {
     "more": "More actions",
     "label": "Card actions"
+  },
+  "sections": {
+    "details": "Details",
+    "legalities": "Legalities",
+    "rulings": "Rulings",
+    "mechanics": "Mechanics",
+    "reprints": "Reprints",
+    "related": "Related"
+  },
+  "setLink": {
+    "viewSet": "View set",
+    "prints_one": "{{count}} Print",
+    "prints_other": "{{count}} Prints"
+  },
+  "languageList": {
+    "reprintedIn": "and reprinted in"
   }
 }

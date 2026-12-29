@@ -41,7 +41,7 @@ export const ReprintGallery = ({ card, className, tcg, ...props }: ReprintGaller
     <section className={clsx(styles.base, className)} {...props}>
       <div className={styles.header}>
         <Typeset className={styles.title} size="md" weight={500}>
-          Reprints
+          {t('sections.reprints')}
         </Typeset>
 
         <Hyperlink asChild size="sm" trailingIcon={<IconArrowRight />}>

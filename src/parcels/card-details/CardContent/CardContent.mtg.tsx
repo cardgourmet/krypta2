@@ -1,6 +1,8 @@
 import { IconDiamond, IconHash, IconLanguage, IconPencil, IconSparkles } from '@tabler/icons-react';
 import { clsx } from 'clsx';
 import { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+import { capitalizeFirstLetter } from '@/parcels/capitalizeFirstLetter';
 import type { Extend, Structure } from '@/parcels/composition/extend';
 import { usePrintDetailsContext } from '@/parcels/details/TcgPrintDetails/TcgPrintDetailsContext';
 import { Accordion } from '@/parcels/generic/Accordion/Accordion';
@@ -32,6 +34,7 @@ const FaceContent = ({
     face: MtgDataPrintFace;
   }
 >) => {
+  const { t } = useTranslation('mtg');
   const { lang } = usePrintDetailsContext();
   const translation =
     face.translations[lang ?? 'en'] ?? face.translations.en ?? face.translations[Object.keys(face.translations)[0]];
@@ -67,12 +70,18 @@ const FaceContent = ({
 
       {(face.defense || face.loyalty || face.power || face.toughness) && (
         <CardText.Stats>
-          {face.power?.display && <CardText.Stat label="Power" value={face.power.display.replace('*', '★')} />}
-          {face.toughness?.display && (
-            <CardText.Stat label="Toughness" value={face.toughness.display.replace('*', '★')} />
+          {face.power?.display && (
+            <CardText.Stat label={t('stats.power')} value={face.power.display.replace('*', '★')} />
           )}
-          {face.loyalty?.display && <CardText.Stat label="Loyalty" value={face.loyalty.display.replace('*', '★')} />}
-          {face.defense?.display && <CardText.Stat label="Defense" value={face.defense.display.replace('*', '★')} />}
+          {face.toughness?.display && (
+            <CardText.Stat label={t('stats.toughness')} value={face.toughness.display.replace('*', '★')} />
+          )}
+          {face.loyalty?.display && (
+            <CardText.Stat label={t('stats.loyalty')} value={face.loyalty.display.replace('*', '★')} />
+          )}
+          {face.defense?.display && (
+            <CardText.Stat label={t('stats.defense')} value={face.defense.display.replace('*', '★')} />
+          )}
         </CardText.Stats>
       )}
     </CardText>
@@ -84,6 +93,7 @@ export const MtgCardContent = ({
   cardSet,
   ...props
 }: Extend<Structure, { card: MtgDataCard; cardSet: TcgDataSet }>) => {
+  const { t } = useTranslation(['details', 'common', 'mtg']);
   const { lang } = usePrintDetailsContext();
   const [locale] = useUserLanguage();
 
@@ -100,35 +110,43 @@ export const MtgCardContent = ({
       </div>
 
       <div className={styles.accordions}>
-        <Accordion defaultValue title="Details">
+        <Accordion defaultValue title={t('sections.details')}>
           <SetLink cardSet={cardSet} releaseDate={transform(card.print.releaseDate, (it) => new Date(it))} tcg="mtg" />
 
           <KeyValueList style={{ marginTop: '1rem' }}>
             <KeyValueList.Item
               iconSlot={<IconHash />}
-              keySlot="Collector Number"
+              keySlot={t('common:properties.collectorNumber')}
               valueSlot={card.print.collectorNumber}
             />
 
-            <KeyValueList.Item iconSlot={<IconDiamond />} keySlot="Rarity" valueSlot={card.print.rarity} />
+            <KeyValueList.Item
+              iconSlot={<IconDiamond />}
+              keySlot={t('common:properties.rarity')}
+              valueSlot={t(`mtg:rarities.${card.print.rarity}`, {
+                defaultValue: capitalizeFirstLetter(card.print.rarity),
+              })}
+            />
 
             <KeyValueList.Item
               iconSlot={<IconSparkles />}
-              keySlot="Finishes"
-              valueSlot={card.print.finishes.join(', ')}
+              keySlot={t('common:properties.finishes')}
+              valueSlot={card.print.finishes
+                .map((finish) => t(`mtg:finishes.${finish}`, { defaultValue: finish }))
+                .join(', ')}
             />
 
             {card.print.artist && (
               <KeyValueList.Item
                 iconSlot={<IconPencil />}
-                keySlot="Artist"
+                keySlot={t('common:properties.artist')}
                 valueSlot={<ArtistLink artist={card.print.artist} tcg="mtg" />}
               />
             )}
 
             <KeyValueList.Item
               iconSlot={<IconLanguage />}
-              keySlot="Languages"
+              keySlot={t('common:properties.languages')}
               valueSlot={
                 <LanguageList
                   allPrints={card.allPrints}
@@ -141,14 +159,14 @@ export const MtgCardContent = ({
             />
           </KeyValueList>
 
-          <PriceStats className={styles.priceStats} locale={locale} prices={card.print.prices} />
+          <PriceStats className={styles.priceStats} locale={locale} prices={card.print.prices} tcg="mtg" />
         </Accordion>
 
-        <Accordion title="Legalities">
+        <Accordion title={t('sections.legalities')}>
           <LegalityGrid legalities={card.print.legalities} />
         </Accordion>
 
-        <Accordion count={card.rulings.length} disabled={card.rulings.length === 0} title="Rulings">
+        <Accordion count={card.rulings.length} disabled={card.rulings.length === 0} title={t('sections.rulings')}>
           <div
             style={{
               display: 'grid',
@@ -173,7 +191,7 @@ export const MtgCardContent = ({
         </Accordion>
 
         {mechanicTags.length > 0 && (
-          <Accordion title="Mechanics">
+          <Accordion title={t('sections.mechanics')}>
             {mechanicTags.map((tag) => (
               <Badge key={tag}>{tag}</Badge>
             ))}

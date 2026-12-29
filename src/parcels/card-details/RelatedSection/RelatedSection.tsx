@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { clsx } from 'clsx';
+import { useTranslation } from 'react-i18next';
 import { usePrintDetailsContext } from '@/parcels/details/TcgPrintDetails/TcgPrintDetailsContext';
 import { Typeset } from '@/parcels/generic/Typeset/Typeset';
 import { backupImageUrl } from '@/parcels/overview/cards/CardGrid/CardGridEntry/createProps';
@@ -10,6 +11,7 @@ import styles from './RelatedSection.module.css';
 import type { RelatedSectionProps } from './types';
 
 export const RelatedSection = ({ card, className, tcg, ...props }: RelatedSectionProps) => {
+  const { t } = useTranslation('details');
   const { lang } = usePrintDetailsContext();
 
   const relatedCards = tcg === 'mtg' ? (card as MtgDataCard).relatedCards : [];
@@ -20,7 +22,7 @@ export const RelatedSection = ({ card, className, tcg, ...props }: RelatedSectio
   return (
     <section className={clsx(styles.base, className)} {...props}>
       <Typeset size="lg" weight={500}>
-        Related
+        {t('sections.related')}
       </Typeset>
 
       {relatedCards.length > 0 && (

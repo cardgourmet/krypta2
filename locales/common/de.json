@@ -1,0 +1,43 @@
+{
+  "actions": {
+    "close": "Schließen"
+  },
+  "properties": {
+    "set": "Set",
+    "collectorNumber": "Sammlernummer",
+    "rarity": "Seltenheit",
+    "finishes": "Finishes",
+    "artist": "Künstler:in",
+    "illustrator_one": "Illustrator:in",
+    "illustrator_other": "Illustrator:innen",
+    "languages": "Sprachen",
+    "releaseDate": "Erscheinungsdatum"
+  },
+  "languages": {
+    "en": "Englisch",
+    "de": "Deutsch",
+    "fr": "Französisch",
+    "es": "Spanisch",
+    "it": "Italienisch",
+    "pt": "Portugiesisch",
+    "ja": "Japanisch",
+    "jp": "Japanisch",
+    "ru": "Russisch",
+    "zhs": "Vereinfachtes Chinesisch",
+    "zht": "Traditionelles Chinesisch",
+    "ko": "Koreanisch",
+    "la": "Latein",
+    "ph": "Phyrexian",
+    "sa": "Sanskrit",
+    "qy": "Quenya",
+    "cmn": "Mandarin",
+    "yue": "Kantonesisch",
+    "th": "Thai",
+    "id": "Indonesisch",
+    "el": "Griechisch",
+    "ar": "Arabisch",
+    "he": "Hebräisch",
+    "nl": "Niederländisch",
+    "pl": "Polnisch"
+  }
+}

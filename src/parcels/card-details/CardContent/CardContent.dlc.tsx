@@ -1,5 +1,6 @@
 import { IconDiamond, IconHash, IconLanguage, IconPencil } from '@tabler/icons-react';
 import { clsx } from 'clsx';
+import { useTranslation } from 'react-i18next';
 import { capitalizeFirstLetter } from '@/parcels/capitalizeFirstLetter';
 import type { Extend, Structure } from '@/parcels/composition/extend';
 import { usePrintDetailsContext } from '@/parcels/details/TcgPrintDetails/TcgPrintDetailsContext';
@@ -46,6 +47,7 @@ export const DlcCardContent = ({
   cardSet,
   ...props
 }: Extend<Structure, { card: DlcDataCard; cardSet: TcgDataSet }>) => {
+  const { t } = useTranslation(['details', 'common', 'dlc']);
   const { lang } = usePrintDetailsContext();
   const [locale] = useUserLanguage();
   const translation =
@@ -103,12 +105,16 @@ export const DlcCardContent = ({
             {translation.flavorText && <CardText.FlavorText>{translation.flavorText}</CardText.FlavorText>}
 
             <CardText.Stats>
-              {card.movementCost !== undefined && <CardText.Stat label="Movement Cost" value={card.movementCost} />}
-              {card.strength !== undefined && <CardText.Stat label="Strength" value={card.strength} />}
-              {card.willpower !== undefined && <CardText.Stat label="Willpower" value={card.willpower} />}
+              {card.movementCost !== undefined && (
+                <CardText.Stat label={t('dlc:stats.movementCost')} value={card.movementCost} />
+              )}
+              {card.strength !== undefined && <CardText.Stat label={t('dlc:stats.strength')} value={card.strength} />}
+              {card.willpower !== undefined && (
+                <CardText.Stat label={t('dlc:stats.willpower')} value={card.willpower} />
+              )}
               {(card.loreValue ?? 0) > 0 && (
                 <CardText.Stat
-                  label="Lore"
+                  label={t('dlc:stats.lore')}
                   value={Array(card.loreValue)
                     .fill(undefined)
                     .map((n) => <DlcOtherSymbolSVG key={n} size={26} symbol="lore" />)}
@@ -120,33 +126,35 @@ export const DlcCardContent = ({
       </div>
 
       <div className={styles.accordions}>
-        <Accordion defaultValue title="Details">
+        <Accordion defaultValue title={t('sections.details')}>
           <SetLink cardSet={cardSet} releaseDate={transform(card.print.releaseDate, (it) => new Date(it))} tcg="dlc" />
 
           <KeyValueList style={{ marginTop: '1rem' }}>
             <KeyValueList.Item
               iconSlot={<IconHash />}
-              keySlot="Collector Number"
+              keySlot={t('common:properties.collectorNumber')}
               valueSlot={card.print.collectorNumber}
             />
 
             <KeyValueList.Item
               iconSlot={<IconDiamond />}
-              keySlot="Rarity"
-              valueSlot={capitalizeFirstLetter(card.print.rarity)}
+              keySlot={t('common:properties.rarity')}
+              valueSlot={t(`dlc:rarities.${card.print.rarity}`, {
+                defaultValue: capitalizeFirstLetter(card.print.rarity),
+              })}
             />
 
             {card.print.artist && (
               <KeyValueList.Item
                 iconSlot={<IconPencil />}
-                keySlot="Artist"
+                keySlot={t('common:properties.artist')}
                 valueSlot={<ArtistLink artist={card.print.artist} tcg="dlc" />}
               />
             )}
 
             <KeyValueList.Item
               iconSlot={<IconLanguage />}
-              keySlot="Languages"
+              keySlot={t('common:properties.languages')}
               valueSlot={
                 <LanguageList
                   allPrints={card.allPrints}
@@ -159,11 +167,11 @@ export const DlcCardContent = ({
             />
           </KeyValueList>
 
-          <PriceStats className={styles.priceStats} locale={locale} prices={card.print.prices} />
+          <PriceStats className={styles.priceStats} locale={locale} prices={card.print.prices} tcg="dlc" />
         </Accordion>
 
         {mechanicTags.length > 0 && (
-          <Accordion title="Mechanics">
+          <Accordion title={t('sections.mechanics')}>
             {mechanicTags.map((tag) => (
               <Badge key={tag}>{tag}</Badge>
             ))}

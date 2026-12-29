@@ -10,6 +10,7 @@ import {
 import { Link } from '@tanstack/react-router';
 import { clsx } from 'clsx';
 import { Fragment, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import { capitalizeFirstLetter } from '@/parcels/capitalizeFirstLetter';
 import type { Extend, Structure } from '@/parcels/composition/extend';
 import { usePrintDetailsContext } from '@/parcels/details/TcgPrintDetails/TcgPrintDetailsContext';
@@ -22,7 +23,6 @@ import { useUserLanguage } from '@/parcels/state/useUserLanguage';
 import type { PcgDataCard, PcgDataSet } from '@/parcels/tcg/pcg/api';
 import { PcgSymbolSVG } from '@/parcels/tcg/pcg/details/PcgSymbolSVG';
 import { renderRichPcgText } from '@/parcels/tcg/pcg/renderRichText';
-import { pcgRulesMapping } from '@/parcels/tcg/pcg/translations/rules';
 import { pcgSubtypesMapping } from '@/parcels/tcg/pcg/translations/subtypes';
 import { pcgSupertypesMapping } from '@/parcels/tcg/pcg/translations/supertypes';
 import { tcgSearchParamsDefaults } from '@/parcels/tcg/types';
@@ -39,42 +39,6 @@ type PcgAbility = components['schemas']['PcgCardAbility'];
 type PcgAttack = components['schemas']['PcgCardAttack'];
 type PcgEnergy = PcgDataCard['types'][number];
 
-// TODO: move to translations
-const abilityTypeLabels: Record<PcgAbility['type'], string> = {
-  ability: 'Ability',
-  poke_body: 'Poké-Body',
-  poke_power: 'Poké-Power',
-  pokemon_power: 'Pokémon Power',
-};
-
-// TODO: move to translations
-const ruleTypeLabels: Record<PcgDataCard['ruleTypes'][number], string> = {
-  break_evolution: 'BREAK Evolution',
-  mega_evolution: 'Mega Evolution',
-  pokemon_ex: 'Pokémon-ex',
-  pokemon_ex_sv: 'Pokémon ex',
-  pokemon_gx: 'Pokémon-GX',
-  pokemon_v: 'Pokémon V',
-  pokemon_vmax: 'Pokémon VMAX',
-  pokemon_vstar: 'Pokémon VSTAR',
-  pokemon_vunion: 'Pokémon V-UNION',
-  primal_reversion: 'Primal Reversion',
-  prism_star: 'Prism Star',
-  radiant_pokemon: 'Radiant Pokémon',
-  tag_team: 'TAG TEAM',
-};
-
-// TODO: move to translations
-const printTagLabels: Record<PcgDataCard['print']['tags'][number], string> = {
-  full_art_pokemon: 'Full Art',
-  prime: 'Prime',
-  rainbow: 'Rainbow',
-  shiny: 'Shiny',
-  team_plasma: 'Team Plasma',
-};
-
-const formatStage = (stage: string) => capitalizeFirstLetter(stage).replace(/(\D)(\d)/, '$1 $2');
-
 const EnergySymbols = ({ size, symbols }: { size: number; symbols: PcgEnergy[] }) => (
   <span className={styles.energySymbols}>
     {symbols.map((symbol, i) => (
@@ -83,16 +47,22 @@ const EnergySymbols = ({ size, symbols }: { size: number; symbols: PcgEnergy[] }
   </span>
 );
 
-const Ability = ({ ability }: { ability: PcgAbility }) => (
-  <div className={styles.namedAbility}>
-    <div className={styles.abilityHeader}>
-      <Badge color="red">{abilityTypeLabels[ability.type] ?? capitalizeFirstLetter(ability.type)}</Badge>
-      {ability.name && <span className={styles.abilityName}>{ability.name}</span>}
-    </div>
+const Ability = ({ ability }: { ability: PcgAbility }) => {
+  const { t } = useTranslation('pcg');
 
-    {ability.text && <Typeset block>{renderRichPcgText(ability.text, true)}</Typeset>}
-  </div>
-);
+  return (
+    <div className={styles.namedAbility}>
+      <div className={styles.abilityHeader}>
+        <Badge color="red">
+          {t(`abilityTypes.${ability.type}`, { defaultValue: capitalizeFirstLetter(ability.type) })}
+        </Badge>
+        {ability.name && <span className={styles.abilityName}>{ability.name}</span>}
+      </div>
+
+      {ability.text && <Typeset block>{renderRichPcgText(ability.text, true)}</Typeset>}
+    </div>
+  );
+};
 
 const Attack = ({ attack }: { attack: PcgAttack }) => {
   const hasCost = attack.cost.length > 0 && attack.cost[0] !== 'free';
@@ -115,6 +85,7 @@ export const PcgCardContent = ({
   cardSet,
   ...props
 }: Extend<Structure, { card: PcgDataCard; cardSet: PcgDataSet }>) => {
+  const { i18n, t } = useTranslation(['details', 'common', 'pcg']);
   const { lang } = usePrintDetailsContext();
   const [locale] = useUserLanguage();
   const translation =
@@ -157,7 +128,7 @@ export const PcgCardContent = ({
                   <div className={styles.headlineSymbols}>
                     {card.hp && (
                       <span>
-                        <span className={styles.hpLabel}>HP</span>
+                        <span className={styles.hpLabel}>{t('pcg:stats.hp')}</span>
                         {card.hp}
                       </span>
                     )}
@@ -171,10 +142,11 @@ export const PcgCardContent = ({
 
             <CardText.Typeline>
               {typeline}
-              {card.evolutionStage && ` – ${formatStage(card.evolutionStage)}`}
+              {card.evolutionStage
+                && ` – ${t(`pcg:stages.${card.evolutionStage}`, { defaultValue: capitalizeFirstLetter(card.evolutionStage) })}`}
               {card.evolvesFrom && (
                 <>
-                  {', evolves from '}
+                  {`, ${t('pcg:evolvesFrom')} `}
                   <Hyperlink asChild size="md">
                     <Link
                       params={{ tcg: 'pcg' }}
@@ -208,7 +180,7 @@ export const PcgCardContent = ({
               <CardText.Stats>
                 {card.weaknessTypes.length > 0 && (
                   <CardText.Stat
-                    label="Weakness"
+                    label={t('pcg:stats.weakness')}
                     value={
                       <span className={styles.statSymbols}>
                         <EnergySymbols size={24} symbols={card.weaknessTypes} />
@@ -219,7 +191,7 @@ export const PcgCardContent = ({
                 )}
                 {card.resistanceTypes.length > 0 && (
                   <CardText.Stat
-                    label="Resistance"
+                    label={t('pcg:stats.resistance')}
                     value={
                       <span className={styles.statSymbols}>
                         <EnergySymbols size={24} symbols={card.resistanceTypes} />
@@ -230,7 +202,7 @@ export const PcgCardContent = ({
                 )}
                 {(card.retreatCost ?? 0) > 0 && (
                   <CardText.Stat
-                    label="Retreat"
+                    label={t('pcg:stats.retreat')}
                     value={
                       <EnergySymbols size={24} symbols={Array<PcgEnergy>(card.retreatCost ?? 0).fill('colorless')} />
                     }
@@ -243,7 +215,7 @@ export const PcgCardContent = ({
       </div>
 
       <div className={styles.accordions}>
-        <Accordion defaultValue title="Details">
+        <Accordion defaultValue title={t('sections.details')}>
           <SetLink
             cardSet={cardSet}
             releaseDate={
@@ -255,28 +227,30 @@ export const PcgCardContent = ({
           <KeyValueList style={{ marginTop: '1rem' }}>
             <KeyValueList.Item
               iconSlot={<IconHash />}
-              keySlot="Collector Number"
+              keySlot={t('common:properties.collectorNumber')}
               valueSlot={card.print.collectorNumber}
             />
 
             <KeyValueList.Item
               iconSlot={<IconDiamond />}
-              keySlot="Rarity"
-              valueSlot={capitalizeFirstLetter(card.print.rarity)}
+              keySlot={t('common:properties.rarity')}
+              valueSlot={t(`pcg:rarities.${card.print.rarity}`, {
+                defaultValue: capitalizeFirstLetter(card.print.rarity),
+              })}
             />
 
             {card.print.tags.length > 0 && (
               <KeyValueList.Item
                 iconSlot={<IconSparkles />}
-                keySlot="Finishes"
-                valueSlot={card.print.tags.map((tag) => printTagLabels[tag] ?? tag).join(', ')}
+                keySlot={t('common:properties.finishes')}
+                valueSlot={card.print.tags.map((tag) => t(`pcg:printTags.${tag}`, { defaultValue: tag })).join(', ')}
               />
             )}
 
             {card.print.regulationMark && (
               <KeyValueList.Item
                 iconSlot={<IconShieldCheck />}
-                keySlot="Regulation Mark"
+                keySlot={t('pcg:properties.regulationMark')}
                 valueSlot={card.print.regulationMark}
               />
             )}
@@ -284,7 +258,7 @@ export const PcgCardContent = ({
             {card.print.illustrators.length > 0 && (
               <KeyValueList.Item
                 iconSlot={<IconPencil />}
-                keySlot={card.print.illustrators.length > 1 ? 'Illustrators' : 'Illustrator'}
+                keySlot={t('common:properties.illustrator', { count: card.print.illustrators.length })}
                 valueSlot={card.print.illustrators.map((illustrator, i) => (
                   <Fragment key={illustrator}>
                     {i > 0 && ', '}
@@ -296,7 +270,7 @@ export const PcgCardContent = ({
 
             <KeyValueList.Item
               iconSlot={<IconLanguage />}
-              keySlot="Languages"
+              keySlot={t('common:properties.languages')}
               valueSlot={
                 <LanguageList
                   allPrints={card.allPrints}
@@ -311,18 +285,18 @@ export const PcgCardContent = ({
             {ruleTypes.length > 0 && (
               <KeyValueList.Item
                 iconSlot={<IconGavel />}
-                keySlot="Rules"
+                keySlot={t('pcg:properties.rules')}
                 valueSlot={
                   <div className={styles.ruleList}>
                     {ruleTypes.map((ruleType) => (
                       <div key={ruleType}>
                         {/* plain text instead of a badge, so it isn't mistaken for the interactive language badges */}
                         <Typeset block weight={500}>
-                          {ruleTypeLabels[ruleType] ?? capitalizeFirstLetter(ruleType)}
+                          {t(`pcg:ruleTypes.${ruleType}`, { defaultValue: capitalizeFirstLetter(ruleType) })}
                         </Typeset>
-                        {ruleType in pcgRulesMapping && (
+                        {i18n.exists(`pcg:ruleTexts.${ruleType}`) && (
                           <Typeset block className={styles.ruleText} size="sm" variant="secondary">
-                            {pcgRulesMapping[ruleType as keyof typeof pcgRulesMapping]}
+                            {t(`pcg:ruleTexts.${ruleType}`)}
                           </Typeset>
                         )}
                       </div>
@@ -333,11 +307,11 @@ export const PcgCardContent = ({
             )}
           </KeyValueList>
 
-          <PriceStats className={styles.priceStats} locale={locale} prices={printReference?.prices ?? []} />
+          <PriceStats className={styles.priceStats} locale={locale} prices={printReference?.prices ?? []} tcg="pcg" />
         </Accordion>
 
         {mechanicTags.length > 0 && (
-          <Accordion title="Mechanics">
+          <Accordion title={t('sections.mechanics')}>
             {mechanicTags.map((tag) => (
               <Badge key={tag}>{tag}</Badge>
             ))}

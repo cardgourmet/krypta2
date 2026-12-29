@@ -1,6 +1,7 @@
 import { IconArrowRight } from '@tabler/icons-react';
 import { Link } from '@tanstack/react-router';
 import { clsx } from 'clsx';
+import { useTranslation } from 'react-i18next';
 import type { Extend, Structure } from '@/parcels/composition/extend';
 import { Badge } from '@/parcels/generic/Badge/Badge';
 import { FeaturedIcon } from '@/parcels/generic/FeaturedIcon/FeaturedIcon';
@@ -27,6 +28,7 @@ export const SetLink = ({
     tcg: Tcg;
   }
 >) => {
+  const { t } = useTranslation('details', { keyPrefix: 'setLink' });
   const [locale] = useUserLanguage();
   const setCode = cardSet.code ?? '?';
   // lorcana has no set symbols, the set logo is shown instead
@@ -61,13 +63,13 @@ export const SetLink = ({
           <Typeset block className={styles.meta} size="sm" variant="secondary">
             {[
               ...maybe(releaseDate?.toLocaleDateString(locale, { dateStyle: 'long' }), !!releaseDate),
-              `${cardSet.printsAvailable} Prints`,
+              t('prints', { count: cardSet.printsAvailable }),
             ].join(' · ')}
           </Typeset>
         </div>
 
         <div className={styles.linkText}>
-          <span>View set</span>
+          <span>{t('viewSet')}</span>
           <IconArrowRight aria-hidden />
         </div>
       </div>
