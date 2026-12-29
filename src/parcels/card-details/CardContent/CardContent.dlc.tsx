@@ -120,7 +120,7 @@ export const DlcCardContent = ({
       </div>
 
       <div className={styles.accordions}>
-        <Accordion defaultValue title="Printdetails">
+        <Accordion defaultValue title="Details">
           <SetLink cardSet={cardSet} releaseDate={transform(card.print.releaseDate, (it) => new Date(it))} tcg="dlc" />
 
           <KeyValueList style={{ marginTop: '1rem' }}>

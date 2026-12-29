@@ -104,7 +104,12 @@
     "cmn": "Mandarin",
     "yue": "Cantonese",
     "th": "Thai",
-    "id": "Indonesian"
+    "id": "Indonesian",
+    "el": "Greek",
+    "ar": "Arabic",
+    "he": "Hebrew",
+    "nl": "Dutch",
+    "pl": "Polish"
   },
   "actions": {
     "more": "More actions",

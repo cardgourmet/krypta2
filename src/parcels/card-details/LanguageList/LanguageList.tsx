@@ -1,3 +1,4 @@
+import { IconCheck } from '@tabler/icons-react';
 import { Link } from '@tanstack/react-router';
 import { clsx } from 'clsx';
 import { useMemo } from 'react';
@@ -28,11 +29,11 @@ const LanguageLink = ({
   const name = t(`languages.${language}`, { defaultValue: language });
   const label = language.toUpperCase();
 
-  // the current language is only highlighted, linking to the page itself makes no sense
+  // the current language is only highlighted and written out, linking to the page itself makes no sense
   if (isCurrent) {
     return (
-      <Badge color="blue" title={name}>
-        {label}
+      <Badge className={styles.current} leadingIcon={<IconCheck />}>
+        {name}
       </Badge>
     );
   }
@@ -66,6 +67,7 @@ export const LanguageList = ({
   tcg,
   ...props
 }: LanguageListProps) => {
+  const { t } = useTranslation('details');
   const printLanguages = useMemo(() => sortLanguages(print.supportedLanguages), [print.supportedLanguages]);
 
   const reprintOnlyLanguages = useMemo(() => {
@@ -83,6 +85,15 @@ export const LanguageList = ({
 
     return sortLanguages([...languages.keys()]).map((language) => ({ language, print: languages.get(language)! }));
   }, [allPrints, print.id, print.supportedLanguages]);
+
+  // nothing to switch to, so the language is shown like any other value
+  if (printLanguages.length === 1 && reprintOnlyLanguages.length === 0) {
+    return (
+      <span className={className} {...props}>
+        {t(`languages.${printLanguages[0]}`, { defaultValue: printLanguages[0] })}
+      </span>
+    );
+  }
 
   return (
     <div className={clsx(styles.base, className)} {...props}>

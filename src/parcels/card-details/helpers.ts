@@ -36,6 +36,8 @@ export const languageSorting = [
   'it',
   'es',
   'pt',
+  'nl',
+  'pl',
   'el',
   'ar',
   'zhs',

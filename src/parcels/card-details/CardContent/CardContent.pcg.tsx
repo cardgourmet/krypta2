@@ -243,7 +243,7 @@ export const PcgCardContent = ({
       </div>
 
       <div className={styles.accordions}>
-        <Accordion defaultValue title="Printdetails">
+        <Accordion defaultValue title="Details">
           <SetLink
             cardSet={cardSet}
             releaseDate={
@@ -307,14 +307,8 @@ export const PcgCardContent = ({
                 />
               }
             />
-          </KeyValueList>
 
-          <PriceStats className={styles.priceStats} locale={locale} prices={printReference?.prices ?? []} />
-        </Accordion>
-
-        {ruleTypes.length > 0 && (
-          <Accordion title="Carddetails">
-            <KeyValueList>
+            {ruleTypes.length > 0 && (
               <KeyValueList.Item
                 iconSlot={<IconGavel />}
                 keySlot="Rules"
@@ -322,7 +316,10 @@ export const PcgCardContent = ({
                   <div className={styles.ruleList}>
                     {ruleTypes.map((ruleType) => (
                       <div key={ruleType}>
-                        <Badge>{ruleTypeLabels[ruleType] ?? capitalizeFirstLetter(ruleType)}</Badge>
+                        {/* plain text instead of a badge, so it isn't mistaken for the interactive language badges */}
+                        <Typeset block weight={500}>
+                          {ruleTypeLabels[ruleType] ?? capitalizeFirstLetter(ruleType)}
+                        </Typeset>
                         {ruleType in pcgRulesMapping && (
                           <Typeset block className={styles.ruleText} size="sm" variant="secondary">
                             {pcgRulesMapping[ruleType as keyof typeof pcgRulesMapping]}
@@ -333,9 +330,11 @@ export const PcgCardContent = ({
                   </div>
                 }
               />
-            </KeyValueList>
-          </Accordion>
-        )}
+            )}
+          </KeyValueList>
+
+          <PriceStats className={styles.priceStats} locale={locale} prices={printReference?.prices ?? []} />
+        </Accordion>
 
         {mechanicTags.length > 0 && (
           <Accordion title="Mechanics">
