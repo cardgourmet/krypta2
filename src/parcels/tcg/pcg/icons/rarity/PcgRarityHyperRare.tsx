@@ -6,7 +6,7 @@ interface PcgRarityIconProps extends React.ComponentPropsWithoutRef<'svg'> {
 
 export function PcgRarityHyperRare({ size, style, ...others }: PcgRarityIconProps) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="15" {...others}>
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="15" viewBox="0 0 20 15" fill="currentColor" {...others}>
       <title>pcg-rarity-hyper-rare</title>
       <defs>
         {/** biome-ignore lint/correctness/useUniqueElementIds: _ */}

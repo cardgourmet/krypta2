@@ -32,6 +32,10 @@
     --cgm-shadow-lg: 0px 12px 16px -4px #00000014, 0px 4px 6px -2px #00000008, 0px 2px 2px -1px #0000000a;
   }
 
+  html {
+    scroll-padding-top: var(--cgm-sticky-top);
+  }
+
   body {
     font-family:
       -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Cantarell", "Fira Sans",
@@ -134,6 +138,25 @@
 }
 
 @font-face {
+  font-family: "Allo";
+  src: url("@/assets/fonts/AlloVariable-400to700-Friendly.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0000-007F, U+00A0-00FF, U+0400-045F, U+0490-0491, U+02BC, U+02C4-02C5, U+02DD, U+02EE, U+2000-206F, U+058F,
+    U+060B, U+09F3, U+0E3F, U+17DB, U+20A0-20CF;
+}
+
+@font-face {
+  font-family: "Allo";
+  src: url("@/assets/fonts/Allo-RegularOblique.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "ptcg-font";
   src: url("@/assets/fonts/ptcg-webfont.woff2") format("woff2");
   font-weight: 100 800;
@@ -161,7 +184,6 @@ html[data-mantine-color-scheme="auto"] {
   --sidebar-layer: 30;
   --modal-layer: 40;
 
-  --navbar-height: 3.5rem;
   --sidebar-width: 3.5rem;
   --workmenu-width: 16rem;
 
@@ -193,4 +215,17 @@ html[data-mantine-color-scheme="auto"] {
   --gourmet-dropdown-hover-bg: light-dark(var(--gourmet-neutral-1), var(--gourmet-neutral-2));
   --gourmet-dropdown-bg: light-dark(var(--gourmet-neutral-0), var(--gourmet-neutral-3));
   --gourmet-dropdown-bd: light-dark(var(--gourmet-neutral-3), var(--gourmet-neutral-5));
+
+  /** new variables, definitely needed */
+  --navbar-height: 3.5rem;
+  --cgm-page-header-compact-height: 3.25rem;
+  --cgm-sticky-top: var(--navbar-height);
+
+  &:has([data-cgm-page-header]) {
+    --cgm-sticky-top: calc(var(--navbar-height) + var(--cgm-page-header-compact-height));
+  }
+
+  @media (width >= 48em) {
+    --cgm-page-header-compact-height: 3.5rem;
+  }
 }

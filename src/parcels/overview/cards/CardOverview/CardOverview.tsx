@@ -312,6 +312,7 @@ export function OverviewHeader({ title, children }: PropsWithChildren<{ title?: 
       gap={'0'}
       style={{
         position: 'sticky',
+        // TODO: use shared sticky offset (navbar + compact page header) once migrated to PageHeader
         top: 'var(--navbar-height)',
         zIndex: 'var(--sticky-layer)',
         backgroundColor: 'var(--gourmet-neutral-0)',

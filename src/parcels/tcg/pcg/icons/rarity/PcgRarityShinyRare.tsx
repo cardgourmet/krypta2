@@ -7,7 +7,16 @@ interface PcgRarityIconProps extends React.ComponentPropsWithoutRef<'svg'> {
 export function PcgRarityShinyRare({ size, style, ...others }: PcgRarityIconProps) {
   return (
     // biome-ignore lint/correctness/useUniqueElementIds: _
-    <svg version="1.1" width="41" height="41" id="svg1" xmlns="http://www.w3.org/2000/svg" {...others}>
+    <svg
+      version="1.1"
+      width="41"
+      height="41"
+      viewBox="0 0 41 41"
+      id="svg1"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="currentColor"
+      {...others}
+    >
       <title>pcg-rarity-shiny-rare</title>
       {/** biome-ignore lint/correctness/useUniqueElementIds: _ */}
       <defs id="defs1" />

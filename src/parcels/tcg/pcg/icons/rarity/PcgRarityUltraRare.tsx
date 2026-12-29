@@ -12,6 +12,7 @@ export function PcgRarityUltraRare({ size, style, ...others }: PcgRarityIconProp
       viewBox="0 0 8.4666666 8.4666666"
       version="1.1"
       xmlns="http://www.w3.org/2000/svg"
+      fill="currentColor"
       {...others}
     >
       <title>pcg-rarity-ultra-rare</title>

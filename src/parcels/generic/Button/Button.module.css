@@ -1,7 +1,14 @@
 @layer components {
   .base {
+    /* corners are set separately, so a ButtonGroup can flatten the inner ones */
+    --button-radius-end: var(--button-radius);
+    --button-radius-start: var(--button-radius);
+
     align-items: center;
-    border-radius: var(--button-radius);
+    border-end-end-radius: var(--button-radius-end);
+    border-end-start-radius: var(--button-radius-start);
+    border-start-end-radius: var(--button-radius-end);
+    border-start-start-radius: var(--button-radius-start);
     box-shadow: var(--cgm-shadow-skeuomorphic), var(--cgm-shadow-xs);
     cursor: pointer;
     display: inline-flex;
@@ -28,7 +35,7 @@
       --button-radius: 0.5rem;
 
       &:has(.iconContainer:only-child) {
-        --button-padding-inline: 0.5625rem;
+        --button-padding-inline: 0.5rem;
       }
     }
 
@@ -53,7 +60,11 @@
 
       &::before {
         border: var(--cgm-border-width) solid var(--cgm-border-highlight);
-        border-radius: calc(var(--button-radius) - var(--cgm-border-width));
+        /* negative results are clamped to 0, e.g. for flattened corners in a ButtonGroup */
+        border-end-end-radius: calc(var(--button-radius-end) - var(--cgm-border-width));
+        border-end-start-radius: calc(var(--button-radius-start) - var(--cgm-border-width));
+        border-start-end-radius: calc(var(--button-radius-end) - var(--cgm-border-width));
+        border-start-start-radius: calc(var(--button-radius-start) - var(--cgm-border-width));
         content: "";
         inset: 0;
         mask-image: linear-gradient(to bottom, black, transparent);
@@ -94,6 +105,25 @@
         &:not([disabled]):hover {
           background-color: color-mix(in oklch, var(--cgm-accent), transparent 80%);
         }
+      }
+    }
+
+    /* must come after the variants to override their borders */
+    :where([data-cgm-button-group]) > & {
+      /* the following button would otherwise cover the outline */
+      &:focus-visible,
+      &[aria-expanded="true"] {
+        z-index: 1;
+      }
+
+      /* adjacent buttons share a single border instead of overlapping, which works with translucent borders */
+      &:not(:first-child) {
+        --button-radius-start: 0px;
+        border-inline-start-width: 0;
+      }
+
+      &:not(:last-child) {
+        --button-radius-end: 0px;
       }
     }
 

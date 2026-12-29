@@ -1,5 +1,6 @@
 import { createFileRoute, notFound, stripSearchParams } from '@tanstack/react-router';
 import z from 'zod';
+import { fromLoaderData } from '@/parcels/layout/Breadcrumbs/useBreadcrumbTrail';
 import { getList } from '@/parcels/lists/api.ts';
 import { ListDetails } from '@/parcels/lists/ListDetails/ListDetails.tsx';
 import type { UserList } from '@/parcels/lists/types.ts';
@@ -73,6 +74,13 @@ export const Route = createFileRoute('/@{$user}/lists/$listId')({
   },
   search: {
     middlewares: [stripSearchParams(listDetailsParamsDefaults)],
+  },
+  staticData: {
+    breadcrumb: {
+      label: fromLoaderData<ListDetailsData>(({ list }, { t }) =>
+        list.systemListType !== undefined ? t(`lists:overview.card.system.${list.name}`) : list.name,
+      ),
+    },
   },
 });
 

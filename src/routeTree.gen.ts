@@ -9,6 +9,9 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as MeRouteRouteImport } from './routes/me/route'
+import { Route as AtChar123userChar125RouteRouteImport } from './routes/@{$user}/route'
+import { Route as TcgRouteRouteImport } from './routes/$tcg/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as TermsOfUseIndexRouteImport } from './routes/terms-of-use/index'
 import { Route as RegisterIndexRouteImport } from './routes/register/index'
@@ -20,6 +23,8 @@ import { Route as ForgotIndexRouteImport } from './routes/forgot/index'
 import { Route as AboutIndexRouteImport } from './routes/about/index'
 import { Route as TcgIndexRouteImport } from './routes/$tcg/index'
 import { Route as PostsPostIdRouteImport } from './routes/posts/$postId'
+import { Route as AtChar123userChar125ListsRouteRouteImport } from './routes/@{$user}/lists/route'
+import { Route as TcgSetsRouteRouteImport } from './routes/$tcg/sets/route'
 import { Route as MeSettingsIndexRouteImport } from './routes/me/settings/index'
 import { Route as MeSavedSearchesIndexRouteImport } from './routes/me/saved-searches/index'
 import { Route as MeHistoryIndexRouteImport } from './routes/me/history/index'
@@ -32,9 +37,26 @@ import { Route as AuthEmailTokenRouteImport } from './routes/auth/email/$token'
 import { Route as AuthConfirmTokenRouteImport } from './routes/auth/confirm/$token'
 import { Route as AtChar123userChar125ListsListIdRouteImport } from './routes/@{$user}/lists/$listId'
 import { Route as TcgCardsPrintIdRouteImport } from './routes/$tcg/cards/$printId'
+import { Route as TcgSetsSetCodeRouteRouteImport } from './routes/$tcg/sets/$setCode/route'
 import { Route as TcgSetsSetCodeIndexRouteImport } from './routes/$tcg/sets/$setCode/index'
 import { Route as TcgSetsSetCodeCollectorNumberChar123AnyChar125RouteImport } from './routes/$tcg/sets/$setCode/$collectorNumber/{-$any}'
 
+const MeRouteRoute = MeRouteRouteImport.update({
+  id: '/me',
+  path: '/me',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AtChar123userChar125RouteRoute =
+  AtChar123userChar125RouteRouteImport.update({
+    id: '/@{$user}',
+    path: '/@{$user}',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const TcgRouteRoute = TcgRouteRouteImport.update({
+  id: '/$tcg',
+  path: '/$tcg',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -81,55 +103,66 @@ const AboutIndexRoute = AboutIndexRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const TcgIndexRoute = TcgIndexRouteImport.update({
-  id: '/$tcg/',
-  path: '/$tcg/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => TcgRouteRoute,
 } as any)
 const PostsPostIdRoute = PostsPostIdRouteImport.update({
   id: '/posts/$postId',
   path: '/posts/$postId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AtChar123userChar125ListsRouteRoute =
+  AtChar123userChar125ListsRouteRouteImport.update({
+    id: '/lists',
+    path: '/lists',
+    getParentRoute: () => AtChar123userChar125RouteRoute,
+  } as any)
+const TcgSetsRouteRoute = TcgSetsRouteRouteImport.update({
+  id: '/sets',
+  path: '/sets',
+  getParentRoute: () => TcgRouteRoute,
+} as any)
 const MeSettingsIndexRoute = MeSettingsIndexRouteImport.update({
-  id: '/me/settings/',
-  path: '/me/settings/',
-  getParentRoute: () => rootRouteImport,
+  id: '/settings/',
+  path: '/settings/',
+  getParentRoute: () => MeRouteRoute,
 } as any)
 const MeSavedSearchesIndexRoute = MeSavedSearchesIndexRouteImport.update({
-  id: '/me/saved-searches/',
-  path: '/me/saved-searches/',
-  getParentRoute: () => rootRouteImport,
+  id: '/saved-searches/',
+  path: '/saved-searches/',
+  getParentRoute: () => MeRouteRoute,
 } as any)
 const MeHistoryIndexRoute = MeHistoryIndexRouteImport.update({
-  id: '/me/history/',
-  path: '/me/history/',
-  getParentRoute: () => rootRouteImport,
+  id: '/history/',
+  path: '/history/',
+  getParentRoute: () => MeRouteRoute,
 } as any)
 const AtChar123userChar125ListsIndexRoute =
   AtChar123userChar125ListsIndexRouteImport.update({
-    id: '/@{$user}/lists/',
-    path: '/@{$user}/lists/',
-    getParentRoute: () => rootRouteImport,
+    id: '/',
+    path: '/',
+    getParentRoute: () => AtChar123userChar125ListsRouteRoute,
   } as any)
 const TcgSetsIndexRoute = TcgSetsIndexRouteImport.update({
-  id: '/$tcg/sets/',
-  path: '/$tcg/sets/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => TcgSetsRouteRoute,
 } as any)
 const TcgKitchenIndexRoute = TcgKitchenIndexRouteImport.update({
-  id: '/$tcg/kitchen/',
-  path: '/$tcg/kitchen/',
-  getParentRoute: () => rootRouteImport,
+  id: '/kitchen/',
+  path: '/kitchen/',
+  getParentRoute: () => TcgRouteRoute,
 } as any)
 const TcgGlossaryIndexRoute = TcgGlossaryIndexRouteImport.update({
-  id: '/$tcg/glossary/',
-  path: '/$tcg/glossary/',
-  getParentRoute: () => rootRouteImport,
+  id: '/glossary/',
+  path: '/glossary/',
+  getParentRoute: () => TcgRouteRoute,
 } as any)
 const TcgCardsIndexRoute = TcgCardsIndexRouteImport.update({
-  id: '/$tcg/cards/',
-  path: '/$tcg/cards/',
-  getParentRoute: () => rootRouteImport,
+  id: '/cards/',
+  path: '/cards/',
+  getParentRoute: () => TcgRouteRoute,
 } as any)
 const AuthEmailTokenRoute = AuthEmailTokenRouteImport.update({
   id: '/auth/email/$token',
@@ -143,29 +176,39 @@ const AuthConfirmTokenRoute = AuthConfirmTokenRouteImport.update({
 } as any)
 const AtChar123userChar125ListsListIdRoute =
   AtChar123userChar125ListsListIdRouteImport.update({
-    id: '/@{$user}/lists/$listId',
-    path: '/@{$user}/lists/$listId',
-    getParentRoute: () => rootRouteImport,
+    id: '/$listId',
+    path: '/$listId',
+    getParentRoute: () => AtChar123userChar125ListsRouteRoute,
   } as any)
 const TcgCardsPrintIdRoute = TcgCardsPrintIdRouteImport.update({
-  id: '/$tcg/cards/$printId',
-  path: '/$tcg/cards/$printId',
-  getParentRoute: () => rootRouteImport,
+  id: '/cards/$printId',
+  path: '/cards/$printId',
+  getParentRoute: () => TcgRouteRoute,
+} as any)
+const TcgSetsSetCodeRouteRoute = TcgSetsSetCodeRouteRouteImport.update({
+  id: '/$setCode',
+  path: '/$setCode',
+  getParentRoute: () => TcgSetsRouteRoute,
 } as any)
 const TcgSetsSetCodeIndexRoute = TcgSetsSetCodeIndexRouteImport.update({
-  id: '/$tcg/sets/$setCode/',
-  path: '/$tcg/sets/$setCode/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => TcgSetsSetCodeRouteRoute,
 } as any)
 const TcgSetsSetCodeCollectorNumberChar123AnyChar125Route =
   TcgSetsSetCodeCollectorNumberChar123AnyChar125RouteImport.update({
-    id: '/$tcg/sets/$setCode/$collectorNumber/{-$any}',
-    path: '/$tcg/sets/$setCode/$collectorNumber/{-$any}',
-    getParentRoute: () => rootRouteImport,
+    id: '/$collectorNumber/{-$any}',
+    path: '/$collectorNumber/{-$any}',
+    getParentRoute: () => TcgSetsSetCodeRouteRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$tcg': typeof TcgRouteRouteWithChildren
+  '/@{$user}': typeof AtChar123userChar125RouteRouteWithChildren
+  '/me': typeof MeRouteRouteWithChildren
+  '/$tcg/sets': typeof TcgSetsRouteRouteWithChildren
+  '/@{$user}/lists': typeof AtChar123userChar125ListsRouteRouteWithChildren
   '/posts/$postId': typeof PostsPostIdRoute
   '/$tcg/': typeof TcgIndexRoute
   '/about/': typeof AboutIndexRoute
@@ -176,6 +219,7 @@ export interface FileRoutesByFullPath {
   '/privacy-policy/': typeof PrivacyPolicyIndexRoute
   '/register/': typeof RegisterIndexRoute
   '/terms-of-use/': typeof TermsOfUseIndexRoute
+  '/$tcg/sets/$setCode': typeof TcgSetsSetCodeRouteRouteWithChildren
   '/$tcg/cards/$printId': typeof TcgCardsPrintIdRoute
   '/@{$user}/lists/$listId': typeof AtChar123userChar125ListsListIdRoute
   '/auth/confirm/$token': typeof AuthConfirmTokenRoute
@@ -193,6 +237,8 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/@{$user}': typeof AtChar123userChar125RouteRouteWithChildren
+  '/me': typeof MeRouteRouteWithChildren
   '/posts/$postId': typeof PostsPostIdRoute
   '/$tcg': typeof TcgIndexRoute
   '/about': typeof AboutIndexRoute
@@ -221,6 +267,11 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$tcg': typeof TcgRouteRouteWithChildren
+  '/@{$user}': typeof AtChar123userChar125RouteRouteWithChildren
+  '/me': typeof MeRouteRouteWithChildren
+  '/$tcg/sets': typeof TcgSetsRouteRouteWithChildren
+  '/@{$user}/lists': typeof AtChar123userChar125ListsRouteRouteWithChildren
   '/posts/$postId': typeof PostsPostIdRoute
   '/$tcg/': typeof TcgIndexRoute
   '/about/': typeof AboutIndexRoute
@@ -231,6 +282,7 @@ export interface FileRoutesById {
   '/privacy-policy/': typeof PrivacyPolicyIndexRoute
   '/register/': typeof RegisterIndexRoute
   '/terms-of-use/': typeof TermsOfUseIndexRoute
+  '/$tcg/sets/$setCode': typeof TcgSetsSetCodeRouteRouteWithChildren
   '/$tcg/cards/$printId': typeof TcgCardsPrintIdRoute
   '/@{$user}/lists/$listId': typeof AtChar123userChar125ListsListIdRoute
   '/auth/confirm/$token': typeof AuthConfirmTokenRoute
@@ -250,6 +302,11 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$tcg'
+    | '/@{$user}'
+    | '/me'
+    | '/$tcg/sets'
+    | '/@{$user}/lists'
     | '/posts/$postId'
     | '/$tcg/'
     | '/about/'
@@ -260,6 +317,7 @@ export interface FileRouteTypes {
     | '/privacy-policy/'
     | '/register/'
     | '/terms-of-use/'
+    | '/$tcg/sets/$setCode'
     | '/$tcg/cards/$printId'
     | '/@{$user}/lists/$listId'
     | '/auth/confirm/$token'
@@ -277,6 +335,8 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/@{$user}'
+    | '/me'
     | '/posts/$postId'
     | '/$tcg'
     | '/about'
@@ -304,6 +364,11 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/$tcg'
+    | '/@{$user}'
+    | '/me'
+    | '/$tcg/sets'
+    | '/@{$user}/lists'
     | '/posts/$postId'
     | '/$tcg/'
     | '/about/'
@@ -314,6 +379,7 @@ export interface FileRouteTypes {
     | '/privacy-policy/'
     | '/register/'
     | '/terms-of-use/'
+    | '/$tcg/sets/$setCode'
     | '/$tcg/cards/$printId'
     | '/@{$user}/lists/$listId'
     | '/auth/confirm/$token'
@@ -332,8 +398,10 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  TcgRouteRoute: typeof TcgRouteRouteWithChildren
+  AtChar123userChar125RouteRoute: typeof AtChar123userChar125RouteRouteWithChildren
+  MeRouteRoute: typeof MeRouteRouteWithChildren
   PostsPostIdRoute: typeof PostsPostIdRoute
-  TcgIndexRoute: typeof TcgIndexRoute
   AboutIndexRoute: typeof AboutIndexRoute
   ForgotIndexRoute: typeof ForgotIndexRoute
   ImprintIndexRoute: typeof ImprintIndexRoute
@@ -342,24 +410,33 @@ export interface RootRouteChildren {
   PrivacyPolicyIndexRoute: typeof PrivacyPolicyIndexRoute
   RegisterIndexRoute: typeof RegisterIndexRoute
   TermsOfUseIndexRoute: typeof TermsOfUseIndexRoute
-  TcgCardsPrintIdRoute: typeof TcgCardsPrintIdRoute
-  AtChar123userChar125ListsListIdRoute: typeof AtChar123userChar125ListsListIdRoute
   AuthConfirmTokenRoute: typeof AuthConfirmTokenRoute
   AuthEmailTokenRoute: typeof AuthEmailTokenRoute
-  TcgCardsIndexRoute: typeof TcgCardsIndexRoute
-  TcgGlossaryIndexRoute: typeof TcgGlossaryIndexRoute
-  TcgKitchenIndexRoute: typeof TcgKitchenIndexRoute
-  TcgSetsIndexRoute: typeof TcgSetsIndexRoute
-  AtChar123userChar125ListsIndexRoute: typeof AtChar123userChar125ListsIndexRoute
-  MeHistoryIndexRoute: typeof MeHistoryIndexRoute
-  MeSavedSearchesIndexRoute: typeof MeSavedSearchesIndexRoute
-  MeSettingsIndexRoute: typeof MeSettingsIndexRoute
-  TcgSetsSetCodeIndexRoute: typeof TcgSetsSetCodeIndexRoute
-  TcgSetsSetCodeCollectorNumberChar123AnyChar125Route: typeof TcgSetsSetCodeCollectorNumberChar123AnyChar125Route
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/me': {
+      id: '/me'
+      path: '/me'
+      fullPath: '/me'
+      preLoaderRoute: typeof MeRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/@{$user}': {
+      id: '/@{$user}'
+      path: '/@{$user}'
+      fullPath: '/@{$user}'
+      preLoaderRoute: typeof AtChar123userChar125RouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/$tcg': {
+      id: '/$tcg'
+      path: '/$tcg'
+      fullPath: '/$tcg'
+      preLoaderRoute: typeof TcgRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -425,10 +502,10 @@ declare module '@tanstack/react-router' {
     }
     '/$tcg/': {
       id: '/$tcg/'
-      path: '/$tcg'
+      path: '/'
       fullPath: '/$tcg/'
       preLoaderRoute: typeof TcgIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof TcgRouteRoute
     }
     '/posts/$postId': {
       id: '/posts/$postId'
@@ -437,61 +514,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PostsPostIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/@{$user}/lists': {
+      id: '/@{$user}/lists'
+      path: '/lists'
+      fullPath: '/@{$user}/lists'
+      preLoaderRoute: typeof AtChar123userChar125ListsRouteRouteImport
+      parentRoute: typeof AtChar123userChar125RouteRoute
+    }
+    '/$tcg/sets': {
+      id: '/$tcg/sets'
+      path: '/sets'
+      fullPath: '/$tcg/sets'
+      preLoaderRoute: typeof TcgSetsRouteRouteImport
+      parentRoute: typeof TcgRouteRoute
+    }
     '/me/settings/': {
       id: '/me/settings/'
-      path: '/me/settings'
+      path: '/settings'
       fullPath: '/me/settings/'
       preLoaderRoute: typeof MeSettingsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof MeRouteRoute
     }
     '/me/saved-searches/': {
       id: '/me/saved-searches/'
-      path: '/me/saved-searches'
+      path: '/saved-searches'
       fullPath: '/me/saved-searches/'
       preLoaderRoute: typeof MeSavedSearchesIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof MeRouteRoute
     }
     '/me/history/': {
       id: '/me/history/'
-      path: '/me/history'
+      path: '/history'
       fullPath: '/me/history/'
       preLoaderRoute: typeof MeHistoryIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof MeRouteRoute
     }
     '/@{$user}/lists/': {
       id: '/@{$user}/lists/'
-      path: '/@{$user}/lists'
+      path: '/'
       fullPath: '/@{$user}/lists/'
       preLoaderRoute: typeof AtChar123userChar125ListsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AtChar123userChar125ListsRouteRoute
     }
     '/$tcg/sets/': {
       id: '/$tcg/sets/'
-      path: '/$tcg/sets'
+      path: '/'
       fullPath: '/$tcg/sets/'
       preLoaderRoute: typeof TcgSetsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof TcgSetsRouteRoute
     }
     '/$tcg/kitchen/': {
       id: '/$tcg/kitchen/'
-      path: '/$tcg/kitchen'
+      path: '/kitchen'
       fullPath: '/$tcg/kitchen/'
       preLoaderRoute: typeof TcgKitchenIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof TcgRouteRoute
     }
     '/$tcg/glossary/': {
       id: '/$tcg/glossary/'
-      path: '/$tcg/glossary'
+      path: '/glossary'
       fullPath: '/$tcg/glossary/'
       preLoaderRoute: typeof TcgGlossaryIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof TcgRouteRoute
     }
     '/$tcg/cards/': {
       id: '/$tcg/cards/'
-      path: '/$tcg/cards'
+      path: '/cards'
       fullPath: '/$tcg/cards/'
       preLoaderRoute: typeof TcgCardsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof TcgRouteRoute
     }
     '/auth/email/$token': {
       id: '/auth/email/$token'
@@ -509,39 +600,144 @@ declare module '@tanstack/react-router' {
     }
     '/@{$user}/lists/$listId': {
       id: '/@{$user}/lists/$listId'
-      path: '/@{$user}/lists/$listId'
+      path: '/$listId'
       fullPath: '/@{$user}/lists/$listId'
       preLoaderRoute: typeof AtChar123userChar125ListsListIdRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AtChar123userChar125ListsRouteRoute
     }
     '/$tcg/cards/$printId': {
       id: '/$tcg/cards/$printId'
-      path: '/$tcg/cards/$printId'
+      path: '/cards/$printId'
       fullPath: '/$tcg/cards/$printId'
       preLoaderRoute: typeof TcgCardsPrintIdRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof TcgRouteRoute
+    }
+    '/$tcg/sets/$setCode': {
+      id: '/$tcg/sets/$setCode'
+      path: '/$setCode'
+      fullPath: '/$tcg/sets/$setCode'
+      preLoaderRoute: typeof TcgSetsSetCodeRouteRouteImport
+      parentRoute: typeof TcgSetsRouteRoute
     }
     '/$tcg/sets/$setCode/': {
       id: '/$tcg/sets/$setCode/'
-      path: '/$tcg/sets/$setCode'
+      path: '/'
       fullPath: '/$tcg/sets/$setCode/'
       preLoaderRoute: typeof TcgSetsSetCodeIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof TcgSetsSetCodeRouteRoute
     }
     '/$tcg/sets/$setCode/$collectorNumber/{-$any}': {
       id: '/$tcg/sets/$setCode/$collectorNumber/{-$any}'
-      path: '/$tcg/sets/$setCode/$collectorNumber/{-$any}'
+      path: '/$collectorNumber/{-$any}'
       fullPath: '/$tcg/sets/$setCode/$collectorNumber/{-$any}'
       preLoaderRoute: typeof TcgSetsSetCodeCollectorNumberChar123AnyChar125RouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof TcgSetsSetCodeRouteRoute
     }
   }
 }
 
+interface TcgSetsSetCodeRouteRouteChildren {
+  TcgSetsSetCodeIndexRoute: typeof TcgSetsSetCodeIndexRoute
+  TcgSetsSetCodeCollectorNumberChar123AnyChar125Route: typeof TcgSetsSetCodeCollectorNumberChar123AnyChar125Route
+}
+
+const TcgSetsSetCodeRouteRouteChildren: TcgSetsSetCodeRouteRouteChildren = {
+  TcgSetsSetCodeIndexRoute: TcgSetsSetCodeIndexRoute,
+  TcgSetsSetCodeCollectorNumberChar123AnyChar125Route:
+    TcgSetsSetCodeCollectorNumberChar123AnyChar125Route,
+}
+
+const TcgSetsSetCodeRouteRouteWithChildren =
+  TcgSetsSetCodeRouteRoute._addFileChildren(TcgSetsSetCodeRouteRouteChildren)
+
+interface TcgSetsRouteRouteChildren {
+  TcgSetsSetCodeRouteRoute: typeof TcgSetsSetCodeRouteRouteWithChildren
+  TcgSetsIndexRoute: typeof TcgSetsIndexRoute
+}
+
+const TcgSetsRouteRouteChildren: TcgSetsRouteRouteChildren = {
+  TcgSetsSetCodeRouteRoute: TcgSetsSetCodeRouteRouteWithChildren,
+  TcgSetsIndexRoute: TcgSetsIndexRoute,
+}
+
+const TcgSetsRouteRouteWithChildren = TcgSetsRouteRoute._addFileChildren(
+  TcgSetsRouteRouteChildren,
+)
+
+interface TcgRouteRouteChildren {
+  TcgSetsRouteRoute: typeof TcgSetsRouteRouteWithChildren
+  TcgIndexRoute: typeof TcgIndexRoute
+  TcgCardsPrintIdRoute: typeof TcgCardsPrintIdRoute
+  TcgCardsIndexRoute: typeof TcgCardsIndexRoute
+  TcgGlossaryIndexRoute: typeof TcgGlossaryIndexRoute
+  TcgKitchenIndexRoute: typeof TcgKitchenIndexRoute
+}
+
+const TcgRouteRouteChildren: TcgRouteRouteChildren = {
+  TcgSetsRouteRoute: TcgSetsRouteRouteWithChildren,
+  TcgIndexRoute: TcgIndexRoute,
+  TcgCardsPrintIdRoute: TcgCardsPrintIdRoute,
+  TcgCardsIndexRoute: TcgCardsIndexRoute,
+  TcgGlossaryIndexRoute: TcgGlossaryIndexRoute,
+  TcgKitchenIndexRoute: TcgKitchenIndexRoute,
+}
+
+const TcgRouteRouteWithChildren = TcgRouteRoute._addFileChildren(
+  TcgRouteRouteChildren,
+)
+
+interface AtChar123userChar125ListsRouteRouteChildren {
+  AtChar123userChar125ListsListIdRoute: typeof AtChar123userChar125ListsListIdRoute
+  AtChar123userChar125ListsIndexRoute: typeof AtChar123userChar125ListsIndexRoute
+}
+
+const AtChar123userChar125ListsRouteRouteChildren: AtChar123userChar125ListsRouteRouteChildren =
+  {
+    AtChar123userChar125ListsListIdRoute: AtChar123userChar125ListsListIdRoute,
+    AtChar123userChar125ListsIndexRoute: AtChar123userChar125ListsIndexRoute,
+  }
+
+const AtChar123userChar125ListsRouteRouteWithChildren =
+  AtChar123userChar125ListsRouteRoute._addFileChildren(
+    AtChar123userChar125ListsRouteRouteChildren,
+  )
+
+interface AtChar123userChar125RouteRouteChildren {
+  AtChar123userChar125ListsRouteRoute: typeof AtChar123userChar125ListsRouteRouteWithChildren
+}
+
+const AtChar123userChar125RouteRouteChildren: AtChar123userChar125RouteRouteChildren =
+  {
+    AtChar123userChar125ListsRouteRoute:
+      AtChar123userChar125ListsRouteRouteWithChildren,
+  }
+
+const AtChar123userChar125RouteRouteWithChildren =
+  AtChar123userChar125RouteRoute._addFileChildren(
+    AtChar123userChar125RouteRouteChildren,
+  )
+
+interface MeRouteRouteChildren {
+  MeHistoryIndexRoute: typeof MeHistoryIndexRoute
+  MeSavedSearchesIndexRoute: typeof MeSavedSearchesIndexRoute
+  MeSettingsIndexRoute: typeof MeSettingsIndexRoute
+}
+
+const MeRouteRouteChildren: MeRouteRouteChildren = {
+  MeHistoryIndexRoute: MeHistoryIndexRoute,
+  MeSavedSearchesIndexRoute: MeSavedSearchesIndexRoute,
+  MeSettingsIndexRoute: MeSettingsIndexRoute,
+}
+
+const MeRouteRouteWithChildren =
+  MeRouteRoute._addFileChildren(MeRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  TcgRouteRoute: TcgRouteRouteWithChildren,
+  AtChar123userChar125RouteRoute: AtChar123userChar125RouteRouteWithChildren,
+  MeRouteRoute: MeRouteRouteWithChildren,
   PostsPostIdRoute: PostsPostIdRoute,
-  TcgIndexRoute: TcgIndexRoute,
   AboutIndexRoute: AboutIndexRoute,
   ForgotIndexRoute: ForgotIndexRoute,
   ImprintIndexRoute: ImprintIndexRoute,
@@ -550,21 +746,8 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyPolicyIndexRoute: PrivacyPolicyIndexRoute,
   RegisterIndexRoute: RegisterIndexRoute,
   TermsOfUseIndexRoute: TermsOfUseIndexRoute,
-  TcgCardsPrintIdRoute: TcgCardsPrintIdRoute,
-  AtChar123userChar125ListsListIdRoute: AtChar123userChar125ListsListIdRoute,
   AuthConfirmTokenRoute: AuthConfirmTokenRoute,
   AuthEmailTokenRoute: AuthEmailTokenRoute,
-  TcgCardsIndexRoute: TcgCardsIndexRoute,
-  TcgGlossaryIndexRoute: TcgGlossaryIndexRoute,
-  TcgKitchenIndexRoute: TcgKitchenIndexRoute,
-  TcgSetsIndexRoute: TcgSetsIndexRoute,
-  AtChar123userChar125ListsIndexRoute: AtChar123userChar125ListsIndexRoute,
-  MeHistoryIndexRoute: MeHistoryIndexRoute,
-  MeSavedSearchesIndexRoute: MeSavedSearchesIndexRoute,
-  MeSettingsIndexRoute: MeSettingsIndexRoute,
-  TcgSetsSetCodeIndexRoute: TcgSetsSetCodeIndexRoute,
-  TcgSetsSetCodeCollectorNumberChar123AnyChar125Route:
-    TcgSetsSetCodeCollectorNumberChar123AnyChar125Route,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

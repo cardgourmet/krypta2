@@ -6,7 +6,7 @@ interface PcgRarityIconProps extends React.ComponentPropsWithoutRef<'svg'> {
 
 export function PcgRarityPromo({ size, style, ...others }: PcgRarityIconProps) {
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="14" fill="none" {...others}>
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="14" viewBox="0 0 16 14" fill="none" {...others}>
       <title>pcg-rarity-promo</title>
       <path
         fill-rule="evenodd"

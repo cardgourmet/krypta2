@@ -1,4 +1,4 @@
-import { createFileRoute, notFound, redirect, stripSearchParams } from '@tanstack/react-router';
+import { createFileRoute, redirect, stripSearchParams } from '@tanstack/react-router';
 import { CardOverview } from '@/parcels/overview/cards/CardOverview/CardOverview.tsx';
 import { queryContainsSetFilter } from '@/parcels/overview/cards/queryContainsSetFilter.ts';
 import { fetchSetByQuery } from '@/parcels/tcg/fetchSetByQuery.ts';
@@ -10,9 +10,9 @@ export const Route = createFileRoute('/$tcg/cards/')({
   loaderDeps: ({ search }) => {
     return { query: search.query };
   },
-  beforeLoad: ({ params }) => {
-    const allowed = ['mtg', 'dlc', 'pcg'];
-    if (!allowed.includes(params.tcg)) throw notFound({ data: { tcg: params.tcg } });
+  staticData: {
+    breadcrumb: { label: 'nav:cards' },
+    tcgSwitchable: true,
   },
   loader: async ({ deps, params }) => {
     const setFilter = queryContainsSetFilter(deps.query);

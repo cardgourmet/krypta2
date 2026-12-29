@@ -1,0 +1,26 @@
+@layer components {
+  .base {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+
+    @media (width < 48em) {
+      /* fill the column up to 28rem, but never scale the image beyond its intrinsic width */
+      --flippable-card-max-width: min(28rem, var(--print-showcase-image-width, 28rem));
+      --flippable-card-width: 100%;
+      justify-items: center;
+    }
+  }
+
+  .actions {
+    display: grid;
+    gap: 0.5rem;
+    /* same width as the card */
+    max-width: var(--flippable-card-max-width, none);
+    width: var(--flippable-card-width, 100%);
+  }
+
+  .fullWidth {
+    width: 100%;
+  }
+}

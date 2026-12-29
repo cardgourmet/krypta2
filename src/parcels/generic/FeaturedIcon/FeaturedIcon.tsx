@@ -7,7 +7,7 @@ export const FeaturedIcon = ({
   className,
   size = 'md',
   variant = 'primary',
-  accent = variant === 'outline' ? 'brand' : 'neutral',
+  accent = variant === 'tertiary' ? 'brand' : 'neutral',
   ...props
 }: FeaturedIconProps) => {
   return (

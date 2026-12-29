@@ -1,7 +1,6 @@
-import { createFileRoute, notFound, stripSearchParams } from '@tanstack/react-router';
+import { createFileRoute, getRouteApi, notFound, stripSearchParams } from '@tanstack/react-router';
 import z from 'zod';
 import { CardOverview } from '@/parcels/overview/cards/CardOverview/CardOverview.tsx';
-import { fetchSetByQuery } from '@/parcels/tcg/fetchSetByQuery.ts';
 import {
   type DisplayMode,
   displayModes,
@@ -32,19 +31,9 @@ export const tcgSetParamsSchema = z.object({
 
 export const Route = createFileRoute('/$tcg/sets/$setCode/')({
   component: RouteComponent,
-  beforeLoad: ({ params }) => {
-    const allowed = ['mtg', 'dlc', 'pcg'];
-    if (!allowed.includes(params.tcg)) throw notFound({ data: { tcg: params.tcg } });
-  },
-  loader: async ({ params }) => {
-    const { tcg, setCode } = params;
-    const query = `set="${setCode}"`;
-
-    const setRes = await fetchSetByQuery(tcg, query);
-    if (!setRes || !setRes.data || setRes.error) {
-      throw notFound();
-    }
-    return setRes.data.set;
+  loader: async ({ parentMatchPromise }) => {
+    const { loaderData: set } = await parentMatchPromise;
+    if (!set) throw notFound();
   },
   validateSearch: tcgSetParamsSchema,
   search: {
@@ -52,8 +41,12 @@ export const Route = createFileRoute('/$tcg/sets/$setCode/')({
   },
 });
 
-function RouteComponent() {
-  const set = Route.useLoaderData();
+const setRouteApi = getRouteApi('/$tcg/sets/$setCode');
 
-  return <CardOverview set={set} routeSearch={Route.useSearch()} />;
+function RouteComponent() {
+  const set = setRouteApi.useLoaderData();
+  const routeSearch = Route.useSearch();
+  if (!set) return null;
+
+  return <CardOverview set={set} routeSearch={routeSearch} />;
 }

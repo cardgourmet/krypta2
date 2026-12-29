@@ -1,0 +1,64 @@
+@layer components {
+  .additionalName {
+    color: var(--cgm-foreground-tertiary);
+    margin-top: -0.125rem;
+  }
+
+  .base {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .endSlotContainer {
+    align-items: center;
+    display: flex;
+  }
+
+  .flavorText {
+    color: var(--cgm-foreground-tertiary);
+    border-top: var(--cgm-border-width) solid var(--cgm-border-tertiary);
+    font-family: var(--cgm-serif-font-family);
+    font-size: 0.9375rem;
+    font-style: italic;
+    font-weight: 500;
+    padding-top: 0.5rem;
+  }
+
+  .headline {
+    align-items: center;
+    display: flex;
+    gap: 0.5rem;
+    justify-content: space-between;
+  }
+
+  .name {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .statLabel {
+    color: var(--cgm-foreground-secondary);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .statValue {
+    color: var(--cgm-foreground-tertiary);
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  .stats {
+    display: grid;
+    gap: 0.25rem;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 0.5rem;
+  }
+
+  .typeline {
+    color: var(--cgm-foreground-secondary);
+    font-weight: 500;
+    margin-block: -0.5rem 0.5rem;
+  }
+}

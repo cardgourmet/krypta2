@@ -1,0 +1,63 @@
+@layer components {
+  .base {
+    column-gap: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    font-variant-numeric: tabular-nums;
+    row-gap: 0.75rem;
+  }
+
+  .foilGradient {
+    & stop:nth-child(1) {
+      stop-color: light-dark(oklch(62% 0.2 340), oklch(78% 0.15 340));
+    }
+
+    & stop:nth-child(2) {
+      stop-color: light-dark(oklch(58% 0.2 270), oklch(76% 0.14 270));
+    }
+
+    & stop:nth-child(3) {
+      stop-color: light-dark(oklch(65% 0.14 200), oklch(82% 0.12 200));
+    }
+
+    & stop:nth-child(4) {
+      stop-color: light-dark(oklch(72% 0.17 120), oklch(86% 0.16 120));
+    }
+  }
+
+  .foilIcon {
+    flex-shrink: 0;
+    height: 1em;
+    width: 1em;
+  }
+
+  .label {
+    color: var(--cgm-foreground-secondary);
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .main {
+    color: var(--cgm-foreground-primary);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.2;
+
+    & .foilIcon {
+      font-size: 1.25rem;
+    }
+  }
+
+  .other {
+    color: var(--cgm-foreground-secondary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-top: 0.125rem;
+  }
+
+  .price {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.25rem;
+  }
+}

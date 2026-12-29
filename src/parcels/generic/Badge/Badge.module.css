@@ -12,6 +12,8 @@
     gap: var(--badge-gap);
     padding-block: var(--badge-padding-y);
     padding-inline: var(--badge-padding-x);
+    /* removes the default link underline when rendered as an anchor via asChild */
+    text-decoration: none;
 
     @media (hover: hover) {
       &.isInteractive:hover {

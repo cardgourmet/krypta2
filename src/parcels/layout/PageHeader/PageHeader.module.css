@@ -1,22 +1,67 @@
 @layer structures {
   .base {
-    background-color: rgb(from var(--cgm-background-surface) r g b / 0.75);
     backdrop-filter: blur(16px);
+    background-color: rgb(from var(--cgm-background-surface) r g b / 0.75);
     margin-top: 0.5rem;
-    padding: 0 1rem;
+    padding-inline: 1rem 0.5625rem;
     position: sticky;
-    top: var(--navbar-height);
+    /* bottom edge sticks to the shared sticky line, everything above scrolls out */
+    top: calc(var(--cgm-sticky-top) - var(--page-header-height, 0px));
     z-index: 1;
+
+    &[data-cgm-compact] {
+      & .compactTitle {
+        opacity: 1;
+      }
+
+      & .title {
+        opacity: 0;
+      }
+    }
+  }
+
+  .actions {
+    align-items: center;
+    block-size: var(--cgm-page-header-compact-height);
+    display: flex;
+    flex-shrink: 0;
+    gap: 0.25rem;
   }
 
   .breadcrumbs {
-    align-items: center;
-    color: var(--cgm-foreground-secondary);
-    display: flex;
-    font-size: 0.875rem;
-    font-weight: 500;
-    gap: 0.125rem;
+    margin-inline: -0.375rem;
     padding-top: 0.5rem;
+  }
+
+  .compactSentinel {
+    height: 1px;
+    margin-bottom: -1px; /* takes up no space in the flow */
+    position: relative;
+    top: calc(-1 * var(--cgm-sticky-top));
+    visibility: hidden;
+  }
+
+  .compactTitle,
+  .title {
+    font-family: var(--cgm-title-font-family);
+    transition: opacity 0.15s;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  .compactTitle {
+    align-self: end;
+    line-height: var(--cgm-page-header-compact-height);
+    opacity: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    @media (width >= 48em) {
+      font-size: 1.125rem;
+    }
   }
 
   .maxWidthContainer {
@@ -25,21 +70,35 @@
   }
 
   .title {
-    font-family: var(--cgm-title-font-family);
+    align-self: center;
     font-size: 1.875rem;
     line-height: 1.2;
+    padding-block: 0.5rem;
   }
 
-  .titleContainer {
-    align-items: center;
-    border-bottom: var(--cgm-border-width) solid var(--cgm-border-secondary);
-    column-gap: 1rem;
+  .titleBar {
+    align-items: end;
+    column-gap: 0.75rem;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    padding-block: 0.5rem;
+    position: relative;
 
-    margin-inline: -0.5rem;
-    padding-inline: 0.5rem;
+    &::after {
+      border-bottom: var(--cgm-border-width) solid var(--cgm-border-secondary);
+      bottom: 0;
+      content: "";
+      inset-inline: -0.5rem;
+      position: absolute;
+    }
+  }
+
+  .titleStack {
+    display: grid;
+    flex: 1;
+    grid-template: "stack" auto / minmax(0, 1fr);
+    min-width: 0;
+
+    & > * {
+      grid-area: stack;
+    }
   }
 }
