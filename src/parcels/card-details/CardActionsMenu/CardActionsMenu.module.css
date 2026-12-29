@@ -1,0 +1,16 @@
+@layer structures {
+  .reportIcon {
+    display: flex;
+    position: relative;
+  }
+
+  .reportIndicator {
+    background-color: var(--cgm-color-complementary);
+    border-radius: 50%;
+    height: 0.4375rem;
+    inset-block-start: -0.125rem;
+    inset-inline-end: -0.125rem;
+    position: absolute;
+    width: 0.4375rem;
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "stats": {
+    "power": "Stärke",
+    "toughness": "Widerstandskraft",
+    "loyalty": "Loyalität",
+    "defense": "Verteidigung"
+  },
+  "rarities": {
+    "common": "Häufig",
+    "uncommon": "Nicht so häufig",
+    "rare": "Selten",
+    "mythic": "Sagenhaft selten",
+    "special": "Spezial",
+    "bonus": "Bonus"
+  },
+  "finishes": {
+    "nonfoil": "Non-Foil",
+    "foil": "Foil",
+    "etched": "Geätzt",
+    "thick": "Dicker Karton",
+    "date_stamped": "Datumsstempel",
+    "serialized": "Serialisiert",
+    "stamped": "Gestempelt",
+    "traditional_foil": "Klassisches Foil",
+    "pre_modern_foil": "Pre-Modern Foil",
+    "from_the_vault_foil": "From the Vault Foil",
+    "etched_foil": "Geätztes Foil",
+    "ampersand_foil": "Ampersand Foil",
+    "textured_foil": "Textured Foil",
+    "gold_etched_foil": "Gold Etched Foil",
+    "silver_screen_foil": "Silver Screen Foil",
+    "neon_ink_foil": "Neon Ink Foil",
+    "gilded_foil": "Gilded Foil",
+    "galaxy_foil": "Galaxy Foil",
+    "surge_foil": "Surge Foil",
+    "double_rainbow_foil": "Double Rainbow Foil",
+    "step_and_compleat_foil": "Step-and-Compleat Foil",
+    "oil_slick_raised_foil": "Oil Slick Raised Foil",
+    "halo_foil": "Halo Foil",
+    "silver_foil": "Silver Foil"
+  },
+  "legality": {
+    "status": {
+      "legal": "Legal",
+      "not_legal": "Nicht legal",
+      "banned": "Gebannt",
+      "restricted": "Eingeschränkt"
+    },
+    "formats": {
+      "alchemy": "Alchemy",
+      "brawl": "Brawl",
+      "commander": "Commander",
+      "duel": "Duel Commander",
+      "explorer": "Explorer",
+      "future": "Future",
+      "gladiator": "Gladiator",
+      "historic": "Historic",
+      "historicbrawl": "Historic Brawl",
+      "legacy": "Legacy",
+      "modern": "Modern",
+      "oathbreaker": "Oathbreaker",
+      "oldschool": "Old School",
+      "pauper": "Pauper",
+      "paupercommander": "Pauper Commander",
+      "penny": "Penny Dreadful",
+      "pioneer": "Pioneer",
+      "predh": "PreDH",
+      "premodern": "Premodern",
+      "standard": "Standard",
+      "standardbrawl": "Standard Brawl",
+      "timeless": "Timeless",
+      "vintage": "Vintage"
+    }
+  }
+}

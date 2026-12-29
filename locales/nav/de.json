@@ -32,5 +32,11 @@
   "sets": "Sets",
   "cuisine": "Suchküche",
   "about": "Über uns",
-  "needHelp": "Hilfe?"
+  "needHelp": "Hilfe?",
+  "home": "Startseite",
+  "glossary": "Filter-Glossar",
+  "breadcrumbs": {
+    "label": "Pfadnavigation",
+    "showCollapsed": "Weitere Ebenen anzeigen"
+  }
 }

@@ -1,0 +1,22 @@
+@layer components {
+  .base {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  /* only the color marks the current language, the transparent border keeps the size of the other badges */
+  .base > .current {
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    color: var(--cgm-color-complementary);
+  }
+
+  .separator {
+    border-inline-start: var(--cgm-border-width) solid var(--cgm-border-secondary);
+    margin-inline: 0.25rem;
+    padding-inline-start: 0.5rem;
+  }
+}

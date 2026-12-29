@@ -19,6 +19,9 @@ export const paramsSchema = z.object({
 
 export const Route = createFileRoute('/me/history/')({
   component: RouteComponent,
+  staticData: {
+    breadcrumb: { label: 'nav:user.history' },
+  },
   validateSearch: paramsSchema,
   search: {
     middlewares: [stripSearchParams(historyParamDefaults)],

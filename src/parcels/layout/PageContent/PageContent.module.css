@@ -1,5 +1,6 @@
 @layer structures {
   .base {
+    --cgm-page-content-padding: 1rem;
     --cgm-page-content-width: 80rem;
     isolation: isolate;
 
@@ -14,6 +15,6 @@
   }
 
   .paddingContainer {
-    padding: 1rem;
+    padding: var(--cgm-page-content-padding);
   }
 }

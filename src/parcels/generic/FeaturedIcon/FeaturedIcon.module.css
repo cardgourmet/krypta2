@@ -56,27 +56,21 @@
       color: var(--cgm-accent);
     }
 
-    &[data-cgm-variant="outline"] {
-      border-radius: 9999rem;
+    &[data-cgm-variant="tertiary"] {
+      background-color: color-mix(in oklab, var(--cgm-accent), transparent 85%);
+      border: var(--cgm-border-width) solid color-mix(in oklab, var(--cgm-accent), transparent 70%);
       color: var(--cgm-accent);
       position: relative;
 
-      &::after,
       &::before {
-        aspect-ratio: 1;
-        border-radius: inherit;
+        border: var(--cgm-border-width) solid var(--cgm-border-highlight);
+        border-radius: calc(var(--featured-icon-radius) - var(--cgm-border-width));
         content: "";
+        inset: 0;
+        mask-image: linear-gradient(to bottom, black, transparent);
+        opacity: 0.5;
+        pointer-events: none;
         position: absolute;
-      }
-
-      &::before {
-        box-shadow: 0 0 0 0.125rem color-mix(in oklab, var(--cgm-accent), transparent 33%);
-        height: calc(0.25rem + var(--featured-icon-icon-size));
-      }
-
-      &::after {
-        box-shadow: 0 0 0 0.125rem color-mix(in oklab, var(--cgm-accent), transparent 66%);
-        height: calc(3 * 0.25rem + 0.125rem + var(--featured-icon-icon-size));
       }
     }
 

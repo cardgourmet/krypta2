@@ -2,6 +2,7 @@ import { Dialog, DialogClose, DialogContent, DialogOverlay, DialogPortal, Dialog
 import { IconX } from '@tabler/icons-react';
 import clsx from 'clsx';
 import gsap from 'gsap';
+import { useTranslation } from 'react-i18next';
 import { type PresenceAnimations, useAnimatePresence } from '../animation/useAnimatePresence';
 import { useAnimateVisibility } from '../animation/useAnimateVisibility';
 import { withPropsApplied } from '../composition/withPropsApplied';
@@ -90,6 +91,7 @@ const Root = ({
   visible,
   ...props
 }: ModalProps) => {
+  const { t } = useTranslation('common');
   const modalRef = useAnimatePresence<HTMLDivElement>({ onExit: modalAnimation.onExit });
   const overlayRef = useAnimatePresence<HTMLDivElement>(overlayAnimation);
   useAnimateVisibility(modalRef, visible, modalAnimation);
@@ -134,7 +136,7 @@ const Root = ({
             {!undismissable && (
               <DialogClose asChild>
                 <Button
-                  aria-label="Modal schließen"
+                  aria-label={t('actions.close')}
                   className={styles.closeButton}
                   leadingIcon={<IconX />}
                   size="sm"

@@ -76,7 +76,8 @@
     text-decoration: none;
     user-select: none;
 
-    &[data-highlighted] {
+    &[data-highlighted],
+    &[data-state="open"] {
       background-color: color-mix(in oklch, var(--cgm-color-neutral), transparent 80%);
     }
 
@@ -97,5 +98,14 @@
     background-color: var(--cgm-border-tertiary);
     height: var(--cgm-border-width);
     margin-block: 0.375rem;
+  }
+
+  .subContent {
+    max-height: var(--radix-dropdown-menu-content-available-height);
+    overflow-y: auto;
+  }
+
+  .subIndicator {
+    margin-inline-start: auto;
   }
 }

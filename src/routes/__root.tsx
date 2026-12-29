@@ -5,6 +5,7 @@ import { createRootRouteWithContext, Outlet } from '@tanstack/react-router';
 import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools';
 import { modalRegistry } from '@/modals.consts';
 import type { useAuth } from '@/parcels/auth/AuthContext.ts';
+import { Logo } from '@/parcels/Logo';
 import { AppFrame } from '@/parcels/layout/AppFrame/AppFrame';
 import { ModalContextProvider } from '@/parcels/modals/Modal.context';
 import { ErrorComponent } from '@/parcels/router/ErrorComponent.tsx';
@@ -18,6 +19,9 @@ type RouterContext = {
 };
 
 export const Route = createRootRouteWithContext<RouterContext>()({
+  staticData: {
+    breadcrumb: { label: 'nav:home', icon: <Logo height={24} width={24} /> },
+  },
   component: () => (
     <>
       <MantineProvider defaultColorScheme="auto" theme={theme}>

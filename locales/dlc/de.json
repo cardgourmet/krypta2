@@ -1,0 +1,21 @@
+{
+  "stats": {
+    "movementCost": "Bewegungskosten",
+    "strength": "Stärke",
+    "willpower": "Willenskraft",
+    "lore": "Legenden"
+  },
+  "rarities": {
+    "common": "Gewöhnlich",
+    "uncommon": "Ungewöhnlich",
+    "rare": "Selten",
+    "super_rare": "Super selten",
+    "legendary": "Legendär",
+    "enchanted": "Verzaubert",
+    "promo": "Promo"
+  },
+  "finishes": {
+    "nonfoil": "Non-Foil",
+    "foil": "Foil"
+  }
+}

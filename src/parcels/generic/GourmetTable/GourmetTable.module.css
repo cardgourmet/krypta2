@@ -5,6 +5,7 @@
 
   th {
     position: sticky;
+    /* TODO: use shared sticky offset (navbar + compact page header) once migrated to PageHeader */
     top: calc(2 * var(--navbar-height));
 
     background-color: var(--gourmet-neutral-1);

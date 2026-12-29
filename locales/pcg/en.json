@@ -1,0 +1,99 @@
+{
+  "properties": {
+    "regulationMark": "Regulation Mark",
+    "rules": "Rules"
+  },
+  "stats": {
+    "hp": "HP",
+    "weakness": "Weakness",
+    "resistance": "Resistance",
+    "retreat": "Retreat"
+  },
+  "rarities": {
+    "common": "Common",
+    "uncommon": "Uncommon",
+    "rare": "Rare",
+    "double_rare": "Double Rare",
+    "illustration_rare": "Illustration Rare",
+    "ultra_rare": "Ultra Rare",
+    "special_illustration_rare": "Special Illustration Rare",
+    "hyper_rare": "Hyper Rare",
+    "shiny_rare": "Shiny Rare",
+    "shiny_ultra_rare": "Shiny Ultra Rare",
+    "promo": "Promo",
+    "ace_spec_rare": "ACE SPEC Rare",
+    "rare_holo": "Rare Holo",
+    "rare_holo_v": "Rare Holo V",
+    "rare_ultra": "Rare Ultra",
+    "rare_holo_vmax": "Rare Holo VMAX",
+    "rare_secret": "Rare Secret",
+    "rare_holo_ex": "Rare Holo ex",
+    "rare_ace": "Rare ACE",
+    "rare_rainbow": "Rare Rainbow",
+    "rare_holo_vstar": "Rare Holo VSTAR",
+    "rare_shiny": "Rare Shiny",
+    "rare_prism_star": "Rare Prism Star",
+    "rare_holo_gx": "Rare Holo GX",
+    "rare_shiny_gx": "Rare Shiny GX",
+    "rare_prime": "Rare Prime",
+    "rare_shining": "Rare Shining",
+    "rare_break": "Rare BREAK",
+    "radiant_rare": "Radiant Rare",
+    "trainer_gallery_rare_holo": "Trainer Gallery Rare Holo",
+    "trainer_gallery_rare_holo_v": "Trainer Gallery Rare Holo V",
+    "trainer_gallery_rare_ultra": "Trainer Gallery Rare Ultra",
+    "trainer_gallery_rare_secret": "Trainer Gallery Rare Secret",
+    "legend": "LEGEND",
+    "amazing_rare": "Amazing Rare"
+  },
+  "finishes": {
+    "nonfoil": "Non-Foil",
+    "foil": "Foil"
+  },
+  "stages": {
+    "baby": "Baby",
+    "basic": "Basic",
+    "restored": "Restored",
+    "stage1": "Stage 1",
+    "stage2": "Stage 2",
+    "lvx": "LV.X",
+    "break": "BREAK",
+    "legend": "LEGEND",
+    "mega": "Mega",
+    "vunion": "V-UNION",
+    "vmax": "VMAX",
+    "vstar": "VSTAR"
+  },
+  "evolvesFrom": "evolves from",
+  "abilityTypes": {
+    "ability": "Ability",
+    "poke_body": "Poké-Body",
+    "poke_power": "Poké-Power",
+    "pokemon_power": "Pokémon Power"
+  },
+  "ruleTypes": {
+    "break_evolution": "BREAK Evolution",
+    "mega_evolution": "Mega Evolution",
+    "pokemon_ex": "Pokémon-ex",
+    "pokemon_ex_sv": "Pokémon ex",
+    "pokemon_gx": "Pokémon-GX",
+    "pokemon_v": "Pokémon V",
+    "pokemon_vmax": "Pokémon VMAX",
+    "pokemon_vstar": "Pokémon VSTAR",
+    "pokemon_vunion": "Pokémon V-UNION",
+    "primal_reversion": "Primal Reversion",
+    "prism_star": "Prism Star",
+    "radiant_pokemon": "Radiant Pokémon",
+    "tag_team": "TAG TEAM"
+  },
+  "ruleTexts": {
+    "pokemon_ex_sv": "When your Pokémon ex is Knocked Out, your opponent takes 2 Prize cards."
+  },
+  "printTags": {
+    "full_art_pokemon": "Full Art",
+    "prime": "Prime",
+    "rainbow": "Rainbow",
+    "shiny": "Shiny",
+    "team_plasma": "Team Plasma"
+  }
+}

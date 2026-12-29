@@ -5,13 +5,11 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/parcels/auth/AuthContext.ts';
 import styles from '@/parcels/generic/MoreActionsMenu/MoreActionsMenu.module.css';
 import { GourmetText } from '@/parcels/generic/mantine/GourmetText.tsx';
-import { CONTEXT_LIST_MAIN, useActiveLists } from '@/parcels/lists/ActiveListsState.tsx';
-import { addResourcesToList, type ListApiResource, removeResourcesFromList } from '@/parcels/lists/api.ts';
+import type { ListApiResource } from '@/parcels/lists/api.ts';
 import { IconWithOverlayIcon } from '@/parcels/lists/IconWithOverlayIcon/IconWithOverlayIcon.tsx';
 import type { UserListResource, UserListWithResources } from '@/parcels/lists/types.ts';
 import { useCheckListLimits, useCheckUserLimits, useUserLimits } from '@/parcels/lists/useInList.tsx';
-import { sendListActionNotification } from '@/parcels/notification/list/sendListActionNotification.tsx';
-import { sendErrorNotification } from '@/parcels/notification/sendErrorNotification.tsx';
+import { useListResourceActions } from '@/parcels/lists/useListResourceActions.ts';
 
 export type ListSingleMenuItemProps = {
   listWithResources: UserListWithResources;
@@ -47,7 +45,7 @@ export function ListSingleMenuItem({
 
   const { generateExceededTooltip, checkListAddExceeded } = useCheckUserLimits();
   const { list_resources_per_list } = useUserLimits(user);
-  const { addResources, removeResources } = useActiveLists(listContext?.key ?? CONTEXT_LIST_MAIN);
+  const { add, remove } = useListResourceActions({ context: listContext?.key, sync: listContext?.sync });
 
   const resourceIds = useMemo(() => {
     return actionableResources.map((res) => res.id);
@@ -87,58 +85,15 @@ export function ListSingleMenuItem({
       withArrow
     >
       <Menu.Item
-        onClick={() => {
-          if (!user?.id) return;
+        onClick={async () => {
           if (action === 'add' && !checkListLimits(listWithResources, listActionCount)) {
             return;
           }
 
-          if (action === 'add') {
-            addResourcesToList(user?.id, list.id, actionableResources).then((res) => {
-              if (res.error) {
-                sendErrorNotification(res.error);
-                return;
-              }
-
-              const data = res?.data;
-
-              if (data) {
-                addResources(data, listContext?.sync);
-
-                sendListActionNotification(list, 'add', {
-                  resources: data,
-                  resolved: Object.fromEntries(actionableResources.map((a) => [a.id, a.resolved])),
-                });
-              }
-
-              if (onSuccess) {
-                onSuccess(data);
-              }
-            });
-            return;
-          }
-          if (action === 'remove') {
-            removeResourcesFromList(user?.id, list.id, resourceIds).then((res) => {
-              if (res.error) {
-                sendErrorNotification(res.error);
-                return;
-              }
-
-              removeResources(resourceIds, [list.id]);
-
-              const resources = actionableResources.map(
-                (res) => ({ listId: list.id, resourceId: res.id, resourceType: res.resourceType }) as UserListResource,
-              );
-              sendListActionNotification(list, 'remove', {
-                resources: resources,
-                resolved: Object.fromEntries(actionableResources.map((a) => [a.id, a.resolved])),
-              });
-
-              if (onSuccess) {
-                onSuccess(resources);
-              }
-            });
-            return;
+          const result =
+            action === 'add' ? await add(list, actionableResources) : await remove(list, actionableResources);
+          if (result && onSuccess) {
+            onSuccess(result);
           }
         }}
         className={styles.menuItem}

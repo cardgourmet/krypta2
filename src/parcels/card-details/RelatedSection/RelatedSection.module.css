@@ -1,0 +1,54 @@
+@layer components {
+  .base {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .caption {
+    display: grid;
+    min-width: 0;
+  }
+
+  .card {
+    /* cells of a row are stretched to the tallest caption, this keeps the caption right below the image */
+    align-content: start;
+    color: inherit;
+    display: grid;
+    gap: 0.25rem;
+    text-decoration: none;
+
+    @media (hover: hover) {
+      &:hover .image {
+        transform: translateY(-0.125rem);
+      }
+    }
+
+    &:focus-visible {
+      border-radius: 0.5rem;
+      outline: 2px solid var(--cgm-color-brand);
+      outline-offset: 0.25rem;
+    }
+  }
+
+  .grid {
+    display: grid;
+    gap: 1.5rem 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr));
+  }
+
+  .image {
+    aspect-ratio: 672 / 936;
+    /* same proportions as the card in the showcase, with a minimum for small grid cells */
+    border-radius: max(4.75%, 0.375rem) / max(3.5%, 0.375rem);
+    display: block;
+    height: auto;
+    object-fit: cover;
+    transition: transform 0.2s ease;
+    width: 100%;
+  }
+
+  .list {
+    display: grid;
+    gap: 0.25rem;
+  }
+}

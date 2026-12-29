@@ -32,5 +32,11 @@
   "sets": "Sets",
   "cuisine": "Search Kitchen",
   "about": "About us",
-  "needHelp": "Need help?"
+  "needHelp": "Need help?",
+  "home": "Home",
+  "glossary": "Filter Glossary",
+  "breadcrumbs": {
+    "label": "Breadcrumb",
+    "showCollapsed": "Show more levels"
+  }
 }

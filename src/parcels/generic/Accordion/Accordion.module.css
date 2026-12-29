@@ -1,0 +1,27 @@
+@layer components {
+  .base {
+    display: grid;
+  }
+
+  .content {
+    padding-block: 0.75rem;
+  }
+
+  .count {
+    color: var(--cgm-foreground-tertiary);
+  }
+
+  .trigger {
+    align-items: center;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    padding-block: 0.75rem;
+
+    /* colors the chevron, the title gets the tertiary variant */
+    &:disabled {
+      color: var(--cgm-foreground-tertiary);
+      cursor: not-allowed;
+    }
+  }
+}

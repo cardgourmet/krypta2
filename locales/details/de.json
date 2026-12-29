@@ -2,16 +2,10 @@
   "transform": "Transformieren",
   "rotate": "Rotieren",
   "forwarded": {
-    "1": "Wir haben dich auf die Detailseite weitergeleitet, weil deine Suche nur eine Karte oder einen Print ergeben hat.",
-    "2": "Möchtest du, dass wir das weiterhin tun? Du kannst deine Entscheidung in den Einstellungen jederzeit ändern.",
-    "keep": "Immer weiterleiten",
+    "title": "Direkt weitergeleitet",
+    "description": "Deine Suche hatte nur einen Treffer. Du kannst das jederzeit in den Einstellungen ändern.",
+    "keep": "Weiterhin weiterleiten",
     "disable": "Deaktivieren"
-  },
-  "meta": {
-    "language": {
-      "printIn": "Diesen Print ansehen in",
-      "reprintIn": "Einen Reprint ansehen in"
-    }
   },
   "image": {
     "showAll": "Zeige alle {{count}} Prints"
@@ -21,7 +15,7 @@
       "copyName": "Namen kopieren",
       "copyNameMTGA": "Namen kopieren (MTGA)",
       "copyLink": "Link kopieren",
-      "shareWith": "Teilen mit ..."
+      "shareWith": "Teilen mit…"
     },
     "success": {
       "copied": "In die Zwischenablage kopiert"
@@ -31,8 +25,6 @@
     }
   },
   "report": {
-    "knownIssues_one": "Es gibt ein bekanntes Problem mit diesem Print. Angezeigte Daten könnten inkorrekt sein.",
-    "knownIssues_other": "Es gibt {{count}} bekannte Probleme mit diesem Print. Angezeigte Daten könnten inkorrekt sein.",
     "title": "Seite melden",
     "options": {
       "createReport": "Diese Seite melden"
@@ -55,50 +47,42 @@
         "placeholder": "Gib uns ein paar Details zu dem Problem..."
       },
       "cancel": "Abbrechen",
-      "sendReport": "Meldung senden"
-    }
-  },
-  "legality": {
-    "title": "Legalitäten",
-    "notLegalByDefault": "Alles hier nicht gelistete ist automatisch nicht legal."
-  },
-  "notifications": {
-    "theQuery": "die Suche",
-    "addToList": {
-      "title": "Hinzugefügt zu {{name}}",
-      "weveAdded": "Wir haben {{name}} zur Liste hinzugefügt.",
-      "goThere": "Gehe dorthin"
+      "sendReport": "Meldung senden",
+      "subjects": {
+        "name": "Name",
+        "text": "Text",
+        "image": "Bild",
+        "mechanic": "Mechanik",
+        "legality": "Legalität",
+        "ruling": "Ruling",
+        "related": "Verwandte Karten",
+        "other": "Sonstiges"
+      }
     },
-    "removeFromList": {
-      "title": "Entfernt von {{name}}",
-      "weveRemoved": "Wir haben {{name}} von der Liste entfernt.",
-      "goThere": "Gehe dorthin"
+    "knownIssuesBanner": {
+      "title_one": "{{count}} bekanntes Problem",
+      "title_other": "{{count}} bekannte Probleme",
+      "description": "Angezeigte Daten dieses Prints könnten inkorrekt sein."
     }
   },
-  "rulings": {
-    "title": "Notizen und Rulings",
-    "showAll": "Alle anzeigen"
+  "actions": {
+    "more": "Weitere Aktionen",
+    "label": "Kartenaktionen"
   },
-  "languages": {
-    "en": "Englisch",
-    "de": "Deutsch",
-    "fr": "Französisch",
-    "es": "Spanisch",
-    "it": "Italienisch",
-    "pt": "Portugiesisch",
-    "ja": "Japanisch",
-    "jp": "Japanisch",
-    "ru": "Russisch",
-    "zhs": "Vereinfachtes Chinesisch",
-    "zht": "Traditionelles Chinesisch",
-    "ko": "Koreanisch",
-    "la": "Latein",
-    "ph": "Phyrexian",
-    "sa": "Sanskrit",
-    "qy": "Quenya",
-    "cmn": "Mandarin",
-    "yue": "Kantonesisch",
-    "th": "Thai",
-    "id": "Indonesisch"
+  "sections": {
+    "details": "Details",
+    "legalities": "Legalitäten",
+    "rulings": "Rulings",
+    "mechanics": "Mechaniken",
+    "reprints": "Reprints",
+    "related": "Verwandt"
+  },
+  "setLink": {
+    "viewSet": "Set ansehen",
+    "prints_one": "{{count}} Print",
+    "prints_other": "{{count}} Prints"
+  },
+  "languageList": {
+    "reprintedIn": "und nachgedruckt in"
   }
 }

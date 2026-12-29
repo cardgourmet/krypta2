@@ -4,14 +4,22 @@ import authDE from '@/../locales/auth/de.json';
 import authEN from '@/../locales/auth/en.json';
 import cardsDE from '@/../locales/cards/de.json';
 import cardsEN from '@/../locales/cards/en.json';
+import commonDE from '@/../locales/common/de.json';
+import commonEN from '@/../locales/common/en.json';
+import dlcDE from '@/../locales/dlc/de.json';
+import dlcEN from '@/../locales/dlc/en.json';
 import historyDE from '@/../locales/history/de.json';
 import historyEN from '@/../locales/history/en.json';
 import homeDE from '@/../locales/home/de.json';
 import homeEN from '@/../locales/home/en.json';
 import listsDE from '@/../locales/lists/de.json';
 import listsEN from '@/../locales/lists/en.json';
+import mtgDE from '@/../locales/mtg/de.json';
+import mtgEN from '@/../locales/mtg/en.json';
 import navDE from '@/../locales/nav/de.json';
 import navEN from '@/../locales/nav/en.json';
+import pcgDE from '@/../locales/pcg/de.json';
+import pcgEN from '@/../locales/pcg/en.json';
 import savedDE from '@/../locales/saved/de.json';
 import savedEN from '@/../locales/saved/en.json';
 import searchDE from '@/../locales/search/de.json';
@@ -42,6 +50,10 @@ const resources = {
     home: homeEN,
     details: detailsEN,
     notifications: notificationsEN,
+    common: commonEN,
+    mtg: mtgEN,
+    pcg: pcgEN,
+    dlc: dlcEN,
   },
   de: {
     auth: authDE,
@@ -57,6 +69,10 @@ const resources = {
     home: homeDE,
     details: detailsDE,
     notifications: notificationsDE,
+    common: commonDE,
+    mtg: mtgDE,
+    pcg: pcgDE,
+    dlc: dlcDE,
   },
 };
 
@@ -77,6 +93,11 @@ i18n.use(initReactI18next).init({
     'sets',
     'home',
     'notifications',
+    'details',
+    'common',
+    'mtg',
+    'pcg',
+    'dlc',
   ],
   defaultNS: 'cards',
   interpolation: {

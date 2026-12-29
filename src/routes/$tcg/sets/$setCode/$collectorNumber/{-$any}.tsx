@@ -1,7 +1,9 @@
-import { createFileRoute, notFound, stripSearchParams } from '@tanstack/react-router';
-import { cardDetailDefaults, cardDetailSearchSchema } from '@/parcels/details/CardDetailsSearch.ts';
-import { loadTcgPrintAndSet } from '@/parcels/details/loadTcgPrintAndSet.ts';
-import { TcgPrintDetails } from '@/parcels/details/TcgPrintDetails/TcgPrintDetails.tsx';
+import { createFileRoute, stripSearchParams } from '@tanstack/react-router';
+import { cardDetailDefaults, cardDetailSearchSchema } from '@/parcels/card-details/CardDetailsSearch.ts';
+import { loadTcgPrintAndSet } from '@/parcels/card-details/loadTcgPrintAndSet.ts';
+import { TcgPrintDetails } from '@/parcels/card-details/TcgPrintDetails/TcgPrintDetails.tsx';
+import { fromLoaderData } from '@/parcels/layout/Breadcrumbs/useBreadcrumbTrail';
+import { getOpenReports } from '@/parcels/reports/api.ts';
 import type { Tcg } from '@/parcels/tcg/useTcgByLocation.ts';
 
 export const Route = createFileRoute('/$tcg/sets/$setCode/$collectorNumber/{-$any}')({
@@ -10,12 +12,24 @@ export const Route = createFileRoute('/$tcg/sets/$setCode/$collectorNumber/{-$an
   search: {
     middlewares: [stripSearchParams(cardDetailDefaults)],
   },
-  loader: async ({ params, context }) => {
-    const allowed = ['mtg', 'dlc', 'pcg'];
-    if (!allowed.includes(params.tcg)) throw notFound({ data: { tcg: params.tcg } });
-
+  loader: async ({ params, context, parentMatchPromise }) => {
     const userId = context.auth.user?.state === 'verified' ? context.auth.user?.id : undefined;
-    return loadTcgPrintAndSet(params.tcg as Tcg, params, userId);
+    const parentSet = parentMatchPromise.then((match) => match.loaderData);
+
+    const data = await loadTcgPrintAndSet(params.tcg as Tcg, params, userId, parentSet);
+
+    // not awaited, so the page doesn't wait for it (consumed with `use()`)
+    const openReportCount = getOpenReports(params.tcg as Tcg, 'print', data.print.print.id).then(
+      (response) => response.data?.items?.length ?? 0,
+      () => 0,
+    );
+
+    return { ...data, openReportCount };
+  },
+  staticData: {
+    breadcrumb: {
+      label: fromLoaderData<Awaited<ReturnType<typeof loadTcgPrintAndSet>>>(({ print }) => print.name),
+    },
   },
 });
 

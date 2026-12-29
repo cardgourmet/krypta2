@@ -7,7 +7,15 @@ interface PcgRarityIconProps extends React.ComponentPropsWithoutRef<'svg'> {
 
 export function PcgRarityBlackWhiteRare({ size, style, ...others }: PcgRarityIconProps) {
   return (
-    <svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 23 15" width="23" height="15" {...others}>
+    <svg
+      version="1.2"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 23 15"
+      width="23"
+      height="15"
+      fill="currentColor"
+      {...others}
+    >
       <title>pcg-rarity-black-white-rare</title>
       <defs>
         <clipPath clipPathUnits="userSpaceOnUse" id="cp1">
