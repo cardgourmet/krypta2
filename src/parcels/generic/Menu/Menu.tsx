@@ -69,7 +69,8 @@ export const MenuDropdownItem = ({
 
   return (
     <DropdownMenuItem asChild className={styles.item} disabled={disabled}>
-      <Component {...props}>
+      {/* Radix only suppresses `onSelect` for disabled items, the DOM click still fires. */}
+      <Component {...props} {...(disabled && { onClick: undefined })}>
         {!hideDecorator && (
           <div className={styles.decorator}>{icon && <div className={styles.iconContainer}>{icon}</div>}</div>
         )}
