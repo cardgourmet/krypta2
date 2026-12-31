@@ -19,7 +19,7 @@ import { Badge } from '@/parcels/generic/Badge/Badge';
 import { Hyperlink } from '@/parcels/generic/Hyperlink/Hyperlink';
 import { KeyValueList } from '@/parcels/generic/KeyValueList/KeyValueList';
 import { Typeset } from '@/parcels/generic/Typeset/Typeset';
-import { useUserLanguage } from '@/parcels/state/useUserLanguage';
+import { useLocale } from '@/parcels/i18n/useLocale';
 import type { PcgDataCard, PcgDataSet } from '@/parcels/tcg/pcg/api';
 import { PcgRaritySVG } from '@/parcels/tcg/pcg/details/PcgRaritySVG';
 import { PcgSymbolSVG } from '@/parcels/tcg/pcg/details/PcgSymbolSVG';
@@ -88,7 +88,7 @@ export const PcgCardContent = ({
 }: Extend<Structure, { card: PcgDataCard; cardSet: PcgDataSet }>) => {
   const { i18n, t } = useTranslation(['details', 'common', 'pcg']);
   const { lang } = usePrintDetailsContext();
-  const [locale] = useUserLanguage();
+  const [locale] = useLocale();
   const translation =
     card.print.translations[lang ?? 'en']
     ?? card.print.translations.en

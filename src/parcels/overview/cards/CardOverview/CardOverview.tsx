@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/parcels/auth/AuthContext.ts';
 import { GourmetText } from '@/parcels/generic/mantine/GourmetText.tsx';
 import { useBreadcrumbs } from '@/parcels/homepage/Breadcrumbs/useBreadcrumbs.tsx';
+import { useLocale } from '@/parcels/i18n/useLocale';
 import { CONTEXT_LIST_MAIN, useActiveLists } from '@/parcels/lists/ActiveListsState.tsx';
 import { CardGrid } from '@/parcels/overview/cards/CardGrid/CardGrid.tsx';
 import { CardOverviewLoader } from '@/parcels/overview/cards/CardOverview/CardOverviewLoader.tsx';
@@ -23,7 +24,6 @@ import { TcgOverviewCardMenu } from '@/parcels/overview/cards/TcgCardMenu/TcgOve
 import { SimpleSearchbar } from '@/parcels/search/bar/SimpleSearchbar/SimpleSearchbar.tsx';
 import { OverviewSelectionDisplay } from '@/parcels/selection/OverviewSelectionDisplay/OverviewSelectionDisplay.tsx';
 import { useOverviewWorkStore } from '@/parcels/selection/useOverviewWorkStore.ts';
-import { useUserLanguage } from '@/parcels/state/useUserLanguage.tsx';
 import type { TcgDataSet, TcgSearchCardsUser, TcgSearchParams } from '@/parcels/tcg/types.ts';
 import { type Tcg, useTcgByLocation } from '@/parcels/tcg/useTcgByLocation.ts';
 import type { ApplyFn } from '@/parcels/types.ts';
@@ -36,7 +36,7 @@ export const MAX_CARD_OVERVIEW_SIZE = 360;
 export function CardOverview({ set, routeSearch }: { set?: TcgDataSet; routeSearch: TcgSearchParams }) {
   const tcg = useTcgByLocation() as Tcg;
   const { t } = useTranslation('cards');
-  const [lang] = useUserLanguage();
+  const [lang] = useLocale();
 
   const { component, title } = useBreadcrumbs(
     set === undefined

@@ -5,7 +5,7 @@ import {
   DropdownMenuTrigger,
 } from '@radix-ui/react-dropdown-menu';
 import { IconCopy, IconDots, IconFlag, IconLink, IconList, IconShare } from '@tabler/icons-react';
-import { Suspense, use, useRef } from 'react';
+import { Suspense, use } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/parcels/auth/AuthContext';
 import { Button } from '@/parcels/generic/Button/Button';
@@ -35,12 +35,6 @@ export const CardActionsMenu = ({ card, listResource, openReportCount, tcg }: Ca
   const { lists } = useUserLists();
   const { getExceededLimit, isInList, isPending, toggle } = useToggleListResource(listResource);
   const { requestModal } = use(ModalContext);
-  /*
-   * The report modal is only requested once the menu is fully closed. Both Radix layers disable pointer
-   * events on the body and restore the value they found, so opening the dialog while the menu is still
-   * mounted makes it restore `none` and leaves the whole page unclickable after closing it.
-   */
-  const isReportRequested = useRef(false);
 
   const isVerified = user?.state === 'verified';
   const setCode = card.print.setCode?.toLowerCase() ?? '';
@@ -73,19 +67,7 @@ export const CardActionsMenu = ({ card, listResource, openReportCount, tcg }: Ca
       </DropdownMenuTrigger>
 
       <DropdownMenuPortal>
-        <DropdownMenuContent
-          align="end"
-          asChild
-          onCloseAutoFocus={(event) => {
-            if (!isReportRequested.current) return;
-            isReportRequested.current = false;
-
-            // keeps the focus in the report modal instead of moving it back to the trigger
-            event.preventDefault();
-            requestModal('reportPrint', { innerProps: { printId: card.print.id, tcg } });
-          }}
-          sideOffset={4}
-        >
+        <DropdownMenuContent align="end" asChild sideOffset={4}>
           <Menu>
             <Menu.DropdownSub disabled={!isVerified} icon={<IconList />} label={t('nav:user.lists')}>
               {lists.map((listWithResources) => {
@@ -136,9 +118,7 @@ export const CardActionsMenu = ({ card, listResource, openReportCount, tcg }: Ca
                   <ReportIcon openReportCount={openReportCount} />
                 </Suspense>
               }
-              onClick={() => {
-                isReportRequested.current = true;
-              }}
+              onClick={() => requestModal('reportPrint', { innerProps: { printId: card.print.id, tcg } })}
             >
               {t('report.options.createReport')}
             </Menu.DropdownItem>

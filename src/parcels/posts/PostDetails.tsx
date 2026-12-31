@@ -2,12 +2,12 @@ import { Group, Space, Stack } from '@mantine/core';
 import Markdown from 'react-markdown';
 import { GourmetText } from '@/parcels/generic/mantine/GourmetText.tsx';
 import { AvatarDisplay } from '@/parcels/homepage/AvatarDisplay/AvatarDisplay.tsx';
-import { useUserLanguage } from '@/parcels/state/useUserLanguage.tsx';
+import { useLocale } from '@/parcels/i18n/useLocale';
 import { Route } from '@/routes/posts/$postId.tsx';
 import styles from './PostDetails.module.css';
 
 export function PostDetails() {
-  const [lang] = useUserLanguage();
+  const [lang] = useLocale();
   const postData = Route.useLoaderData();
 
   const translation = postData?.translations[lang] ?? postData?.translations.en;

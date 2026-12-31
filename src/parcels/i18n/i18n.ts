@@ -28,6 +28,7 @@ import selectionDE from '@/../locales/selection/de.json';
 import selectionEN from '@/../locales/selection/en.json';
 import setsDE from '@/../locales/sets/de.json';
 import setsEN from '@/../locales/sets/en.json';
+import { defaultLocale, isAppLocale, readStoredLocale, storeLocale, supportedLocales } from '@/parcels/i18n/locales';
 import detailsDE from '../../../locales/details/de.json';
 import detailsEN from '../../../locales/details/en.json';
 import kitchenDE from '../../../locales/kitchen/de.json';
@@ -76,10 +77,18 @@ const resources = {
   },
 };
 
+// Single place that reacts to locale changes: keeps <html lang> (hyphenation, a11y) and the stored choice in sync.
+i18n.on('languageChanged', (lng) => {
+  document.documentElement.lang = lng;
+  if (isAppLocale(lng)) storeLocale(lng);
+});
+
 // noinspection JSIgnoredPromiseFromCall
 i18n.use(initReactI18next).init({
   resources,
-  lng: 'en',
+  lng: readStoredLocale() ?? defaultLocale,
+  fallbackLng: defaultLocale,
+  supportedLngs: supportedLocales,
   ns: [
     'auth',
     'cards',

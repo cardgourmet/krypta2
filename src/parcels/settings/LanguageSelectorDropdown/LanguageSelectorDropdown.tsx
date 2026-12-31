@@ -13,34 +13,16 @@ import { updateUserSettings } from '@/parcels/auth/api';
 import { ActionButton } from '@/parcels/generic/ActionButton/ActionButton';
 import { Menu } from '@/parcels/generic/Menu/Menu';
 import { Typeset } from '@/parcels/generic/Typeset/Typeset';
+import { isAppLocale } from '@/parcels/i18n/locales';
+import { useLocale } from '@/parcels/i18n/useLocale';
 import { sendErrorNotification } from '@/parcels/notification/sendErrorNotification';
-import { useUserLanguage } from '@/parcels/state/useUserLanguage';
 
 export const LanguageSelectorDropdown = () => {
   const { t } = useTranslation('nav', { keyPrefix: 'language' });
   const { user, updateUser } = useAuth();
-  const { i18n } = useTranslation();
-  const [language, setLanguage] = useUserLanguage();
+  const [locale, setLocale] = useLocale();
 
   const [isLoading, setLoading] = useState(false);
-
-  const handleLanguageSelected = async (language: 'de' | 'en') => {
-    i18n.changeLanguage(language);
-    setLanguage(language);
-
-    if (user?.state !== 'verified') return;
-
-    const res = await updateUserSettings({
-      ...user.settings,
-      preferredLanguages: { ...user.settings.preferredLanguages, global: language },
-    });
-
-    if (res.error) {
-      sendErrorNotification(res.error);
-    } else if (res.data) {
-      updateUser(res.data);
-    }
-  };
 
   const handleSyncChanged = async (syncEnabled: boolean) => {
     setLoading(true);
@@ -72,8 +54,10 @@ export const LanguageSelectorDropdown = () => {
       <DropdownMenuContent asChild align="end" sideOffset={-4}>
         <Menu>
           <DropdownMenuRadioGroup
-            onValueChange={async (value) => await handleLanguageSelected(value as 'de' | 'en')}
-            value={language}
+            onValueChange={async (value) => {
+              if (isAppLocale(value)) await setLocale(value);
+            }}
+            value={locale}
           >
             <Menu.DropdownRadioItem value="en">{t('en')}</Menu.DropdownRadioItem>
             <Menu.DropdownRadioItem value="de">{t('de')}</Menu.DropdownRadioItem>
