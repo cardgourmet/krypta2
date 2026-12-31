@@ -25,9 +25,9 @@ import { Kicker } from '@/parcels/generic/Kicker/Kicker';
 import { Menu } from '@/parcels/generic/Menu/Menu';
 import { Tag } from '@/parcels/generic/Tag/Tag';
 import { Typeset } from '@/parcels/generic/Typeset/Typeset';
+import { useLocale } from '@/parcels/i18n/useLocale';
 import { Modal } from '@/parcels/modals/Modal';
 import type { ExtendModalProps } from '@/parcels/modals/types';
-import { useUserLanguage } from '@/parcels/state/useUserLanguage';
 import { getNameByTcg } from '@/parcels/tcg/getNameByTcg';
 import { TcgIcon } from '@/parcels/tcg/TcgIcon';
 import { useTcg } from '@/parcels/tcg/TcgProvider';
@@ -43,7 +43,7 @@ export const NewFilterGlossaryModal = ({
   const { tcg: outerTcg } = useTcg();
   const [tcg, setTcg] = useState(outerTcg);
   const rawFilters = useFilters(tcg);
-  const [lang] = useUserLanguage();
+  const [lang] = useLocale();
   const [query, setQuery] = useState('');
 
   const filters = useMemo(() => {

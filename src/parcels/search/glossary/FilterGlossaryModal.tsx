@@ -6,10 +6,10 @@ import { useTranslation } from 'react-i18next';
 import { capitalizeFirstLetter } from '@/parcels/capitalizeFirstLetter.ts';
 import { GourmetText } from '@/parcels/generic/mantine/GourmetText.tsx';
 import { TextDropdown } from '@/parcels/generic/TextDropdown/TextDropdown.tsx';
+import { useLocale } from '@/parcels/i18n/useLocale';
 import { SimpleSearchbar } from '@/parcels/search/bar/SimpleSearchbar/SimpleSearchbar.tsx';
 import { useFilters } from '@/parcels/search/filter/useFilters.ts';
 import styles from '@/parcels/search/glossary/FilterGlossary.module.css';
-import { useUserLanguage } from '@/parcels/state/useUserLanguage.tsx';
 import { useTcg } from '@/parcels/tcg/TcgProvider.tsx';
 import type { TransSearchQueryExecutorFilter } from '@/parcels/tcg/types.ts';
 import type { Tcg } from '@/parcels/tcg/useTcgByLocation.ts';
@@ -29,7 +29,7 @@ export function FilterGlossaryModal({
     setTcg(tcg2);
   }, [tcg2]);
 
-  const [lang] = useUserLanguage();
+  const [lang] = useLocale();
   const { t } = useTranslation('search', { keyPrefix: 'glossary' });
 
   const [glossarySearch, setGlossarySearch] = useState('');
@@ -214,7 +214,7 @@ export function FilterGlossaryModal({
 export function FilterGlossaryDetails({ f }: { f: TransSearchQueryExecutorFilter }) {
   const { t } = useTranslation('search', { keyPrefix: 'glossary' });
 
-  const [lang] = useUserLanguage();
+  const [lang] = useLocale();
   const { filter, translations } = f;
   const translation = translations[lang] ?? translations.en;
   const operators = [...new Set(filter.properties.flatMap((p) => p.operators))];

@@ -21,6 +21,10 @@
     }
   }
 
+  .key {
+    hyphens: auto;
+  }
+
   .item {
     align-items: flex-start;
     display: grid;

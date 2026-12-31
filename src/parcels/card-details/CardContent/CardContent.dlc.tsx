@@ -8,7 +8,7 @@ import { Accordion } from '@/parcels/generic/Accordion/Accordion';
 import { Badge } from '@/parcels/generic/Badge/Badge';
 import { KeyValueList } from '@/parcels/generic/KeyValueList/KeyValueList';
 import { Typeset } from '@/parcels/generic/Typeset/Typeset';
-import { useUserLanguage } from '@/parcels/state/useUserLanguage';
+import { useLocale } from '@/parcels/i18n/useLocale';
 import type { DlcDataCard, DlcDataPrint } from '@/parcels/tcg/dlc/api';
 import { DlcInkSymbolSVG } from '@/parcels/tcg/dlc/details/DlcInkSymbolSVG';
 import { DlcOtherSymbolSVG } from '@/parcels/tcg/dlc/details/DlcOtherSymbolSVG';
@@ -49,7 +49,7 @@ export const DlcCardContent = ({
 }: Extend<Structure, { card: DlcDataCard; cardSet: TcgDataSet }>) => {
   const { t } = useTranslation(['details', 'common', 'dlc']);
   const { lang } = usePrintDetailsContext();
-  const [locale] = useUserLanguage();
+  const [locale] = useLocale();
   const translation =
     card.print.translations[lang ?? 'en']
     ?? card.print.translations.en

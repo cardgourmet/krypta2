@@ -6,7 +6,7 @@ import type { Extend, Structure } from '@/parcels/composition/extend';
 import { Badge } from '@/parcels/generic/Badge/Badge';
 import { FeaturedIcon } from '@/parcels/generic/FeaturedIcon/FeaturedIcon';
 import { Typeset } from '@/parcels/generic/Typeset/Typeset';
-import { useUserLanguage } from '@/parcels/state/useUserLanguage';
+import { useLocale } from '@/parcels/i18n/useLocale';
 import { hasTcgSetIcon, TcgSetIcon } from '@/parcels/tcg/TcgSetIcon';
 import type { TcgDataSet } from '@/parcels/tcg/types';
 import type { Tcg } from '@/parcels/tcg/useTcgByLocation';
@@ -29,7 +29,7 @@ export const SetLink = ({
   }
 >) => {
   const { t } = useTranslation('details', { keyPrefix: 'setLink' });
-  const [locale] = useUserLanguage();
+  const [locale] = useLocale();
   const setCode = cardSet.code ?? '?';
   // lorcana has no set symbols, the set logo is shown instead
   const logo = tcg === 'dlc' ? cardSet.translations.en?.imageUrls?.logo : undefined;

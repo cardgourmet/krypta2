@@ -9,7 +9,7 @@ import { Accordion } from '@/parcels/generic/Accordion/Accordion';
 import { Badge } from '@/parcels/generic/Badge/Badge';
 import { KeyValueList } from '@/parcels/generic/KeyValueList/KeyValueList';
 import { Typeset } from '@/parcels/generic/Typeset/Typeset';
-import { useUserLanguage } from '@/parcels/state/useUserLanguage';
+import { useLocale } from '@/parcels/i18n/useLocale';
 import type { MtgDataCard, MtgDataPrintFace } from '@/parcels/tcg/mtg/api';
 import { MtgColorIndicator } from '@/parcels/tcg/mtg/details/MtgColorIndicator/MtgColorIndicator';
 import { MtgSymbolSVG } from '@/parcels/tcg/mtg/details/MtgSymbolSVG/MtgSymbolSVG';
@@ -95,7 +95,7 @@ export const MtgCardContent = ({
 }: Extend<Structure, { card: MtgDataCard; cardSet: TcgDataSet }>) => {
   const { t } = useTranslation(['details', 'common', 'mtg']);
   const { lang } = usePrintDetailsContext();
-  const [locale] = useUserLanguage();
+  const [locale] = useLocale();
 
   const mechanicTags = card.print.faces[0]?.mechanicTags ?? [];
 

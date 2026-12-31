@@ -54,7 +54,7 @@
         "image": "Bild",
         "mechanic": "Mechanik",
         "legality": "Legalität",
-        "ruling": "Ruling",
+        "ruling": "Regelung",
         "related": "Verwandte Karten",
         "other": "Sonstiges"
       }
@@ -72,7 +72,7 @@
   "sections": {
     "details": "Details",
     "legalities": "Legalitäten",
-    "rulings": "Rulings",
+    "rulings": "Regelungen",
     "mechanics": "Mechaniken",
     "reprints": "Reprints",
     "related": "Verwandt"

@@ -10,10 +10,10 @@ import { Input } from '@/parcels/generic/Input/Input';
 import { Kicker } from '@/parcels/generic/Kicker/Kicker';
 import { Tag } from '@/parcels/generic/Tag/Tag';
 import { Typeset } from '@/parcels/generic/Typeset/Typeset';
+import { useLocale } from '@/parcels/i18n/useLocale';
 import { PageContent } from '@/parcels/layout/PageContent/PageContent';
 import { PageHeader } from '@/parcels/layout/PageHeader/PageHeader';
 import { useFilters } from '@/parcels/search/filter/useFilters';
-import { useUserLanguage } from '@/parcels/state/useUserLanguage';
 import type { Tcg } from '@/parcels/tcg/useTcgByLocation';
 import styles from './Glossary.module.css';
 
@@ -43,7 +43,7 @@ function RouteComponent() {
   const { filter: activeFilter } = Route.useSearch();
   const navigate = Route.useNavigate();
   const rawFilters = useFilters(tcg as Tcg);
-  const [lang] = useUserLanguage();
+  const [lang] = useLocale();
   const [query, setQuery] = useState('');
 
   const filters = useMemo(() => {
